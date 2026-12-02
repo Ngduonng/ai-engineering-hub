@@ -1,7 +1,7 @@
 
 # Local ChatGPT
 
-Dự án này tận dụng DeepSeek-R1 và Chainlit để xây dựng một ứng dụng mini-ChatGPT chạy hoàn toàn cục bộ 100%.
+Dự án này tận dụng DeepSeek-R1 và Chainlit để xây dựng một ứng dụng mini-ChatGPT chạy hoàn toàn cục bộ 100%, hỗ trợ `AsyncClient` không chặn giao diện, streaming token theo thời gian thực và tách riêng quá trình suy luận (`thinking` / `<think>...</think>`) vào khung thu gọn `cl.Step`.
 
 ## Cài đặt và thiết lập
 
@@ -22,9 +22,14 @@ Dự án này tận dụng DeepSeek-R1 và Chainlit để xây dựng một ứn
 
 **Chạy ứng dụng**:
 
+   Nếu chạy Ollama ở máy khác (ví dụ trên Google Colab qua Pinggy/ngrok), đặt biến môi trường `OLLAMA_HOST` trước khi chạy (tùy chọn đổi model qua `OLLAMA_MODEL`):
+   ```bash
+   export OLLAMA_HOST="https://<link-ollama-cua-ban>"
+   ```
+
    Chạy ứng dụng Chainlit như sau:
    ```bash
-   chainlit run app.py -w
+   chainlit run app.py -w --host 0.0.0.0 --port 8000
    ```
 
 ## Video Demo
