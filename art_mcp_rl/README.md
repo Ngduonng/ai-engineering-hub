@@ -1,78 +1,78 @@
-# MCP-RL: Train AI Agents to Master MCP Servers with Reinforcement Learning
+# MCP-RL: Huấn luyện AI Agent làm chủ máy chủ MCP bằng Học tăng cường
 
-In this tutorial, we train an LLM agent to become an expert at using an MCP (Model Context Protocol) server through reinforcement learning. Instead of just connecting a model to tools and hoping it figures things out, we use [OpenPipe's ART framework](https://github.com/OpenPipe/ART) to let the model practice using those tools thousands of times. This way it learns which strategies work and which don't.
+Trong hướng dẫn này, chúng ta sẽ huấn luyện một LLM agent trở thành chuyên gia sử dụng máy chủ MCP (Model Context Protocol) thông qua học tăng cường (reinforcement learning). Thay vì chỉ kết nối mô hình với các công cụ và hy vọng nó tự tìm ra cách dùng, chúng ta sử dụng [framework ART của OpenPipe](https://github.com/OpenPipe/ART) để mô hình thực hành sử dụng các công cụ đó hàng nghìn lần. Bằng cách này, mô hình sẽ học được chiến lược nào hiệu quả và chiến lược nào không.
 
-A small 3B model learns to explore database schemas, write correct SQL JOINs, and answer multi-step questions. Skills it never had out of the box.
+Một mô hình nhỏ 3B học cách khám phá schema cơ sở dữ liệu, viết các câu lệnh SQL JOIN chính xác và trả lời các câu hỏi nhiều bước—những kỹ năng mà mô hình gốc chưa từng có sẵn.
 
-## What We're Building
+## Những gì chúng ta sẽ xây dựng
 
-- A custom MCP server (FastMCP + SQLite) with a company database containing departments, employees, and projects
-- A full MCP-RL training pipeline using ART (Agent Reinforcement Trainer) and GRPO
-- RULER for automatic reward scoring — no hand-labeled data needed
-- A trained agent that reliably chains multiple tools to answer complex database questions
+- Một máy chủ MCP tùy chỉnh (FastMCP + SQLite) với cơ sở dữ liệu công ty chứa các phòng ban, nhân viên và dự án
+- Một pipeline huấn luyện MCP-RL hoàn chỉnh sử dụng ART (Agent Reinforcement Trainer) và GRPO
+- RULER để chấm điểm phần thưởng tự động — không cần dữ liệu gán nhãn thủ công
+- Một agent đã được huấn luyện có khả năng kết nối chuỗi nhiều công cụ một cách đáng tin cậy để trả lời các câu hỏi phức tạp về cơ sở dữ liệu
 
-## Tech Stack
+## Bộ công nghệ
 
-- [OpenPipe ART](https://github.com/OpenPipe/ART): RL framework for training LLM agents with GRPO
-- [RULER](https://art.openpipe.ai/features/ruler): LLM-as-judge for automatic reward scoring
-- Qwen 2.5 3B Instruct base model for RL fine-tuning
+- [OpenPipe ART](https://github.com/OpenPipe/ART): Framework RL để huấn luyện LLM agent với GRPO
+- [RULER](https://art.openpipe.ai/features/ruler): LLM đóng vai trò giám khảo (LLM-as-judge) để chấm điểm phần thưởng tự động
+- Mô hình nền tảng Qwen 2.5 3B Instruct cho RL fine-tuning
 
 
-## The MCP Server
+## Máy chủ MCP
 
-`mcp_server.py` spins up a local MCP server with 3 tables and 3 tools:
+`mcp_server.py` khởi chạy một máy chủ MCP cục bộ với 3 bảng và 3 công cụ:
 
-| Tool | Description |
+| Công cụ | Mô tả |
 |------|-------------|
-| `list_tables()` | Discover available tables |
-| `describe_table(table_name)` | Get schema and column info |
-| `run_query(sql)` | Execute read-only SELECT queries |
+| `list_tables()` | Khám phá các bảng hiện có |
+| `describe_table(table_name)` | Lấy thông tin schema và cột |
+| `run_query(sql)` | Thực thi các truy vấn SELECT chỉ đọc |
 
-The database contains interconnected company data (departments, employees, projects) that forces the agent to learn multi-step reasoning, exploring schemas before writing queries, using JOINs across tables, and handling errors gracefully.
+Cơ sở dữ liệu chứa dữ liệu công ty có liên kết với nhau (phòng ban, nhân viên, dự án), buộc agent phải học cách suy luận nhiều bước, khám phá schema trước khi viết truy vấn, sử dụng JOIN giữa các bảng và xử lý lỗi một cách mượt mà.
 
-## Getting Started
+## Bắt đầu
 
-### Prerequisites
+### Yêu cầu tiên quyết
 
-- Google Colab with T4 GPU (or any environment with 16GB+ VRAM)
-- OpenRouter API key (for scenario generation and RULER evaluation)
+- Google Colab với GPU T4 (hoặc bất kỳ môi trường nào có VRAM từ 16GB trở lên)
+- OpenRouter API key (để tạo kịch bản và đánh giá với RULER)
 
-### Setup
+### Thiết lập
 
-1. **Set your API key** in the notebook:
+1. **Thiết lập API key của bạn** trong notebook:
 ```python
 import os
 os.environ["OPENROUTER_API_KEY"] = "your-key-here"
 ```
 
-2. **Run the notebook**: It handles all installation, server startup, and training.
+2. **Chạy notebook**: Notebook sẽ xử lý toàn bộ quá trình cài đặt, khởi động máy chủ và huấn luyện.
 
 
-## How It Works
+## Cách hoạt động
 
-1. MCP Server runs locally with a SQLite database
-2. ART generates training scenarios that are diverse database questions of varying complexity
-3. The agent attempts each scenario multiple times (rollouts), interacting with the MCP server
-4. RULER scores each attempt by comparing trajectories without requirinf any labeled data
-5. GRPO updates the model weights reinforcing good strategies, suppressing bad ones
-6. At each repetition the agent gets progressively better at tool use
+1. Máy chủ MCP chạy cục bộ với một cơ sở dữ liệu SQLite
+2. ART tạo ra các kịch bản huấn luyện là những câu hỏi cơ sở dữ liệu đa dạng với độ phức tạp khác nhau
+3. Agent thử nghiệm từng kịch bản nhiều lần (rollouts), tương tác với máy chủ MCP
+4. RULER chấm điểm mỗi lần thử bằng cách so sánh các quỹ đạo (trajectories) mà không cần bất kỳ dữ liệu gán nhãn nào
+5. GRPO cập nhật trọng số mô hình để củng cố các chiến lược tốt và loại bỏ các chiến lược kém hiệu quả
+6. Qua mỗi lần lặp, agent ngày càng thành thạo hơn trong việc sử dụng công cụ
 
-## Tips for better results
+## Mẹo để đạt kết quả tốt hơn
 
-- Enrich tool descriptions with actual schema info before generating scenarios, otherwise the generator LLM has a risk of hallucinating fake table names
-- T4 GPU note: Use `float16` instead of `bf16`, and keep `max_seq_length` at 4096-8192
-- If the model hallucinates errors, strengthen the system prompt to explicitly say the database is working and tools should always be used
-- Increase rollouts (6-8) if RULER scores show no variance. GRPO needs differentiated scores to learn
+- Làm giàu phần mô tả công cụ với thông tin schema thực tế trước khi tạo kịch bản, nếu không LLM tạo kịch bản có nguy cơ bịa ra (hallucinate) tên bảng giả
+- Lưu ý cho GPU T4: Sử dụng `float16` thay vì `bf16`, và giữ `max_seq_length` ở mức 4096-8192
+- Nếu mô hình bịa ra lỗi, hãy tăng cường system prompt để nêu rõ rằng cơ sở dữ liệu đang hoạt động bình thường và luôn phải sử dụng các công cụ
+- Tăng số lượng rollouts (6-8) nếu điểm số RULER không có sự phân hóa. GRPO cần các điểm số có sự khác biệt để học
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
+**Nhận ngay một cuốn eBook Khoa học Dữ liệu MIỄN PHÍ** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật các hướng dẫn, phân tích chuyên sâu và tài nguyên độc quyền mới nhất. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
+Chúng tôi luôn hoan nghênh mọi đóng góp! Vui lòng fork kho lưu trữ và gửi pull request kèm theo các cải tiến của bạn.

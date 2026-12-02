@@ -1,17 +1,17 @@
-# Stock Portfolio Agent
+# AI Agent Phân tích Danh mục Cổ phiếu
 
-This project shows how to create an AI agent that streams the portfolio analysis workflow in real-time. Built with CrewAI (backend), React/Next.js (frontend), the CopilotKit's AG-UI Protocol enables users to watch the agent fetch stock data, calculate allocations, and generate insights live.
+Dự án này minh họa cách xây dựng một AI Agent phát trực tiếp (stream) quy trình phân tích danh mục đầu tư theo thời gian thực. Được xây dựng với CrewAI (backend) và React/Next.js (frontend), giao thức AG-UI Protocol của CopilotKit cho phép người dùng theo dõi trực tiếp quá trình agent lấy dữ liệu cổ phiếu, tính toán phân bổ và tạo ra các nhận định chuyên sâu.
 
-**Tech stack:**
-- [React](https://react.dev) + [Next.js](https://nextjs.org) for the frontend UI
-- [FastAPI](https://fastapi.tiangolo.com) + [Uvicorn](https://www.uvicorn.org) for the backend API
-- [CopilotKit](https://github.com/CopilotKit/CopilotKit) + AG UI Protocol for streaming agent events
-- [CrewAI](https://github.com/crewAIInc/crewAI) for the agent workflow
-- [yfinance](https://github.com/ranaroussi/yfinance) and [pandas](https://pandas.pydata.org) for market data and analysis
+**Ngăn xếp công nghệ (Tech stack):**
+- [React](https://react.dev) + [Next.js](https://nextjs.org) cho giao diện người dùng frontend
+- [FastAPI](https://fastapi.tiangolo.com) + [Uvicorn](https://www.uvicorn.org) cho backend API
+- [CopilotKit](https://github.com/CopilotKit/CopilotKit) + AG UI Protocol để stream các sự kiện của agent
+- [CrewAI](https://github.com/crewAIInc/crewAI) cho workflow của agent
+- [yfinance](https://github.com/ranaroussi/yfinance) và [pandas](https://pandas.pydata.org) cho dữ liệu và phân tích thị trường
 
-## Setup
+## Cài đặt
 
-1. **Install Dependencies**:
+1. **Cài đặt các thư viện phụ thuộc**:
    ```bash
    uv sync
    
@@ -21,7 +21,7 @@ This project shows how to create an AI agent that streams the portfolio analysis
    cd ..
    ```
 
-2. **Environment Variables**:
+2. **Biến môi trường**:
    - `agent/.env` (backend):
      ```env
      OPENAI_API_KEY=your-key
@@ -32,10 +32,10 @@ This project shows how to create an AI agent that streams the portfolio analysis
      NEXT_PUBLIC_CREWAI_URL=http://127.0.0.1:8000/crewai-agent
      ```
 
-3. **Configure Backend URL (optional)**:
-   The frontend expects the backend to run locally. If you change host/port, update the frontend API call configuration accordingly.
+3. **Cấu hình Backend URL (tùy chọn)**:
+   Frontend mặc định backend chạy ở cục bộ (local). Nếu bạn thay đổi host/port, hãy cập nhật cấu hình gọi API ở frontend cho phù hợp.
 
-4. **Run the App**:
+4. **Chạy ứng dụng**:
    ```bash
    # Start backend
    uv run python agent/main.py
@@ -45,29 +45,29 @@ This project shows how to create an AI agent that streams the portfolio analysis
    npm run dev
    ```
 
-## Usage
+## Hướng dẫn sử dụng
 
-1. **Open the UI**:
-   - Visit `http://localhost:3000`.
+1. **Mở giao diện người dùng (UI)**:
+   - Truy cập `http://localhost:3000`.
 
-2. **Run a Stock Analysis**:
-   - Use the prompt/input in the UI to ask for a portfolio analysis (e.g., "Analyze AAPL and MSFT with $10k each").
-   - Watch live progress: messages, tool calls, and intermediate results stream into the UI via AG UI Protocol events.
+2. **Chạy phân tích cổ phiếu**:
+   - Sử dụng ô prompt/nhập liệu trên giao diện để yêu cầu phân tích danh mục đầu tư (ví dụ: "Analyze AAPL and MSFT with $10k each").
+   - Theo dõi tiến trình trực tiếp: tin nhắn, lời gọi công cụ (tool calls) và kết quả trung gian được stream vào giao diện thông qua các sự kiện AG UI Protocol.
 
-3. **Review Results**:
-   - View allocation summaries, charts, and insights rendered by the frontend components.
+3. **Xem kết quả**:
+   - Xem tóm tắt phân bổ, biểu đồ và các nhận định được hiển thị bởi các thành phần frontend.
 
-## Development Notes
-- If your editor reports missing imports, ensure it points to the same Python environment where you installed dependencies (`uv`, `venv`, `conda`, etc.). Running `uv sync` in the repo root is recommended, but any standard Python environment manager works.
-- The FastAPI app is in `agent/main.py`; core workflow logic is in `agent/stock_analysis.py`.
+## Ghi chú phát triển
+- Nếu trình soạn thảo của bạn báo thiếu import, hãy đảm bảo nó trỏ đến đúng môi trường Python nơi bạn đã cài đặt các thư viện phụ thuộc (`uv`, `venv`, `conda`, v.v.). Khuyến nghị chạy `uv sync` tại thư mục gốc của repo, nhưng bất kỳ trình quản lý môi trường Python tiêu chuẩn nào cũng đều hoạt động.
+- Ứng dụng FastAPI nằm trong `agent/main.py`; logic workflow cốt lõi nằm trong `agent/stock_analysis.py`.
 
 
 
-## 📬 Stay Updated with Our Newsletter!
+## 📬 Cập nhật thông tin mới nhất qua Bản tin của chúng tôi!
 
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+**Nhận MIỄN PHÍ eBook Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn, góc nhìn chuyên sâu và tài nguyên độc quyền mới nhất. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
-## Contribution
-Contributions are welcome! Please open an issue or submit a PR.
+## Đóng góp
+Chúng tôi luôn hoan nghênh mọi đóng góp! Vui lòng mở issue hoặc gửi PR.

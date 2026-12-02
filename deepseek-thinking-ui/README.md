@@ -1,11 +1,11 @@
 
-# Local ChatGPT with thinking UI
+# ChatGPT cục bộ với giao diện thinking UI
 
-This project leverages DeepSeek-R1 and Streamlit to create a 100% locally running mini-ChatGPT app.
+Dự án này tận dụng DeepSeek-R1 và Streamlit để tạo một ứng dụng mini-ChatGPT chạy hoàn toàn cục bộ (100% locally).
 
-## Installation and setup
+## Cài đặt và thiết lập
 
-**Setup Ollama**:
+**Thiết lập Ollama**:
    ```bash
    # setup ollama on linux 
    curl -fsSL https://ollama.com/install.sh | sh
@@ -14,28 +14,28 @@ This project leverages DeepSeek-R1 and Streamlit to create a 100% locally runnin
    ```
 
 
-**Install Dependencies**:
-   Ensure you have Python 3.11 or later installed.
+**Cài đặt thư viện phụ thuộc**:
+   Đảm bảo bạn đã cài đặt Python 3.11 trở lên.
    ```bash
    pip install streamlit ollama
    ```
 
-**Run the app**:
+**Chạy ứng dụng**:
 
-   Run the streamlit app as follows:
+   Chạy ứng dụng Streamlit như sau:
    ```bash
    streamlit run app.py -w
    ```
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
+**Nhận miễn phí eBook Data Science** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi đăng ký bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn, kiến thức chuyên sâu và tài nguyên độc quyền mới nhất. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
+Mọi đóng góp đều được hoan nghênh! Vui lòng fork repository và gửi pull request với các cải tiến của bạn.

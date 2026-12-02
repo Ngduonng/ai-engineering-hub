@@ -1,22 +1,22 @@
 
-# Fastest RAG stack with Milvus and Groq
+# Hệ thống RAG nhanh nhất với Milvus và Groq
 
-This project builds the fastest stack to build a RAG application with **retrieval latency < 15ms**. 
+Dự án này xây dựng ngăn xếp công nghệ (stack) nhanh nhất để tạo ứng dụng RAG với **độ trễ truy xuất < 15ms**. 
 
-It leverages binary quantization for efficient retrieval coupled with Groq's blazing fast inference speeds.
+Hệ thống tận dụng lượng tử hóa nhị phân (binary quantization) để truy xuất hiệu quả kết hợp với tốc độ suy luận siêu nhanh của Groq.
 
-We use:
+Chúng ta sử dụng:
 
-- LlamaIndex for orchestrating the RAG app.
-- Milvus vectorDB for binary vector indexing and storage.
-- Groq as the inference engine for MoonshotAI's Kimi K2.
-- [Beam](https://www.beam.cloud/) for ultra-fast serverless deployment.
+- LlamaIndex để điều phối ứng dụng RAG.
+- Milvus vectorDB để lập chỉ mục (indexing) và lưu trữ vector nhị phân.
+- Groq làm công cụ suy luận (inference engine) cho Kimi K2 của MoonshotAI.
+- [Beam](https://www.beam.cloud/) để triển khai serverless siêu nhanh.
 
-## Setup and Installation
+## Thiết lập và Cài đặt
 
-Ensure you have Python 3.11 or later installed on your system.
+Đảm bảo bạn đã cài đặt Python 3.11 trở lên trên hệ thống.
 
-First, let’s install uv and set up our Python project and environment:
+Trước tiên, hãy cài đặt `uv` và thiết lập dự án cùng môi trường Python của chúng ta:
 ```bash
 # MacOS/Linux
 curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -25,7 +25,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
-**Install dependencies**:
+**Cài đặt thư viện phụ thuộc**:
 
 ```bash
 # Create a new directory for our project
@@ -42,36 +42,36 @@ source .venv/bin/activate  # MacOS/Linux
 uv add pymilvus llama-index llama-index-embeddings-huggingface llama-index-llms-groq streamlit beam-client
 ```
 
-**Setup Groq**:
+**Thiết lập Groq**:
 
-Get an API key from [Groq](https://console.groq.com/) and set it in the `.env` file as follows:
+Lấy API key từ [Groq](https://console.groq.com/) và thiết lập vào file `.env` như sau:
 
 ```bash
 GROQ_API_KEY=<YOUR_GROQ_API_KEY> 
 ```
 
-**Setup Beam**:
+**Thiết lập Beam**:
 
-- Go to https://www.beam.cloud/ and get started
-- Your default token will be generated automatically
+- Truy cập https://www.beam.cloud/ và bắt đầu
+- Token mặc định của bạn sẽ được tạo tự động
 
-In your terminal add the command with your beam token to register
+Trong terminal của bạn, chạy lệnh kèm beam token để đăng ký:
 ```bash
 beam configure default --token <YOUR_BEAM_TOKEN>
 ```
 
-**Deploy the app on Beam cloud**:
+**Triển khai ứng dụng lên Beam cloud**:
 ```bash
 python start_server.py
 ```
 
-This will successfully deploy your streamlit application on Beam cloud. 
+Lệnh này sẽ triển khai thành công ứng dụng Streamlit của bạn lên Beam cloud. 
 
-Copy the generated link and access the app straight from your browser.
+Sao chép đường dẫn được tạo ra và truy cập ứng dụng trực tiếp từ trình duyệt của bạn.
 
-**Run the app locally (optional)**:
+**Chạy ứng dụng cục bộ (tùy chọn)**:
 
-   Or you can also run the app locally by running the following command:
+   Hoặc bạn cũng có thể chạy ứng dụng cục bộ bằng lệnh sau:
 
    ```bash
    streamlit run app.py
@@ -79,14 +79,13 @@ Copy the generated link and access the app straight from your browser.
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
+**Nhận miễn phí eBook Data Science** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi đăng ký bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn, kiến thức chuyên sâu và tài nguyên độc quyền mới nhất. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements. 
-
+Mọi đóng góp đều được hoan nghênh! Vui lòng fork repository và gửi pull request với các cải tiến của bạn. 

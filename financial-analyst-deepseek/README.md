@@ -1,16 +1,16 @@
-# MCP-powered Financial Analyst using CrewAI and Deepseek-R1
+# Chuyên viên Phân tích Tài chính tích hợp MCP sử dụng CrewAI và Deepseek-R1
 
-This project implements a financial analysis agentic workflow that analyzes stock market data and provides insights.
+Dự án này triển khai một workflow agentic phân tích tài chính, giúp phân tích dữ liệu thị trường chứng khoán và cung cấp các nhận định chuyên sâu.
 
-We use:
-- CrewAI for multi-agent orchestration.
-- Ollama for serving Deepseek-R1 locally.
-- Cursor IDE as the MCP host.
+Chúng ta sử dụng:
+- CrewAI để điều phối đa tác nhân (multi-agent orchestration).
+- Ollama để phục vụ Deepseek-R1 cục bộ.
+- Cursor IDE làm MCP host.
 
 ---
-## Setup and installations
+## Thiết lập và cài đặt
 
-**Install Ollama**
+**Cài đặt Ollama**
 
 ```bash
 # Setting up Ollama on linux
@@ -20,30 +20,30 @@ curl -fsSL https://ollama.com/install.sh | sh
 ollama pull deepseek-r1
 ```
 
-**Install Dependencies**
+**Cài đặt thư viện phụ thuộc**
 
-   Ensure you have Python 3.12 or later installed.
+   Đảm bảo bạn đã cài đặt Python 3.12 trở lên.
 
-   You can use uv to directly install the required dependencies (recommended).
+   Bạn có thể dùng `uv` để cài đặt trực tiếp các thư viện phụ thuộc cần thiết (khuyến nghị).
    ```bash
     uv sync
    ```
 
-   Or you can also use pip to install the following dependencies to your local environment.
+   Hoặc bạn cũng có thể dùng `pip` để cài đặt các thư viện phụ thuộc sau vào môi trường cục bộ của mình.
    ```bash
    pip install crewai crewai-tools ollama mcp pydantic yfinance pandas matplotlib
    ```
 
 ---
 
-## Run the project
+## Chạy dự án
 
-First, set up your MCP server as follows:
-- Go to Cursor settings
-- Select MCP 
-- Add new global MCP server.
+Trước tiên, thiết lập MCP server của bạn như sau:
+- Vào phần cài đặt (settings) của Cursor
+- Chọn MCP 
+- Thêm một global MCP server mới.
 
-In the JSON file, add this:
+Trong file JSON, thêm nội dung sau:
 ```json
 {
     "mcpServers": {
@@ -60,26 +60,26 @@ In the JSON file, add this:
 }
 ```
 
-You should now be able to see the MCP server listed in the MCP settings.
+Lúc này bạn sẽ thấy MCP server hiển thị trong phần cài đặt MCP.
 
-In Cursor MCP settings make sure to toggle the button to connect the server to the host. Done! Your server is now up and running. 
+Trong phần cài đặt MCP của Cursor, hãy đảm bảo bật nút gạt (toggle) để kết nối server với host. Xong! Server của bạn hiện đã hoạt động. 
 
-You can now chat with Cursor and analyze stock market data. Simply provide the stock symbol and timeframe you want to analyze, and watch the magic unfold.
+Giờ đây bạn có thể trò chuyện với Cursor và phân tích dữ liệu thị trường chứng khoán. Chỉ cần cung cấp mã cổ phiếu và khung thời gian bạn muốn phân tích, rồi xem điều kỳ diệu diễn ra.
 
-**Example queries**:
-- "Show me Tesla's stock performance over the last 3 months"
-- "Compare Apple and Microsoft stocks for the past year"
-- "Analyze the trading volume of Amazon stock for the last month"
+**Các câu truy vấn ví dụ**:
+- "Hiển thị hiệu suất cổ phiếu của Tesla trong 3 tháng qua"
+- "So sánh cổ phiếu Apple và Microsoft trong năm vừa qua"
+- "Phân tích khối lượng giao dịch cổ phiếu Amazon trong tháng trước"
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
+**Nhận miễn phí eBook Data Science** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi đăng ký bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn, kiến thức chuyên sâu và tài nguyên độc quyền mới nhất. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
+Mọi đóng góp đều được hoan nghênh! Vui lòng fork repository và gửi pull request với các cải tiến của bạn.

@@ -1,12 +1,12 @@
-# Step-by-step Guide
+# Hướng dẫn từng bước
 
-A step-by-step guide to connecting MongoDB and HubSpot in MindsDB, querying across them, and using an AI agent over the same data.
+Hướng dẫn từng bước cách kết nối MongoDB và HubSpot trong MindsDB, thực hiện truy vấn chéo giữa hai nguồn và sử dụng AI agent trên chính dữ liệu đó.
 
 ---
 
-## 1. Create Databases
+## 1. Tạo Cơ sở dữ liệu
 
-Connect MongoDB (reviews, product sales) and HubSpot (companies, contacts) as MindsDB datasources.
+Kết nối MongoDB (đánh giá sản phẩm, doanh số bán hàng) và HubSpot (công ty, liên hệ) làm nguồn dữ liệu (datasource) cho MindsDB.
 
 **MongoDB**
 
@@ -30,11 +30,11 @@ PARAMETERS = {
 
 ---
 
-## 2. Display Data
+## 2. Hiển thị dữ liệu
 
-Verify data from each source.
+Kiểm tra dữ liệu từ từng nguồn.
 
-**HubSpot companies** (sample fields):
+**Các công ty trên HubSpot** (các trường mẫu):
 
 ```sql
 SELECT name, domain, industry, annualrevenue, numberofemployees
@@ -42,7 +42,7 @@ FROM hubspot_data.companies
 LIMIT 10;
 ```
 
-**MongoDB reviews** (sample fields):
+**Đánh giá trên MongoDB** (các trường mẫu):
 
 ```sql
 SELECT customer_email, product_sku, star_rating, review_title, review_text
@@ -52,20 +52,20 @@ LIMIT 10;
 
 ---
 
-## 3. Query Data
+## 3. Truy vấn dữ liệu
 
-### Single-database queries
+### Truy vấn trên một cơ sở dữ liệu
 
-**Q. What is the average product review rating?**
+**Câu hỏi: Điểm đánh giá sản phẩm trung bình là bao nhiêu?**
 
 ```sql
 SELECT AVG(star_rating) AS average_rating
 FROM mongodb_data.reviews;
 ```
 
-### Cross-database queries
+### Truy vấn chéo giữa nhiều cơ sở dữ liệu
 
-**Q. Who are our top 10 customers by revenue?**
+**Câu hỏi: Top 10 khách hàng hàng đầu theo doanh thu là những ai?**
 
 ```sql
 SELECT
@@ -81,9 +81,9 @@ LIMIT 10;
 
 ---
 
-## 4. Create Agent
+## 4. Tạo Agent
 
-Define a `sales_agent` that can answer questions over HubSpot contacts and MongoDB product sales.
+Định nghĩa một `sales_agent` có khả năng trả lời các câu hỏi trên dữ liệu liên hệ HubSpot và doanh số sản phẩm MongoDB.
 
 ```sql
 CREATE AGENT sales_agent
@@ -117,16 +117,16 @@ USING
 
 ---
 
-## 5. Query Agent
+## 5. Truy vấn Agent
 
-### Single-database question
+### Câu hỏi trên một cơ sở dữ liệu
 
 ```sql
 SELECT answer FROM sales_agent
 WHERE question = 'What is the total revenue in product sales?';
 ```
 
-### Cross-database question
+### Câu hỏi chéo nhiều cơ sở dữ liệu
 
 ```sql
 SELECT answer FROM sales_agent

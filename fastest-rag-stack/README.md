@@ -1,38 +1,38 @@
-# LLama3.3-RAG application
+# Ứng dụng LLama3.3-RAG
 
-This project build the fastest stack to build a RAG application to **chat with your docs**.
-We use:
-- SambaNova as the inference engine for Llama 3.3.
-- Llama index for orchestrating the RAG app.
-- Qdrant VectorDB for storing the embeddings.
-- Streamlit to build the UI.
+Dự án này xây dựng stack nhanh nhất để tạo ứng dụng RAG giúp **trò chuyện với tài liệu của bạn**.
+Chúng ta sử dụng:
+- SambaNova làm công cụ suy luận (inference engine) cho Llama 3.3.
+- Llama index để điều phối ứng dụng RAG.
+- Qdrant VectorDB để lưu trữ các embeddings.
+- Streamlit để xây dựng giao diện người dùng (UI).
 
-## Installation and setup
+## Cài đặt và thiết lập
 
-**Setup SambaNova**:
+**Thiết lập SambaNova**:
 
-Get an API key from [SambaNova](https://sambanova.ai/) and set it in the `.env` file as follows:
+Lấy API key từ [SambaNova](https://sambanova.ai/) và thiết lập vào file `.env` như sau:
 
 ```bash
 SAMBANOVA_API_KEY=<YOUR_SAMBANOVA_API_KEY> 
 ```
 
-**Setup Qdrant VectorDB**
+**Thiết lập Qdrant VectorDB**
    ```bash
    docker run -p 6333:6333 -p 6334:6334 \
    -v $(pwd)/qdrant_storage:/qdrant/storage:z \
    qdrant/qdrant
    ```
 
-**Install Dependencies**:
-   Ensure you have Python 3.11 or later installed.
+**Cài đặt thư viện phụ thuộc**:
+   Đảm bảo bạn đã cài đặt Python 3.11 trở lên.
    ```bash
    pip install streamlit llama-index-vector-stores-qdrant llama-index-llms-sambanovasystems sseclient-py
    ```
 
-**Run the app**:
+**Chạy ứng dụng**:
 
-   Run the app by running the following command:
+   Chạy ứng dụng bằng lệnh sau:
 
    ```bash
    streamlit run app.py
@@ -40,13 +40,13 @@ SAMBANOVA_API_KEY=<YOUR_SAMBANOVA_API_KEY>
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
+**Nhận miễn phí eBook Data Science** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi đăng ký bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn, kiến thức chuyên sâu và tài nguyên độc quyền mới nhất. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
+Mọi đóng góp đều được hoan nghênh! Vui lòng fork repository và gửi pull request với các cải tiến của bạn.

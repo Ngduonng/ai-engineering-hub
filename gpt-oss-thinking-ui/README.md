@@ -1,29 +1,29 @@
-# Run GPT-OSS Locally with Thinking UI 🧠
+# Chạy GPT-OSS cục bộ với Thinking UI 🧠
 
-Experience the power of GPT-OSS reasoning locally - see exactly how the model thinks through problems before giving you answers.
+Trải nghiệm sức mạnh suy luận của GPT-OSS ngay trên máy cục bộ - xem chính xác cách mô hình tư duy qua từng vấn đề trước khi đưa ra câu trả lời cho bạn.
 
-## Why This Matters
+## Tại sao điều này quan trọng
 
-- 🏠 **100% Local**: Run GPT-OSS on your own hardware using Ollama
-- 🧠 **See The Thinking**: Watch the model's reasoning process unfold in expandable panels
-- 🔒 **Privacy First**: Your conversations never leave your machine
-- ⚡ **GPT-OSS:20B**: Advanced reasoning capabilities with native thinking support
-- 💰 **Zero Cost**: No API fees or usage limits
+- 🏠 **100% Cục bộ (Local)**: Chạy GPT-OSS trên phần cứng của riêng bạn bằng Ollama
+- 🧠 **Theo dõi quá trình tư duy**: Quan sát quá trình suy luận của mô hình hiển thị trong các bảng điều khiển có thể mở rộng
+- 🔒 **Ưu tiên quyền riêng tư**: Các cuộc trò chuyện của bạn không bao giờ rời khỏi máy tính của bạn
+- ⚡ **GPT-OSS:20B**: Khả năng suy luận nâng cao với hỗ trợ tư duy gốc (native thinking)
+- 💰 **Chi phí bằng 0**: Không phí API hay giới hạn mức sử dụng
 
-## Key Features
+## Tính năng chính
 
-- **Thinking UI**: Expandable panels show model's reasoning process
-- **Real-time Streaming**: See responses generate as the model thinks
-- **Chat History**: Full conversation history with thinking processes preserved
-- **Clean Interface**: Professional UI with OpenAI and Ollama logos
+- **Thinking UI**: Các bảng có thể mở rộng hiển thị quá trình suy luận của mô hình
+- **Streaming thời gian thực**: Xem phản hồi được tạo ra ngay khi mô hình đang suy nghĩ
+- **Lịch sử trò chuyện**: Lưu giữ toàn bộ lịch sử trò chuyện cùng với quá trình tư duy
+- **Giao diện gọn gàng**: Giao diện người dùng chuyên nghiệp với logo OpenAI và Ollama
 
-## Installation and Setup
+## Cài đặt và Thiết lập
 
-### Prerequisites
-- Python 3.12 or later
-- [uv](https://docs.astral.sh/uv/) (recommended) or pip
+### Yêu cầu tiên quyết
+- Python 3.12 trở lên
+- [uv](https://docs.astral.sh/uv/) (khuyên dùng) hoặc pip
 
-### 1. Setup Ollama
+### 1. Thiết lập Ollama
 
 ```bash
 # Install Ollama (Linux/macOS)
@@ -33,36 +33,36 @@ curl -fsSL https://ollama.com/install.sh | sh
 ollama pull gpt-oss:20b
 ```
 
-### 2. Install Dependencies
+### 2. Cài đặt các thư viện phụ thuộc
 
-**Using uv (recommended):**
+**Sử dụng uv (khuyên dùng):**
 ```bash
 uv sync
 ```
 
-**Using pip:**
+**Sử dụng pip:**
 ```bash
 pip install streamlit ollama
 ```
 
-### 3. Run the App
+### 3. Chạy ứng dụng
 
 ```bash
 uv run streamlit run app.py
 # or with pip: streamlit run app.py
 ```
 
-The app will be available at `http://localhost:8501` (or 8502 if 8501 is busy).
+Ứng dụng sẽ khả dụng tại `http://localhost:8501` (hoặc 8502 nếu cổng 8501 đang bận).
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
+**Nhận MIỄN PHÍ Sách điện tử Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật những hướng dẫn mới nhất, góc nhìn chuyên sâu và tài nguyên độc quyền. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
+Mọi đóng góp đều được hoan nghênh! Vui lòng fork kho lưu trữ và gửi pull request kèm theo các cải tiến của bạn.

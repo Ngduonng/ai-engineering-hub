@@ -1,34 +1,34 @@
-# MCP-powered Agentic RAG using Firecrawl and Qdrant
+# Agentic RAG tích hợp MCP sử dụng Firecrawl và Qdrant
 
-This project implements Agentic RAG using Firecrawl and Qdrant.
-- [Firecrawl](https://www.firecrawl.dev/i/api) is used to scrape data from the web
-- Qdrant as the local vector database.
-- Cursor IDE as the MCP client.
+Dự án này triển khai Agentic RAG sử dụng Firecrawl và Qdrant.
+- [Firecrawl](https://www.firecrawl.dev/i/api) được dùng để thu thập dữ liệu từ web
+- Qdrant làm Vector Database cục bộ.
+- Cursor IDE làm MCP client.
 
 
 ---
-## Setup and installations
+## Thiết lập và cài đặt
 
-**Get Firecrawl API Key**:
-- Go to [Firecrawl](https://www.firecrawl.dev/i/api) and sign up for an account.
-- You will find your API key there.
-- Store it in the .env file.
+**Lấy Firecrawl API Key**:
+- Truy cập [Firecrawl](https://www.firecrawl.dev/i/api) và đăng ký tài khoản.
+- Bạn sẽ tìm thấy API key của mình tại đó.
+- Lưu nó vào tệp `.env`.
 
 ```
 FIRECRAWL_API_KEY="..."
 ```
 
-**Install Dependencies**:
-   Ensure you have Python 3.11 or later installed.
+**Cài đặt các gói phụ thuộc**:
+   Đảm bảo bạn đã cài đặt Python 3.11 trở lên.
    ```bash
    pip install firecrawl-py mcp qdrant-client
    ```
 
 ---
 
-## Run the project
+## Chạy dự án
 
-First, start a Qdrant docker container as follows (make sure you have downloaded Docker):
+Trước tiên, khởi chạy một Docker container Qdrant như sau (đảm bảo bạn đã tải xuống Docker):
 
    ```bash
    docker run -p 6333:6333 -p 6334:6334 \
@@ -36,14 +36,14 @@ First, start a Qdrant docker container as follows (make sure you have downloaded
    qdrant/qdrant
    ```
 
-Next, go to the notebook.ipynb file, run the code to create a collection in your vector database.
+Tiếp theo, mở tệp `notebook.ipynb` và chạy đoạn mã để tạo một collection trong Vector Database của bạn.
 
-Finally, set up your local MCP server as follows:
-- Go to Cursor settings
-- Select MCP 
-- Add new global MCP server.
+Cuối cùng, thiết lập local MCP server của bạn như sau:
+- Vào phần cài đặt của Cursor
+- Chọn MCP 
+- Thêm một global MCP server mới.
 
-In the JSON file, add this:
+Trong tệp JSON, thêm nội dung sau:
 ```json
 {
   "mcpServers": {
@@ -58,17 +58,17 @@ In the JSON file, add this:
 }
 ```
 
-Done! You can now interact with your vector database and fallback to web search if needed.
+Hoàn tất! Bây giờ bạn có thể tương tác với Vector Database của mình và chuyển sang tìm kiếm web dự phòng khi cần thiết.
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
+**Nhận MIỄN PHÍ eBook Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Data Science khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn mới nhất, góc nhìn chuyên sâu và tài nguyên độc quyền. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
+Chúng tôi luôn hoan nghênh mọi đóng góp! Vui lòng fork repository và gửi pull request với những cải tiến của bạn.

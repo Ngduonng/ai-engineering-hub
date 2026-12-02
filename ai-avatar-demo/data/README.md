@@ -1,21 +1,21 @@
-# Zep Documentation Data Directory
+# Thư mục Dữ liệu Tài liệu Zep
 
-This directory contains the (sample) data used for the Zep knowledge graph.
+Thư mục này chứa dữ liệu (mẫu) được sử dụng cho knowledge graph của Zep.
 
-## Files
+## Các tệp tin
 
-- **chunked-docs.json** - Sample chunked data provided for ingestion into the Zep knowledge graph.
+- **chunked-docs.json** - Dữ liệu mẫu đã được chia nhỏ (chunk) dùng để nạp vào knowledge graph của Zep.
 
-## Using Your Own Data
+## Sử dụng Dữ liệu của riêng bạn
 
-If you want to use your own data, you must generate a `chunked-docs.json` file with a similar structure to the provided sample. Ensure the file is formatted correctly for ingestion.
+Nếu bạn muốn sử dụng dữ liệu của riêng mình, bạn phải tạo một tệp `chunked-docs.json` có cấu trúc tương tự như tệp mẫu được cung cấp. Đảm bảo tệp được định dạng chính xác để phục vụ quá trình nạp dữ liệu.
 
-## Ingesting the Data
+## Nạp dữ liệu
 
-To ingest the `chunked-docs.json` file into the Zep knowledge graph:
+Để nạp tệp `chunked-docs.json` vào knowledge graph của Zep:
 
 ```bash
 python scripts/ingest_to_graph.py
 ```
 
-After running the script, make sure to check the Zep dashboard and wait a few minutes for the data to be fully processed and available for use.
+Sau khi chạy script, hãy nhớ kiểm tra bảng điều khiển Zep và đợi vài phút để dữ liệu được xử lý hoàn toàn và sẵn sàng sử dụng.

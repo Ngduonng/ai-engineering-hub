@@ -1,12 +1,12 @@
-# Summary Generator multi-agent workflow with ACP
+# Workflow đa agent tạo bản tóm tắt với ACP
 
-A simple demonstration of the Agent Communication Protocol (ACP), showcasing how two agents built using different frameworks (CrewAI and Smolagents) can collaborate seamlessly to generate and verify a research summary.
+Một bản minh họa đơn giản về Agent Communication Protocol (ACP), cho thấy cách hai agent được xây dựng bằng các framework khác nhau (CrewAI và Smolagents) có thể phối hợp liền mạch để tạo và xác minh bản tóm tắt nghiên cứu.
 
 ---
 
-## Setup and Installation
+## Cài đặt và Thiết lập
 
-1. **Install Ollama:**
+1. **Cài đặt Ollama:**
    ```bash
    # Setting up Ollama on linux
    curl -fsSL https://ollama.com/install.sh | sh
@@ -15,11 +15,11 @@ A simple demonstration of the Agent Communication Protocol (ACP), showcasing how
    ollama pull qwen2.5:14b
    ```
 
-2. **Install project dependencies:**
+2. **Cài đặt các thư viện phụ thuộc của dự án:**
 
-    Ensure you have Python 3.10 or later installed on your system.
+    Đảm bảo hệ thống của bạn đã cài đặt Python 3.10 trở lên.
 
-    First, install `uv` and set up the environment:
+    Trước tiên, cài đặt `uv` và thiết lập môi trường:
     ```bash
     # MacOS/Linux
     curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -28,7 +28,7 @@ A simple demonstration of the Agent Communication Protocol (ACP), showcasing how
     powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
     ```
 
-    Install dependencies:
+    Cài đặt các thư viện phụ thuộc:
     ```bash
     # Create a new directory for our project
     uv init acp-project
@@ -44,14 +44,14 @@ A simple demonstration of the Agent Communication Protocol (ACP), showcasing how
     uv add acp-sdk crewai smolagents duckduckgo-search ollama
     ```
 
-You can also use any other LLM providers such as OpenAI or Anthropic. Create a `.env` file and add your API keys
+Bạn cũng có thể sử dụng bất kỳ nhà cung cấp LLM nào khác như OpenAI hoặc Anthropic. Tạo một tệp `.env` và thêm các API key của bạn
 ```
 OPENAI_API_KEY=your_openai_key
 ANTHROPIC_API_KEY=your_anthropic_key
 ```
 
-## Usage
-Start the two ACP servers in separate terminals:
+## Cách sử dụng
+Khởi động hai máy chủ ACP trong các terminal riêng biệt:
 
 ```bash
 # Terminal 1
@@ -61,25 +61,25 @@ uv run crew_acp_server.py
 uv run smolagents_acp_server.py
 ```
 
-Run the ACP client to trigger the agent workflow:
+Chạy ACP client để kích hoạt workflow của agent:
 
 ```bash
 uv run acp_client.py
 ```
 
-Output:
+Kết quả đầu ra:
 
-A general summary from the first agent
+Một bản tóm tắt tổng quát từ agent thứ nhất
 
-A fact-checked and updated version from the second agent
+Một phiên bản đã được kiểm chứng thông tin và cập nhật từ agent thứ hai
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
+**Nhận ngay một cuốn eBook Khoa học Dữ liệu MIỄN PHÍ** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật các hướng dẫn, phân tích chuyên sâu và tài nguyên độc quyền mới nhất. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements. 
+Chúng tôi luôn hoan nghênh mọi đóng góp! Vui lòng fork kho lưu trữ và gửi pull request kèm theo các cải tiến của bạn.

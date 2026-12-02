@@ -1,213 +1,213 @@
-# 🚀 AI Engineering Roadmap
+# 🚀 Lộ trình Kỹ sư AI (AI Engineering Roadmap)
 
-A comprehensive guide to becoming an AI Engineer, starting from Python fundamentals to building production-ready AI applications.
+Hướng dẫn toàn diện để trở thành một Kỹ sư AI, bắt đầu từ kiến thức nền tảng Python đến việc xây dựng các ứng dụng AI sẵn sàng cho môi trường production.
 
 ![AI Engineering Roadmap](assets/ai%20engg%20roadmap.jpg)
 
 ---
 
-## 📚 Table of Contents
+## 📚 Mục lục
 
-- [1️⃣ Master Python](#1️⃣-master-python)
-- [2️⃣ AI with Python](#2️⃣-ai-with-python)
-- [3️⃣ Maths for ML](#3️⃣-maths-for-ml)
-- [4️⃣ Understanding LLMs](#4️⃣-understanding-llms)
-- [5️⃣ LLM Research](#5️⃣-llm-research)
-- [6️⃣ AI Agents](#6️⃣-ai-agents)
-- [7️⃣ Applied AI](#7️⃣-applied-ai)
-- [8️⃣ AI Protocols (MCP)](#8️⃣-ai-protocols-mcp)
-- [9️⃣ Project-based Learning](#9️⃣-project-based-learning)
-- [🔟 Books](#🔟-books)
+- [1️⃣ Làm chủ Python](#1️⃣-làm-chủ-python)
+- [2️⃣ AI với Python](#2️⃣-ai-với-python)
+- [3️⃣ Toán học cho ML](#3️⃣-toán-học-cho-ml)
+- [4️⃣ Hiểu về LLM](#4️⃣-hiểu-về-llm)
+- [5️⃣ Nghiên cứu LLM](#5️⃣-nghiên-cứu-llm)
+- [6️⃣ AI Agent](#6️⃣-ai-agent)
+- [7️⃣ AI Ứng dụng](#7️⃣-ai-ứng-dụng)
+- [8️⃣ Giao thức AI (MCP)](#8️⃣-giao-thức-ai-mcp)
+- [9️⃣ Học qua dự án](#9️⃣-học-qua-dự-án)
+- [🔟 Sách](#🔟-sách)
 
 ---
 
-## 1️⃣ Master Python
+## 1️⃣ Làm chủ Python
 
-**Strong coding fundamentals are important.**
+**Nền tảng lập trình vững chắc là rất quan trọng.**
 
-Start with Python, and Harvard's CS50p is the best place to learn it.
+Hãy bắt đầu với Python, và khóa học CS50p của Harvard là nơi tốt nhất để học ngôn ngữ này.
 
 ![CS50 Python](assets/cs50.png)
 
 **🔗 [Harvard CS50's Introduction to Programming with Python](https://pll.harvard.edu/course/cs50s-introduction-programming-python)**
 
-- **Duration:** 9 weeks
-- **Time Commitment:** 3-9 hours per week
-- **Difficulty:** Introductory
-- **Platform:** edX
+- **Thời lượng:** 9 tuần
+- **Thời gian cam kết:** 3-9 giờ mỗi tuần
+- **Độ khó:** Nhập môn
+- **Nền tảng:** edX
 
 ---
 
-## 2️⃣ AI with Python
+## 2️⃣ AI với Python
 
-**Next, learn how Python is used in AI.**
+**Tiếp theo, hãy học cách Python được sử dụng trong AI.**
 
-This 4-hour course by Andrew Ng is a great starting point.
+Khóa học dài 4 giờ này của Andrew Ng là một điểm khởi đầu tuyệt vời.
 
 ![AI Python](assets/aipython.png)
 
 **🔗 [AI Python for Beginners - DeepLearning.AI](https://deeplearning.ai/short-courses/ai-python-for-beginners/)**
 
-- **Duration:** 4 hours 15 minutes
-- **Instructor:** Andrew Ng
-- **Lessons:** 35 video lessons
-- **Code Examples:** 27 code examples
+- **Thời lượng:** 4 giờ 15 phút
+- **Giảng viên:** Andrew Ng
+- **Bài học:** 35 bài học video
+- **Ví dụ mã nguồn:** 27 ví dụ mã nguồn
 
 ---
 
-## 3️⃣ Maths for ML
+## 3️⃣ Toán học cho ML
 
-**Fundamentals of Linear Algebra, Probability, and Statistics are important, especially in AI research.**
+**Kiến thức nền tảng về Đại số tuyến tính, Xác suất và Thống kê rất quan trọng, đặc biệt là trong nghiên cứu AI.**
 
-These playlists by Khan Academy are the perfect place to learn it:
+Các danh sách phát này của Khan Academy là nơi lý tưởng để học chúng:
 
 ![Khan Academy](assets/khanacademy.png)
 
-**🔗 Essential Math Playlists:**
-- [Linear Algebra](https://www.youtube.com/playlist?list=PLFD0EB975BA0CC1E0)
-- [Probability](https://www.youtube.com/playlist?list=PLC58778F28211FA19)
-- [Statistics](https://www.youtube.com/playlist?list=PL1328115D3D8A2566)
+**🔗 Danh sách phát Toán học thiết yếu:**
+- [Đại số tuyến tính](https://www.youtube.com/playlist?list=PLFD0EB975BA0CC1E0)
+- [Xác suất](https://www.youtube.com/playlist?list=PLC58778F28211FA19)
+- [Thống kê](https://www.youtube.com/playlist?list=PL1328115D3D8A2566)
 
 ---
 
-## 4️⃣ Understanding LLMs
+## 4️⃣ Hiểu về LLM
 
-**These three videos by 3Blue1Brown are the best visual explainers of LLMs and their internal workings.**
+**Ba video này của 3Blue1Brown là những tài liệu giải thích trực quan xuất sắc nhất về LLM và cơ chế hoạt động bên trong của chúng.**
 
 ![3Blue1Brown Neural Networks](assets/3b1bnn.png)
 
 **🔗 [Neural Networks Playlist - 3Blue1Brown](https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi)**
 
-**Key Topics:**
-- How LLMs work
-- Transformers Deep-dive
-- Attention in transformers
-- How LLMs store facts
+**Các chủ đề chính:**
+- Cách LLM hoạt động
+- Đi sâu vào Transformers
+- Cơ chế Attention trong transformers
+- Cách LLM lưu trữ sự kiện (facts)
 
 ---
 
-## 5️⃣ LLM Research
+## 5️⃣ Nghiên cứu LLM
 
-**Now that you understand what LLMs are, it's time to learn how to build them yourself.**
+**Giờ đây khi bạn đã hiểu LLM là gì, đã đến lúc học cách tự xây dựng chúng.**
 
-Neural Nets zero-to-hero by Andrej Karpathy is the greatest series to do so.
+Chuỗi bài giảng Neural Nets zero-to-hero của Andrej Karpathy là series tuyệt vời nhất để làm điều đó.
 
 ![Andrej Karpathy](assets/nnkarpathy.png)
 
 **🔗 [Neural Networks: Zero to Hero - Andrej Karpathy](https://youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ)**
 
-- **Videos:** 10 videos
-- **Total Views:** 2M+ views
-- **Focus:** Building neural networks from scratch
+- **Số video:** 10 video
+- **Tổng lượt xem:** Hơn 2 triệu lượt xem
+- **Trọng tâm:** Xây dựng mạng nơ-ron từ con số 0
 
 ---
 
-## 6️⃣ AI Agents
+## 6️⃣ AI Agent
 
-**Before even jumping into the Agents, you should first read Anthropic AI's guide on building effective agents.**
+**Trước khi nhảy vào làm việc với các Agent, trước tiên bạn nên đọc hướng dẫn của Anthropic AI về cách xây dựng các agent hiệu quả.**
 
-> *"To build an agent, you don't need complex frameworks or libraries, but rather composable patterns."*
+> *"Để xây dựng một agent, bạn không cần các framework hay thư viện phức tạp, mà cần các mẫu thiết kế có thể kết hợp (composable patterns)."*
 
 ![Anthropic](assets/anthropic.png)
 
 **🔗 [Building Effective Agents - Anthropic](https://anthropic.com/engineering/building-effective-agents)**
 
-- **Published:** December 19, 2024
-- **Focus:** Simple, composable patterns for LLM agents
-- **Industry Insights:** Real-world implementation patterns
+- **Ngày xuất bản:** 19 tháng 12, 2024
+- **Trọng tâm:** Các mẫu thiết kế đơn giản, có thể kết hợp cho các LLM agent
+- **Góc nhìn thực tế trong ngành:** Các mẫu triển khai trong thực tế
 
 ---
 
-## 7️⃣ Applied AI
+## 7️⃣ AI Ứng dụng
 
-**I don't recommend chasing frameworks, but I took this course on CrewAI when I started.**
+**Tôi không khuyến khích việc chạy theo các framework, nhưng tôi đã tham gia khóa học về CrewAI này khi mới bắt đầu.**
 
-João Moura precisely teaches how to think of agents like humans working together in a clear and practical manner.
+João Moura hướng dẫn rất chính xác cách tư duy về các agent như những con người làm việc cùng nhau một cách rõ ràng và thực tế.
 
 ![CrewAI](assets/crewai.png)
 
 **🔗 [Multi AI Agent Systems with CrewAI - Coursera](https://coursera.org/projects/multi-ai-agent-systems-with-crewai)**
 
-- **Duration:** 2 hours 41 minutes
-- **Instructor:** João Moura
-- **Lessons:** 18 video lessons
-- **Code Examples:** 7 code examples
+- **Thời lượng:** 2 giờ 41 phút
+- **Giảng viên:** João Moura
+- **Bài học:** 18 bài học video
+- **Ví dụ mã nguồn:** 7 ví dụ mã nguồn
 
 ---
 
-## 8️⃣ AI Protocols (MCP)
+## 8️⃣ Giao thức AI (MCP)
 
-**Now that you understand what agents are, it's time to connect them to external tools, APIs, and databases.**
+**Bây giờ bạn đã hiểu agent là gì, đã đến lúc kết nối chúng với các công cụ bên ngoài, API và cơ sở dữ liệu.**
 
-This free hands-on guide on MCP has 10+ projects.
+Cuốn hướng dẫn thực hành miễn phí về MCP này có hơn 10 dự án.
 
 ![MCP Guidebook](assets/mcp-guidebook.png)
 
 **🔗 [MCP: The Illustrated Guidebook](https://mcp.dailydoseofds.com)**
 
-- **Edition:** 2025 Edition
-- **Status:** FREE
-- **Projects:** 10+ hands-on projects
-- **Focus:** Model Context Protocol implementation
+- **Phiên bản:** Phiên bản 2025
+- **Trạng thái:** MIỄN PHÍ
+- **Dự án:** Hơn 10 dự án thực hành
+- **Trọng tâm:** Triển khai Model Context Protocol
 
 ---
 
-## 9️⃣ Project-based Learning
+## 9️⃣ Học qua dự án
 
-**This GitHub repo contains 75+ projects on AI Engineering covering:**
+**Kho lưu trữ GitHub này chứa hơn 75 dự án về Kỹ thuật AI bao gồm:**
 
-- LLMs and RAGs
-- Real-world AI agent applications
-- Examples to implement, adapt, and scale in your projects
+- LLM và RAG
+- Các ứng dụng AI Agent trong thực tế
+- Các ví dụ để triển khai, tùy biến và mở rộng quy mô trong dự án của bạn
 
 ![AI Engineering Hub](assets/ai-engg-hub.png)
 
 **🔗 [AI Engineering Hub - GitHub](https://github.com/patchy631/ai-engineering-hub)**
 
-**What you'll find:**
-- In-depth tutorials on LLMs and RAGs
-- Real-world AI agent applications
-- Examples to implement, adapt, and scale in your projects
-- Resources for all skill levels
+**Những gì bạn sẽ tìm thấy:**
+- Các hướng dẫn chuyên sâu về LLM và RAG
+- Các ứng dụng AI Agent trong thực tế
+- Các ví dụ để triển khai, tùy biến và mở rộng quy mô trong dự án của bạn
+- Tài nguyên cho mọi trình độ kỹ năng
 
 ---
 
-## 🔟 Books
+## 🔟 Sách
 
-**Every AI engineer building real-world applications should read this book.**
+**Mọi kỹ sư AI xây dựng ứng dụng thực tế đều nên đọc cuốn sách này.**
 
-Chip Huyen's book is one of the best on AI Engineering.
+Cuốn sách của Chip Huyen là một trong những cuốn hay nhất về Kỹ thuật AI (AI Engineering).
 
 ![AI Engineering Book](assets/ai-engg-book.png)
 
 **🔗 [AI Engineering Book - GitHub](https://github.com/chiphuyen/aie-book)**
 
-**What you'll learn:**
-- Understand what AI engineering is and how it differs from traditional ML engineering
-- Learn the process for developing an AI application
-- Explore various model adaptation techniques
-- Examine bottlenecks for latency and cost when serving foundation models
-- Choose the right model, metrics, data, and developmental patterns
+**Những gì bạn sẽ học được:**
+- Hiểu kỹ thuật AI (AI engineering) là gì và khác biệt như thế nào so với kỹ thuật ML truyền thống
+- Học quy trình phát triển một ứng dụng AI
+- Khám phá các kỹ thuật thích ứng mô hình khác nhau
+- Xem xét các nút thắt về độ trễ và chi phí khi phục vụ các mô hình nền tảng (foundation models)
+- Lựa chọn đúng mô hình, chỉ số đánh giá, dữ liệu và các mẫu phát triển
 
 ---
 
-## 🎯 Learning Path Summary
+## 🎯 Tóm tắt Lộ trình Học tập
 
-1. **Foundation** → Master Python programming
-2. **AI Basics** → Learn Python for AI applications
-3. **Mathematics** → Build strong math fundamentals
-4. **Understanding** → Grasp how LLMs work internally
-5. **Research** → Learn to build neural networks from scratch
-6. **Agents** → Understand effective agent design patterns
-7. **Application** → Build multi-agent systems
-8. **Integration** → Connect agents to external tools and APIs
-9. **Practice** → Work on real-world projects
-10. **Mastery** → Deep dive into production AI engineering
+1. **Nền tảng** → Làm chủ lập trình Python
+2. **AI Cơ bản** → Học Python cho các ứng dụng AI
+3. **Toán học** → Xây dựng nền tảng toán học vững chắc
+4. **Hiểu biết** → Nắm bắt cách LLM hoạt động bên trong
+5. **Nghiên cứu** → Học cách xây dựng mạng nơ-ron từ con số 0
+6. **Agents** → Hiểu các mẫu thiết kế agent hiệu quả
+7. **Ứng dụng** → Xây dựng các hệ thống đa agent
+8. **Tích hợp** → Kết nối các agent với công cụ và API bên ngoài
+9. **Thực hành** → Làm việc trên các dự án thực tế
+10. **Làm chủ** → Đi sâu vào kỹ thuật AI ở môi trường production
 
 ---
 
-## 🤝 Contributing
+## 🤝 Đóng góp
 
-Found this roadmap helpful? Star ⭐ this repository and share it with others!
+Bạn thấy lộ trình này hữu ích? Hãy tặng sao ⭐ cho kho lưu trữ này và chia sẻ với những người khác!
 
-*Happy Learning! 🚀*
+*Chúc bạn học tốt! 🚀*

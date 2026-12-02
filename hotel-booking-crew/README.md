@@ -1,43 +1,42 @@
-# Build a multi-agent hotel booking crew using DeepSeek-R1
+# Xây dựng đội ngũ AI Agent đặt phòng khách sạn sử dụng DeepSeek-R1
 
-In this tutorial we are building a 100% local multi-agent hotel booking crew. It find the cheapest and best hotels for you and uses DeepSeek-R1 running locally.
+Trong hướng dẫn này, chúng ta sẽ xây dựng một đội ngũ đa tác tử (multi-agent crew) đặt phòng khách sạn chạy 100% cục bộ. Hệ thống giúp tìm kiếm các khách sạn tốt nhất với giá rẻ nhất cho bạn và sử dụng DeepSeek-R1 chạy trên máy cục bộ.
 
-It features [Browserbase](https://dub.sh/bb1) to create a headless browser tool for the agents and CrewAI for multi-agent orchestration.
+Hệ thống tích hợp [Browserbase](https://dub.sh/bb1) để tạo công cụ trình duyệt không giao diện (headless browser) cho các Agent và sử dụng CrewAI để điều phối đa tác tử.
 
-### Setup
+### Cài đặt
 
-To sync dependencies, run:
+Để đồng bộ các thư viện phụ thuộc, chạy lệnh:
 
 ```sh
 uv sync
 ```
 
-### Environment Variables
+### Biến môi trường
 
-You need to set up the following environment variables:
+Bạn cần thiết lập các biến môi trường sau:
 
 ```sh
 BROWSERBASE_API_KEY=...
 OPENAI_API_KEY=... (not required for locally running)
 ```
-[Get your browser base API key here](https://dub.sh/bb1)
+[Lấy Browserbase API Key tại đây](https://dub.sh/bb1)
 
-OpenAI API key needed only when you are running app_openai.py. app.py uses a locally running DeepSeek with Ollama. ([how to setup local llm](https://ollama.com/library/deepseek-r1))
+OpenAI API Key chỉ cần thiết khi bạn chạy `app_openai.py`. `app.py` sử dụng DeepSeek chạy cục bộ với Ollama. ([hướng dẫn thiết lập LLM cục bộ](https://ollama.com/library/deepseek-r1))
 
-Ensure these variables are configured correctly before running the application use `.env.example` as reference and create your own `.env` file.
+Hãy đảm bảo các biến này được cấu hình chính xác trước khi chạy ứng dụng, sử dụng `.env.example` làm mẫu và tạo tệp `.env` của riêng bạn.
 
-Run the streamlit app using `streamlit run app.py`
+Chạy ứng dụng Streamlit bằng lệnh `streamlit run app.py`
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
+**Nhận MIỄN PHÍ Sách điện tử Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật những hướng dẫn mới nhất, góc nhìn chuyên sâu và tài nguyên độc quyền. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
-
+Mọi đóng góp đều được hoan nghênh! Vui lòng fork kho lưu trữ và gửi pull request kèm theo các cải tiến của bạn.

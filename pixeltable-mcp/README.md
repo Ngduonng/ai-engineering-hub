@@ -1,81 +1,81 @@
 # Pixeltable MCP Server
 
-We're building a unified multimodal data storage and orchestration solution powered by Pixeltable. It enables incremental storage, transformation, indexing, and orchestration of your multimodal data—providing a single, seamless way to store and search across text, images, audio, and video.
+Chúng tôi đang xây dựng một giải pháp lưu trữ và điều phối dữ liệu đa phương thức hợp nhất dựa trên Pixeltable. Giải pháp này cho phép lưu trữ gia tăng, chuyển đổi, lập chỉ mục và điều phối dữ liệu đa phương thức của bạn—cung cấp một cách thức duy nhất, liền mạch để lưu trữ và tìm kiếm trên văn bản, hình ảnh, âm thanh và video.
 
-To demonstrate the usage, we have created MCP servers on top of Pixeltable infra for different modalities and connected them to Agents powered by local LLMs. You can also use these servers as part of your own solution.
+Để minh họa cách sử dụng, chúng tôi đã tạo các MCP server trên nền hạ tầng Pixeltable cho các phương thức khác nhau và kết nối chúng với các Agent chạy bằng LLM cục bộ. Bạn cũng có thể sử dụng các server này như một phần trong giải pháp của riêng mình.
 
-How It Works:
+Cách thức hoạt động:
 
-1.  **Query Submission**: A user submits a query of any modality (text, image, video, or audio).
-2.  **Smart Routing**: A **Router Agent** classifies the query and directs it to the appropriate specialist.
-3.  **Specialist Execution**: The designated **Specialist Agent** (Document, Image, Video, or Audio) uses its dedicated Pixeltable MCP server to execute the task—be it indexing, insertion, or searching.
-4.  **Response Synthesis**: The output is then passed to a **Synthesis Agent**.
-5.  **Final Output**: This final agent refines the retrieved information into a polished, user-friendly response.
+1.  **Gửi truy vấn**: Người dùng gửi một truy vấn thuộc bất kỳ phương thức nào (văn bản, hình ảnh, video hoặc âm thanh).
+2.  **Định tuyến thông minh**: Một **Router Agent** phân loại truy vấn và chuyển tiếp đến agent chuyên trách phù hợp.
+3.  **Thực thi chuyên trách**: **Specialist Agent** được chỉ định (Document, Image, Video hoặc Audio) sử dụng Pixeltable MCP server chuyên dụng của mình để thực thi tác vụ—có thể là lập chỉ mục, chèn dữ liệu hoặc tìm kiếm.
+4.  **Tổng hợp phản hồi**: Kết quả đầu ra sau đó được chuyển đến **Synthesis Agent**.
+5.  **Kết quả cuối cùng**: Agent cuối cùng này tinh chỉnh thông tin truy xuất được thành một phản hồi hoàn chỉnh, thân thiện với người dùng.
 
-We use:
+Chúng tôi sử dụng:
 
-- [Pixeltable](https://docs.pixeltable.com) for multimodal AI data infrastructure
-- [CrewAI](https://docs.crewai.com) for multi-agent orchestration
-- [Ollama](https://ollama.com) for running large language models locally
+- [Pixeltable](https://docs.pixeltable.com) làm hạ tầng dữ liệu AI đa phương thức
+- [CrewAI](https://docs.crewai.com) để điều phối đa agent
+- [Ollama](https://ollama.com) để chạy các mô hình ngôn ngữ lớn cục bộ
 
-## Set Up
+## Thiết lập
 
-Follow these steps one by one:
+Thực hiện lần lượt từng bước sau:
 
-### Create .env File
+### Tạo tệp .env
 
-Create a `.env` file in the root directory of your project with the following content:
+Tạo một tệp `.env` trong thư mục gốc của dự án với nội dung sau:
 
 ```env
 OPENAI_API_KEY=<your_openai_api_key>
 ```
 
-### Download Ollama
+### Tải xuống Ollama
 
-Download and install [Ollama](https://ollama.com/download) for your operating system. Ollama is used to run large language models locally.
+Tải xuống và cài đặt [Ollama](https://ollama.com/download) cho hệ điều hành của bạn. Ollama được sử dụng để chạy các mô hình ngôn ngữ lớn cục bộ.
 
-For example, on linux, you can use the following command:
+Ví dụ, trên Linux, bạn có thể sử dụng lệnh sau:
 
 ```bash
 curl -fsSL https://ollama.com/install.sh | sh
 ```
 
-Pull the required model:
+Kéo mô hình cần thiết:
 
 ```bash
 ollama pull gemma3
 ```
 
-### Install Dependencies
+### Cài đặt các thư viện phụ thuộc
 
 ```bash
 uv sync
 ```
 
-## Run MCP Server
+## Chạy MCP Server
 
-To run all 4 (audio, video, image, and doc) Pixeltable MCP servers, execute the following docker compose command:
+Để chạy cả 4 Pixeltable MCP server (audio, video, image và doc), hãy thực thi lệnh docker compose sau:
 
 ```bash
 docker compose --env-file .env up --build
 ```
 
-Each service runs on its designated port (8080 for audio, 8081 for video, 8082 for image, 8083 for doc).
+Mỗi dịch vụ chạy trên cổng được chỉ định riêng (8080 cho audio, 8081 cho video, 8082 cho image, 8083 cho doc).
 
-## Use MCP Server
+## Sử dụng MCP Server
 
-Our Pixeltable servers are ready, so now it's time to integrate the MCP servers as tools within CrewAI!
+Các Pixeltable server của chúng ta đã sẵn sàng, giờ là lúc tích hợp các MCP server làm công cụ bên trong CrewAI!
 
-We will create crews of agents linked to their respective Pixeltable MCP servers for tool discovery and execution. Next, we will use the CrewAI flow to orchestrate a multimodal, multi-agent system capable of performing complex tasks such as audio and video indexing, semantic image search, and more.
+Chúng ta sẽ tạo các crew gồm các agent liên kết với từng Pixeltable MCP server tương ứng để khám phá và thực thi công cụ. Tiếp theo, chúng ta sẽ sử dụng CrewAI flow để điều phối một hệ thống đa phương thức, đa agent có khả năng thực hiện các tác vụ phức tạp như lập chỉ mục âm thanh và video, tìm kiếm hình ảnh theo ngữ nghĩa và nhiều hơn nữa.
 
-Please refer to the `crewai_mcp.ipynb` notebook for detailed instructions and the complete code to build the CrewAI flow described above.
+Vui lòng tham khảo notebook `crewai_mcp.ipynb` để biết hướng dẫn chi tiết và mã nguồn đầy đủ nhằm xây dựng CrewAI flow được mô tả ở trên.
 
-## 📬 Stay Updated with Our Newsletter!
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
 
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+**Nhận MIỄN PHÍ eBook Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn mới nhất, kiến thức chuyên sâu và tài nguyên độc quyền. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Feel free to fork this repository and submit pull requests with your improvements.
+Mọi đóng góp đều được hoan nghênh! Hãy thoải mái fork repository này và gửi pull request với các cải tiến của bạn.

@@ -1,35 +1,35 @@
 # Database Memory Agent
 
-We're building a Database Memory Agent with RAG (Retrieval Augmented Generation) capabilities that integrates MongoDB Atlas Vector Search for semantic document retrieval, Voyage AI for embeddings, and OpenAI for intelligent responses. The agent uses tools (vector search and calculator) to answer questions from uploaded documents and perform calculations, with context-aware memory across conversations.
+Chúng ta đang xây dựng một Database Memory Agent có khả năng RAG (Retrieval Augmented Generation) tích hợp MongoDB Atlas Vector Search để truy xuất tài liệu theo ngữ nghĩa, Voyage AI cho embeddings và OpenAI cho các phản hồi thông minh. Agent sử dụng các công cụ (tìm kiếm vector và máy tính) để trả lời câu hỏi từ tài liệu đã tải lên và thực hiện các phép tính, với bộ nhớ nhận biết ngữ cảnh xuyên suốt các cuộc hội thoại.
 
-We use:
+Chúng ta sử dụng:
 
-- [MongoDB Atlas Vector Search](https://www.mongodb.com/products/platform/atlas-vector-search) for semantic search and document storage
-- [Voyage AI](https://www.voyageai.com/) for generating embeddings (voyage-3-large model)
-- [OpenAI](https://openai.com/) for LLM responses (gpt-4o)
-- [Streamlit](https://streamlit.io/) to wrap the logic in an interactive UI
+- [MongoDB Atlas Vector Search](https://www.mongodb.com/products/platform/atlas-vector-search) để tìm kiếm ngữ nghĩa và lưu trữ tài liệu
+- [Voyage AI](https://www.voyageai.com/) để tạo embeddings (mô hình `voyage-3-large`)
+- [OpenAI](https://openai.com/) cho phản hồi LLM (`gpt-4o`)
+- [Streamlit](https://streamlit.io/) để đóng gói logic vào một giao diện người dùng tương tác
 
-## Set Up
+## Thiết lập
 
-### Prerequisites
+### Điều kiện tiên quyết
 
-You must have the following:
+Bạn cần có những thành phần sau:
 
-- One of the following MongoDB cluster types:
+- Một trong các loại cluster MongoDB sau:
 
-  - An [Atlas cluster](https://www.mongodb.com/docs/atlas/tutorial/create-new-cluster/) running MongoDB version 6.0.11, 7.0.2, or later. Ensure that your IP address (Internet Protocol address) is included in your Atlas project's [access list](https://www.mongodb.com/docs/atlas/security/ip-access-list/).
+  - Một [Atlas cluster](https://www.mongodb.com/docs/atlas/tutorial/create-new-cluster/) chạy MongoDB phiên bản 6.0.11, 7.0.2 trở lên. Đảm bảo địa chỉ IP (địa chỉ Giao thức Internet) của bạn được thêm vào [danh sách truy cập](https://www.mongodb.com/docs/atlas/security/ip-access-list/) của dự án Atlas.
 
-  - A local Atlas deployment created using the Atlas CLI. To learn more, see [Create a Local Atlas Deployment](https://www.mongodb.com/docs/atlas/cli/current/atlas-cli-deploy-local/).
+  - Một bản triển khai Atlas cục bộ được tạo bằng Atlas CLI. Để tìm hiểu thêm, xem [Create a Local Atlas Deployment](https://www.mongodb.com/docs/atlas/cli/current/atlas-cli-deploy-local/).
 
-  - A MongoDB Community or Enterprise cluster with [Search and Vector Search](https://www.mongodb.com/docs/manual/administration/install-community/#std-label-community-search-deploy) installed.
+  - Một cluster MongoDB Community hoặc Enterprise đã cài đặt [Search and Vector Search](https://www.mongodb.com/docs/manual/administration/install-community/#std-label-community-search-deploy).
 
-- A Voyage AI API key.
+- Một Voyage AI API key.
 
-- An OpenAI API key.
+- Một OpenAI API key.
 
-### Configure Environment Variables
+### Cấu hình biến môi trường
 
-Copy `.env.example` to `.env` and configure the following environment variables:
+Sao chép `.env.example` sang `.env` và cấu hình các biến môi trường sau:
 
 ```env
 MONGODB_URI="<mongodb-connection-string>"
@@ -37,53 +37,53 @@ VOYAGE_API_KEY="<your-voyage-api-key>"
 OPENAI_API_KEY="<your-openai-api-key>"
 ```
 
-Replace `<mongodb-connection-string>` with the connection string for your Atlas cluster or local Atlas deployment.
+Thay thế `<mongodb-connection-string>` bằng chuỗi kết nối cho Atlas cluster hoặc bản triển khai Atlas cục bộ của bạn.
 
 **Atlas Cluster:**
 
-Your connection string should use the following format:
+Chuỗi kết nối của bạn nên sử dụng định dạng sau:
 
 ```
 mongodb+srv://<db_username>:<db_password>@<clusterName>.<hostname>.mongodb.net
 ```
 
-To learn more, see [Connect to a Cluster via Drivers](https://www.mongodb.com/docs/atlas/driver-connection/).
+Để tìm hiểu thêm, xem [Connect to a Cluster via Drivers](https://www.mongodb.com/docs/atlas/driver-connection/).
 
-**Local or Self-Managed:**
+**Cục bộ hoặc tự vận hành (Self-Managed):**
 
-Your connection string should use the following format:
+Chuỗi kết nối của bạn nên sử dụng định dạng sau:
 
 ```
 mongodb://localhost:<port-number>/?directConnection=true
 ```
 
-To learn more, see [Connection Strings](https://www.mongodb.com/docs/manual/reference/connection-string/).
+Để tìm hiểu thêm, xem [Connection Strings](https://www.mongodb.com/docs/manual/reference/connection-string/).
 
-### Install Dependencies
+### Cài đặt thư viện phụ thuộc
 
 ```bash
 uv sync
 ```
 
-### Run the Application
+### Chạy ứng dụng
 
-Run the application with:
+Chạy ứng dụng bằng lệnh:
 
 ```bash
 streamlit run app.py
 ```
 
-Or use the CLI version:
+Hoặc sử dụng phiên bản CLI:
 
 ```bash
 python main.py
 ```
 
-[Get your Voyage AI API keys here](https://dashboard.voyageai.com/)
+[Lấy Voyage AI API key của bạn tại đây](https://dashboard.voyageai.com/)
 
-[Get your OpenAI API keys here](https://platform.openai.com/api-keys)
+[Lấy OpenAI API key của bạn tại đây](https://platform.openai.com/api-keys)
 
-## Project Structure
+## Cấu trúc dự án
 
 ```
 database-memory-agent/
@@ -99,12 +99,12 @@ database-memory-agent/
 └── README.md           # This file
 ```
 
-## 📬 Stay Updated with Our Newsletter!
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
 
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+**Nhận miễn phí eBook Data Science** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi đăng ký bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn, kiến thức chuyên sâu và tài nguyên độc quyền mới nhất. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Feel free to fork this repository and submit pull requests with your improvements.
+Mọi đóng góp đều được hoan nghênh! Hãy thoải mái fork repository này và gửi pull request với các cải tiến của bạn.

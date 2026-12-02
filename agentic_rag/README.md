@@ -1,42 +1,42 @@
 
-# Agentic RAG using CrewAI
+# Agentic RAG sử dụng CrewAI
 
-This project leverages CrewAI to build an Agentic RAG that can search through your docs and fallbacks to web search in case it doesn't find the answer in the docs, have option to use either of deep-seek-r1 or llama 3.2 that runs locally. More details un Running the app section below!
+Dự án này tận dụng CrewAI để xây dựng một hệ thống Agentic RAG có khả năng tìm kiếm trong tài liệu của bạn và tự động chuyển sang tìm kiếm trên web trong trường hợp không tìm thấy câu trả lời trong tài liệu, đồng thời có tùy chọn sử dụng một trong hai mô hình deep-seek-r1 hoặc llama 3.2 chạy cục bộ. Xem thêm chi tiết trong phần Chạy ứng dụng bên dưới!
 
-Before that, make sure you grab your FireCrawl API keys to search the web.
+Trước đó, hãy đảm bảo bạn đã lấy API Key FireCrawl để tìm kiếm trên web.
 
-**Get API Keys**:
+**Lấy API Key**:
    - [FireCrawl](https://www.firecrawl.dev/i/api)
 
-### Watch Demo on YouTube
+### Xem bản demo trên YouTube
 [![Watch Demo on YouTube](https://github.com/patchy631/ai-engineering-hub/blob/main/agentic_rag/thumbnail/thumbnail.png)](https://youtu.be/O4yBW_GTRk0)
 
 
-## Installation and setup
+## Cài đặt và Thiết lập
 
-**Get API Keys**:
+**Lấy API Key**:
    - [FireCrawl](https://www.firecrawl.dev/i/api)
 
 
-**Install Dependencies**:
-   Ensure you have Python 3.11 or later installed.
+**Cài đặt các thư viện phụ thuộc**:
+   Đảm bảo bạn đã cài đặt Python 3.11 trở lên.
    ```bash
    pip install crewai crewai-tools chonkie[semantic] markitdown qdrant-client fastembed
    ```
 
-**Running the app**:
+**Chạy ứng dụng**:
 
-To use deep-seek-rq use command ``` streamlit run app_deep_seek.py ```, for llama 3.2 use command ``` streamlit run app_llama3.2.py ```
+Để sử dụng deep-seek-rq hãy dùng lệnh ``` streamlit run app_deep_seek.py ```, còn với llama 3.2 hãy dùng lệnh ``` streamlit run app_llama3.2.py ```
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
+**Nhận ngay một cuốn eBook Khoa học Dữ liệu MIỄN PHÍ** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật các hướng dẫn, phân tích chuyên sâu và tài nguyên độc quyền mới nhất. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
+Chúng tôi luôn hoan nghênh mọi đóng góp! Vui lòng fork kho lưu trữ và gửi pull request kèm theo các cải tiến của bạn.

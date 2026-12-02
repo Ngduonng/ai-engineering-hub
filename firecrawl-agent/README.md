@@ -1,105 +1,105 @@
 # FireCrawl Agentic RAG Workflow
 
-This project implements an intelligent RAG (Retrieval-Augmented Generation) system using FireCrawl for web search capabilities and LlamaIndex for document processing. The system combines document retrieval with web search to provide comprehensive and accurate answers to user queries.
+Dự án này triển khai một hệ thống RAG (Retrieval-Augmented Generation) thông minh sử dụng FireCrawl cho khả năng tìm kiếm web và LlamaIndex để xử lý tài liệu. Hệ thống kết hợp truy xuất tài liệu với tìm kiếm web nhằm cung cấp câu trả lời toàn diện và chính xác cho các truy vấn của người dùng.
 
-## Features
+## Tính năng
 
-- **Document Upload & Processing**: Upload PDF documents for intelligent indexing
-- **Corrective RAG Workflow**: Advanced workflow that combines document retrieval with web search
-- **FireCrawl Integration**: Real-time web search capabilities for enhanced information retrieval
-- **Streamlit UI**: User-friendly web interface for document upload and chat
-- **Multiple LLM Support**: Compatible with OpenAI, Ollama, LMStudio, and other LLM providers
-- **Vector Storage**: Uses Milvus for efficient document storage and retrieval
-- **Relevance Filtering**: Intelligent filtering of retrieved documents for better accuracy
+- **Tải lên & Xử lý tài liệu**: Tải lên tài liệu PDF để lập chỉ mục (indexing) thông minh
+- **Corrective RAG Workflow**: Workflow nâng cao kết hợp truy xuất tài liệu với tìm kiếm web
+- **Tích hợp FireCrawl**: Khả năng tìm kiếm web theo thời gian thực để tăng cường thu thập thông tin
+- **Giao diện Streamlit**: Giao diện web thân thiện với người dùng để tải lên tài liệu và trò chuyện
+- **Hỗ trợ nhiều LLM**: Tương thích với OpenAI, Ollama, LMStudio và các nhà cung cấp LLM khác
+- **Lưu trữ Vector**: Sử dụng Milvus để lưu trữ và truy xuất tài liệu hiệu quả
+- **Lọc mức độ liên quan**: Lọc thông minh các tài liệu được truy xuất để tăng độ chính xác
 
-## Tech Stack
+## Ngăn xếp công nghệ (Tech Stack)
 
-- **LlamaIndex**: Core RAG framework for document processing and retrieval
-- **FireCrawl**: Web scraping and search API for real-time information
-- **Streamlit**: Web application interface
-- **Milvus**: Vector databases for document storage
-- **FastEmbed**: High-performance embedding models
-- **OpenAI/Litellm**: LLM integration for text generation
+- **LlamaIndex**: Framework RAG cốt lõi để xử lý và truy xuất tài liệu
+- **FireCrawl**: API thu thập dữ liệu (web scraping) và tìm kiếm web để cập nhật thông tin thời gian thực
+- **Streamlit**: Giao diện ứng dụng web
+- **Milvus**: Vector Database để lưu trữ tài liệu
+- **FastEmbed**: Các mô hình Embedding hiệu suất cao
+- **OpenAI/Litellm**: Tích hợp LLM để sinh văn bản
 
-## Prerequisites
+## Yêu cầu tiên quyết
 
-- Python 3.11 or later
-- FireCrawl API key
-- OpenAI API key (or other LLM provider)
-- Sufficient disk space for document storage and caching
+- Python 3.11 trở lên
+- FireCrawl API Key
+- OpenAI API Key (hoặc nhà cung cấp LLM khác)
+- Đủ dung lượng đĩa để lưu trữ tài liệu và bộ nhớ đệm (cache)
 
-## Setup and Installation
+## Cài đặt và Thiết lập
 
-### 1. Get FireCrawl API Key
-- Visit [FireCrawl](https://firecrawl.dev/) and sign up for an account
-- Generate an API key from your dashboard
-- Store it in your environment variables
+### 1. Lấy FireCrawl API Key
+- Truy cập [FireCrawl](https://firecrawl.dev/) và đăng ký tài khoản
+- Tạo một API Key từ trang quản trị (dashboard) của bạn
+- Lưu khóa này vào biến môi trường của bạn
 
-### 2. Get OpenAI API Key
-- Visit [OpenAI Platform](https://platform.openai.com/) and create an account
-- Generate an API key
-- Store it in your environment variables
+### 2. Lấy OpenAI API Key
+- Truy cập [OpenAI Platform](https://platform.openai.com/) và tạo tài khoản
+- Tạo một API Key
+- Lưu khóa này vào biến môi trường của bạn
 
-### 3. Install Dependencies
+### 3. Cài đặt các thư viện phụ thuộc
 
-Using pip:
+Sử dụng pip:
 ```bash
 pip install -r requirements.txt
 ```
 
-Using uv (recommended):
+Sử dụng uv (khuyên dùng):
 ```bash
 uv sync
 ```
 
-### 4. Environment Setup
-Create a `.env` file in the project root:
+### 4. Thiết lập môi trường
+Tạo tệp `.env` ở thư mục gốc của dự án:
 ```bash
 FIRECRAWL_API_KEY="your_firecrawl_api_key_here"
 OPENAI_API_KEY="your_openai_api_key_here"
 ```
 
-## Running the Project
+## Chạy dự án
 
-### Option 1: Streamlit App (Recommended)
+### Tùy chọn 1: Ứng dụng Streamlit (Khuyên dùng)
 ```bash
 streamlit run app.py
 ```
 
-### Option 2: Start Server
+### Tùy chọn 2: Khởi động Server
 ```bash
 python start_server.py
 ```
 
-### Option 3: Jupyter Notebook
+### Tùy chọn 3: Jupyter Notebook
 ```bash
 jupyter notebook
 ```
 
-## How It Works
+## Cách thức hoạt động
 
-1. **Document Upload**: Users upload PDF documents through the Streamlit interface
-2. **Document Processing**: Documents are processed, embedded, and stored in vector databases
-3. **Query Processing**: User queries are processed through the Corrective RAG workflow
-4. **Retrieval**: Relevant documents are retrieved from the vector store
-5. **Web Search**: If needed, FireCrawl performs web searches for additional information
-6. **Answer Generation**: The LLM generates comprehensive answers using both document and web content
-7. **Relevance Filtering**: Results are filtered for relevance to ensure accuracy
+1. **Tải lên tài liệu**: Người dùng tải lên tài liệu PDF thông qua giao diện Streamlit
+2. **Xử lý tài liệu**: Tài liệu được xử lý, tạo Embedding và lưu trữ trong Vector Database
+3. **Xử lý truy vấn**: Truy vấn của người dùng được xử lý thông qua Corrective RAG Workflow
+4. **Truy xuất**: Các tài liệu liên quan được truy xuất từ Vector Store
+5. **Tìm kiếm web**: Nếu cần thiết, FireCrawl sẽ thực hiện tìm kiếm web để bổ sung thông tin
+6. **Sinh câu trả lời**: LLM tạo câu trả lời toàn diện bằng cách sử dụng cả nội dung tài liệu và nội dung web
+7. **Lọc mức độ liên quan**: Kết quả được lọc theo mức độ liên quan để đảm bảo độ chính xác
 
-## Workflow Architecture
+## Kiến trúc Workflow
 
-The Corrective RAG workflow consists of several key steps:
+Corrective RAG Workflow bao gồm một số bước chính:
 
 ![Workflow Architecture](assets/animation.gif)
 
-- **Start Event**: Initializes the workflow with user query
-- **Retrieve**: Retrieves relevant documents from vector store
-- **Web Search**: Performs web searches using FireCrawl when needed
-- **Query Processing**: Combines document and web search results
-- **Answer Generation**: Generates final response using LLM
+- **Start Event**: Khởi tạo Workflow với truy vấn của người dùng
+- **Retrieve**: Truy xuất các tài liệu liên quan từ Vector Store
+- **Web Search**: Thực hiện tìm kiếm web bằng FireCrawl khi cần thiết
+- **Query Processing**: Kết hợp kết quả từ tài liệu và tìm kiếm web
+- **Answer Generation**: Tạo phản hồi cuối cùng bằng LLM
 
 
-## Project Structure
+## Cấu trúc dự án
 
 ```
 firecrawl-agent/
@@ -113,27 +113,27 @@ firecrawl-agent/
 └── README.md             # This file
 ```
 
-## 🔑 Configuration
+## 🔑 Cấu hình
 
-The system supports various configuration options:
+Hệ thống hỗ trợ nhiều tùy chọn cấu hình khác nhau:
 
-- **LLM Models**: OpenAI GPT-4, Ollama models, LMStudio, etc.
-- **Embedding Models**: FastEmbed models (default: BAAI/bge-large-en-v1.5)
-- **Vector Stores**: Milvus
-- **Timeout Settings**: Configurable workflow execution timeouts
-- **Cache Settings**: HuggingFace model caching and document caching
+- **Mô hình LLM**: OpenAI GPT-4, các mô hình Ollama, LMStudio, v.v.
+- **Mô hình Embedding**: Các mô hình FastEmbed (mặc định: `BAAI/bge-large-en-v1.5`)
+- **Vector Store**: Milvus
+- **Thiết lập Timeout**: Có thể cấu hình thời gian chờ thực thi Workflow
+- **Thiết lập Cache**: Lưu bộ nhớ đệm mô hình HuggingFace và tài liệu
 
-## 🚨 Troubleshooting
+## 🚨 Khắc phục sự cố
 
-### Common Issues
+### Các vấn đề thường gặp
 
-1. **API Key Errors**: Ensure your FireCrawl and OpenAI API keys are correctly set
-2. **Memory Issues**: Large documents may require more memory; consider document chunking
-3. **Timeout Errors**: Increase timeout settings for complex queries
-4. **Vector Store Issues**: Clear storage directories if experiencing database corruption
+1. **Lỗi API Key**: Đảm bảo FireCrawl API Key và OpenAI API Key của bạn được thiết lập chính xác
+2. **Vấn đề bộ nhớ**: Các tài liệu lớn có thể cần nhiều bộ nhớ hơn; hãy cân nhắc chia nhỏ tài liệu (chunking)
+3. **Lỗi Timeout**: Tăng thời gian chờ cho các truy vấn phức tạp
+4. **Vấn đề Vector Store**: Xóa các thư mục lưu trữ nếu cơ sở dữ liệu gặp lỗi hỏng dữ liệu
 
-### Debug Mode
-Enable debug logging by setting verbose mode in the workflow initialization:
+### Chế độ Debug
+Bật ghi log gỡ lỗi (debug logging) bằng cách thiết lập chế độ `verbose` khi khởi tạo Workflow:
 ```python
 workflow = CorrectiveRAGWorkflow(
     index=index,
@@ -143,19 +143,18 @@ workflow = CorrectiveRAGWorkflow(
 )
 ```
 
-## Contributing
+## Đóng góp
 
-Contributions are welcome! Please feel free to submit a pull request. For major changes, please open an issue first to discuss what you would like to change.
+Mọi đóng góp đều được hoan nghênh! Vui lòng gửi pull request. Đối với các thay đổi lớn, hãy mở issue trước để thảo luận về những gì bạn muốn thay đổi.
 
-## License
+## Giấy phép
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+Dự án này được cấp phép theo Giấy phép MIT - xem tệp LICENSE để biết thêm chi tiết.
 
-## Acknowledgments
+## Lời cảm ơn
 
-- [LlamaIndex](https://github.com/run-llama/llama_index) for the RAG framework
-- [Beam](https://github.com/beam-cloud/beta9/) for deployment
-- [FireCrawl](https://firecrawl.dev/) for web scraping capabilities
-- [Streamlit](https://streamlit.io/) for the web interface
-- [Milvus](https://milvus.io/) for vector storage
-
+- [LlamaIndex](https://github.com/run-llama/llama_index) cho framework RAG
+- [Beam](https://github.com/beam-cloud/beta9/) cho việc triển khai
+- [FireCrawl](https://firecrawl.dev/) cho khả năng thu thập dữ liệu web
+- [Streamlit](https://streamlit.io/) cho giao diện web
+- [Milvus](https://milvus.io/) cho lưu trữ vector

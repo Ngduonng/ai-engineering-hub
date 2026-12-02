@@ -1,36 +1,35 @@
-# RAG app powered by Meta's Llama 4
+# Ứng dụng RAG sử dụng Llama 4 của Meta
 
-This tutorials build a RAG app powered by [LlamaIndex](https://www.llamaindex.ai/) and Meta's latest Llama 4.
+Bài hướng dẫn này xây dựng một ứng dụng RAG sử dụng [LlamaIndex](https://www.llamaindex.ai/) và mô hình Llama 4 mới nhất của Meta.
 
-### Setup
+### Thiết lập
 
-To sync dependencies, run:
+Để đồng bộ các gói phụ thuộc, chạy lệnh:
 
 ```sh
 uv sync
 ```
 
-### Environment Variables
+### Biến môi trường
 
-You need to set up the following environment variables:
+Bạn cần thiết lập biến môi trường sau:
 
 ```sh
 CEREBRAS_API_KEY=...
 ```
-Ensure these variables are configured correctly before running the application use `.env.example` as reference and create your own `.env` file.
+Đảm bảo biến này được cấu hình chính xác trước khi chạy ứng dụng; hãy tham khảo `.env.example` và tạo tệp `.env` của riêng bạn.
 
-Run the streamlit app using `streamlit run app.py`
+Chạy ứng dụng Streamlit bằng lệnh `streamlit run app.py`
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
+**Nhận MIỄN PHÍ eBook Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Data Science khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn mới nhất, góc nhìn chuyên sâu và tài nguyên độc quyền. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
-
+Chúng tôi luôn hoan nghênh mọi đóng góp! Vui lòng fork repository và gửi pull request với những cải tiến của bạn.

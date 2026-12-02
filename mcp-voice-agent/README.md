@@ -1,30 +1,30 @@
-# MCP-powered voice agent
+# Voice Agent tích hợp MCP
 
-This project implements a voice agent that combines web search capabilities via Firecrawl with Supabase database operations through MCP (Model Context Protocol).
+Dự án này triển khai một voice agent kết hợp khả năng tìm kiếm web thông qua Firecrawl với các thao tác cơ sở dữ liệu Supabase thông qua MCP (Model Context Protocol).
 
-## Installation
+## Cài đặt
 
-Ensure you have Python 3.x installed and run:
+Đảm bảo bạn đã cài đặt Python 3.x và chạy lệnh:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Implementation: agent.py
+## Triển khai: agent.py
 
-This implementation uses AssemblyAI's services for speech-to-text, along with Firecrawl for web search and Supabase for database operations.
+Bản triển khai này sử dụng dịch vụ của AssemblyAI cho chuyển đổi giọng nói thành văn bản (speech-to-text), cùng với Firecrawl cho tìm kiếm web và Supabase cho các thao tác cơ sở dữ liệu.
 
-### Requirements
+### Yêu cầu
 
 - Firecrawl API key
 - Supabase access token
 - OpenAI API key
 - AssemblyAI API key
-- LiveKit credentials
+- Thông tin xác thực LiveKit
 
-### Setup
+### Thiết lập
 
-Copy `.env.example` to `.env` and configure the following environment variables:
+Sao chép `.env.example` sang `.env` và cấu hình các biến môi trường sau:
 
 ```
 FIRECRAWL_API_KEY=your_firecrawl_api_key
@@ -36,36 +36,36 @@ LIVEKIT_API_KEY=your_livekit_api_key
 LIVEKIT_API_SECRET=your_livekit_api_secret
 ```
 
-### Running
+### Chạy ứng dụng
 
-Start the agent using:
+Khởi động agent bằng lệnh:
 
 ```bash
 python agent.py
 ```
 
-The agent will:
-1. Connect to LiveKit
-2. Initialize the MCP server for Supabase integration
-3. Set up voice interaction capabilities
-4. Start listening for user input
+Agent sẽ thực hiện:
+1. Kết nối tới LiveKit
+2. Khởi tạo MCP server để tích hợp Supabase
+3. Thiết lập các tính năng tương tác bằng giọng nói
+4. Bắt đầu lắng nghe đầu vào từ người dùng
 
-## Features
+## Tính năng
 
-- Real-time web search using Firecrawl
-- Supabase database integration via MCP
-- Voice interaction capabilities:
+- Tìm kiếm web theo thời gian thực sử dụng Firecrawl
+- Tích hợp cơ sở dữ liệu Supabase thông qua MCP
+- Khả năng tương tác bằng giọng nói:
   - Silero VAD (Voice Activity Detection)
   - AssemblyAI Speech-to-Text
-  - OpenAI GPT-4 for language processing
-  - OpenAI TTS for text-to-speech
+  - OpenAI GPT-4 để xử lý ngôn ngữ
+  - OpenAI TTS cho chuyển đổi văn bản thành giọng nói (text-to-speech)
 
-## 📬 Stay Updated with Our Newsletter!
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
 
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+**Nhận MIỄN PHÍ eBook Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Data Science khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn mới nhất, góc nhìn chuyên sâu và tài nguyên độc quyền. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Feel free to fork this repository and submit pull requests with your improvements.
+Chúng tôi luôn hoan nghênh mọi đóng góp! Hãy thoải mái fork repository này và gửi pull request với những cải tiến của bạn.

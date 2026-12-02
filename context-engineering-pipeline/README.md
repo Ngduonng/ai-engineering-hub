@@ -1,44 +1,44 @@
-# Context Engineering with [Pixeltable](https://pixeltable.com/)
+# Context Engineering với [Pixeltable](https://pixeltable.com/)
 
-This project demonstrates **Context Engineering**—a sophisticated approach to building AI systems that intelligently manage and utilize context from multiple sources. The demo showcases how to combine Retrieval Augmented Generation (RAG), tool calling, and advanced memory management to create context-aware AI agents that can answer questions accurately using both external knowledge and conversation history.
+Dự án này minh họa **Context Engineering** — một cách tiếp cận tinh vi để xây dựng các hệ thống AI có khả năng quản lý và khai thác ngữ cảnh từ nhiều nguồn một cách thông minh. Bản demo trình diễn cách kết hợp Retrieval Augmented Generation (RAG), gọi công cụ (tool calling) và quản lý bộ nhớ (memory management) nâng cao để tạo ra các AI Agent nhận thức được ngữ cảnh, có thể trả lời câu hỏi chính xác dựa trên cả tri thức bên ngoài lẫn lịch sử hội thoại.
 
 ![Context Engineering Pipeline](assets/context_engineering_pipeline.jpg)
 
-How It Works:
+Cách thức hoạt động:
 
-1.  **Document Ingestion**: Financial documents are loaded into a Pixeltable database and automatically chunked for efficient retrieval.
-2.  **RAG Setup**: Documents are embedded using sentence transformers and indexed for semantic search, enabling the system to find relevant information from PDFs.
-3.  **Tool Integration**: Custom tools are created for document search (RAG) and external APIs (MCP servers), extending the agent's capabilities beyond text generation.
-4.  **Agent Creation**: An AI agent is configured with these tools and a system prompt that guides its behavior for context-aware responses.
-5.  **Memory Management**: The system implements both short-term memory (conversation history) and long-term memory (vector database) for persistent, searchable context.
-6.  **Context Engineering**: Multiple context sources (tool outputs, chat history, long-term memory) are intelligently combined and summarized to stay within token budgets.
-7.  **Response Generation**: A specialized response agent synthesizes all context sources into accurate, helpful answers while respecting a hierarchy of information sources.
+1.  **Nạp tài liệu (Document Ingestion)**: Các tài liệu tài chính được tải vào cơ sở dữ liệu Pixeltable và tự động chia nhỏ (chunking) để truy xuất hiệu quả.
+2.  **Thiết lập RAG**: Tài liệu được tạo Embedding bằng các mô hình sentence transformer và lập chỉ mục để tìm kiếm ngữ nghĩa, giúp hệ thống tìm được thông tin liên quan từ các tệp PDF.
+3.  **Tích hợp công cụ (Tool Integration)**: Các công cụ tùy chỉnh được tạo cho việc tìm kiếm tài liệu (RAG) và các API bên ngoài (máy chủ MCP), mở rộng năng lực của Agent vượt ra ngoài việc sinh văn bản.
+4.  **Tạo Agent**: Một AI Agent được cấu hình với các công cụ này cùng một system prompt định hướng hành vi để đưa ra câu trả lời có nhận thức ngữ cảnh.
+5.  **Quản lý bộ nhớ (Memory Management)**: Hệ thống triển khai cả bộ nhớ ngắn hạn (lịch sử hội thoại) và bộ nhớ dài hạn (Vector Database) để lưu trữ ngữ cảnh bền vững và có thể tìm kiếm được.
+6.  **Context Engineering**: Nhiều nguồn ngữ cảnh (đầu ra từ công cụ, lịch sử trò chuyện, bộ nhớ dài hạn) được kết hợp và tóm tắt thông minh để nằm gọn trong ngân sách Token.
+7.  **Sinh phản hồi (Response Generation)**: Một Agent phản hồi chuyên biệt tổng hợp tất cả các nguồn ngữ cảnh thành câu trả lời chính xác, hữu ích đồng thời tuân thủ thứ tự ưu tiên của các nguồn thông tin.
 
-We use:
+Chúng tôi sử dụng:
 
-- [Pixeltable](https://docs.pixeltable.com) for AI data infrastructure
-- [Pixelagent](https://github.com/pixeltable/pixelagent) for stateful agents
+- [Pixeltable](https://docs.pixeltable.com) cho hạ tầng dữ liệu AI
+- [Pixelagent](https://github.com/pixeltable/pixelagent) cho các Agent có trạng thái (stateful agents)
 
-## Set Up
+## Thiết lập
 
-Follow these steps one by one:
+Thực hiện lần lượt các bước sau:
 
-### Install Dependencies
+### Cài đặt các Dependency
 
 ```bash
 uv sync
 ```
 
-## Run Notebook
+## Chạy Notebook
 
-Please refer to the `context_engineering_notebook.ipynb` notebook for detailed instructions and the complete code to build the Context Engineering Pipeline using [Pixeltable ecosystem](https://pixeltable.com/).
+Vui lòng tham khảo notebook `context_engineering_notebook.ipynb` để xem hướng dẫn chi tiết và mã nguồn đầy đủ nhằm xây dựng Context Engineering Pipeline bằng [hệ sinh thái Pixeltable](https://pixeltable.com/).
 
-## 📬 Stay Updated with Our Newsletter!
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
 
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+**Nhận MIỄN PHÍ eBook Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn, góc nhìn chuyên sâu mới nhất và các tài nguyên độc quyền. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Feel free to fork this repository and submit pull requests with your improvements.
+Mọi đóng góp đều được hoan nghênh! Vui lòng fork kho lưu trữ này và gửi pull request kèm theo các cải tiến của bạn.

@@ -1,37 +1,37 @@
-# Context Engineering Pipeline for Research Assistant
+# Context Engineering Pipeline cho Trợ lý Nghiên cứu
 
-A comprehensive research assistant that combines multiple AI agents using CrewAI Flows to provide intelligent, multi-source responses to research queries.
+Một trợ lý nghiên cứu toàn diện kết hợp nhiều AI Agent sử dụng CrewAI Flows để cung cấp các phản hồi thông minh từ nhiều nguồn cho các truy vấn nghiên cứu.
 
-## Architecture Overview
+## Tổng quan kiến trúc
 
-This research assistant uses a multi-agent CrewAI Flow architecture with the following components:
+Trợ lý nghiên cứu này sử dụng kiến trúc CrewAI Flow đa tác nhân (multi-agent) với các thành phần sau:
 
-### Core Components
+### Các thành phần cốt lõi
 
-1. **Document Processing & RAG Pipeline**
-   - TensorLake for complex document parsing with structured extraction
-   - Voyage Context 3 embeddings for contextualized semantic understanding
-   - Milvus vector database for efficient similarity search
-   - OpenAI GPT models with structured output formatting
+1. **Xử lý tài liệu & RAG Pipeline**
+   - TensorLake để phân tích cú pháp (parse) tài liệu phức tạp kèm trích xuất có cấu trúc
+   - Voyage Context 3 Embeddings giúp hiểu ngữ nghĩa theo ngữ cảnh
+   - Milvus Vector Database để tìm kiếm tương đồng (similarity search) hiệu quả
+   - Các mô hình OpenAI GPT với định dạng đầu ra có cấu trúc
 
-2. **Memory Layer**
-   - Zep Cloud for persistent conversation memory
-   - User preference tracking
-   - Conversation summarization and context retrieval
+2. **Lớp bộ nhớ (Memory Layer)**
+   - Zep Cloud cho bộ nhớ hội thoại bền vững
+   - Theo dõi tùy chọn của người dùng
+   - Tóm tắt hội thoại và truy xuất ngữ cảnh
 
-3. **Web Search Integration**
-   - Firecrawl for real-time web search capabilities
-   - Retrieval of recent information not available in documents
+3. **Tích hợp tìm kiếm web**
+   - Firecrawl cho khả năng tìm kiếm web theo thời gian thực
+   - Truy xuất thông tin mới nhất không có sẵn trong tài liệu
 
-4. **Multi-Agent Flow Architecture**
-   - **RAG Agent**: Searches through parsed research documents
-   - **Memory Agent**: Retrieves conversation history and user preferences
-   - **Web Search Agent**: Finds recent web-based information
-   - **Tool Calling Agent**: Interfaces with external APIs (extensible)
-   - **Evaluator Agent**: Filters and ranks context relevance
-   - **Synthesizer Agent**: Creates coherent final responses
+4. **Kiến trúc Flow đa tác nhân**
+   - **RAG Agent**: Tìm kiếm xuyên suốt các tài liệu nghiên cứu đã được phân tích
+   - **Memory Agent**: Truy xuất lịch sử hội thoại và tùy chọn của người dùng
+   - **Web Search Agent**: Tìm kiếm thông tin mới nhất trên web
+   - **Tool Calling Agent**: Giao tiếp với các API bên ngoài (có thể mở rộng)
+   - **Evaluator Agent**: Lọc và xếp hạng mức độ liên quan của ngữ cảnh
+   - **Synthesizer Agent**: Tạo phản hồi cuối cùng mạch lạc
 
-## Flow Process
+## Quy trình Flow
 
 ```mermaid
 graph TD
@@ -74,7 +74,7 @@ graph TD
     style J fill:#f3e5f5
 ```
 
-## Project Structure
+## Cấu trúc dự án
 
 ```
 context-engineering-workflow/
@@ -113,10 +113,10 @@ context-engineering-workflow/
 └── 📄 README.md                    
 ```
 
-## Installation & Setup
+## Cài đặt & Thiết lập
     
-1. **Install dependencies:**
-    First, install `uv` and set up the environment:
+1. **Cài đặt các dependency:**
+    Đầu tiên, cài đặt `uv` và thiết lập môi trường:
     ```bash
     # MacOS/Linux
     curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -125,7 +125,7 @@ context-engineering-workflow/
     powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
     ```
 
-    Install dependencies:
+    Cài đặt các dependency:
     ```bash
     # Create a new directory for our project
     uv init research-assistant
@@ -141,8 +141,8 @@ context-engineering-workflow/
     uv sync
     ```
 
-2. **Set up environment variables:**
-   Create a `.env` file with your API keys:
+2. **Thiết lập biến môi trường:**
+   Tạo tệp `.env` với các API Key của bạn:
    ```env
    TENSORLAKE_API_KEY=your_tensorlake_key
    VOYAGE_API_KEY=your_voyage_key
@@ -151,65 +151,65 @@ context-engineering-workflow/
    FIRECRAWL_API_KEY=your_firecrawl_key
    ```
 
-   Get the API keys here:
+   Lấy các API Key tại đây:
    - [Tensorlake →](https://tensorlake.ai/)
    - [Zep AI →](https://www.getzep.com/)
    - [Firecrawl →](https://www.firecrawl.dev/)
    - [OpenAI →](https://openai.com)
    - [Voyage →](https://dashboard.voyageai.com/)
 
-4. **Prepare documents:**
-   Place your research documents in the `data/` directory (PDF format supported)
+4. **Chuẩn bị tài liệu:**
+   Đặt các tài liệu nghiên cứu của bạn vào thư mục `data/` (hỗ trợ định dạng PDF)
 
-## Usage
+## Cách sử dụng
 
 ```python
 uv run app.py or streamlit run app.py
 ```
 
-## Key Features
+## Tính năng nổi bật
 
-### 1. Extended citations support
-Each response includes comprehensive source attribution with a:
+### 1. Hỗ trợ trích dẫn mở rộng
+Mỗi phản hồi đều bao gồm thông tin ghi nhận nguồn đầy đủ với:
 
-#### 🎯 Source Relevance Summary
-- **Relevant Sources**: List of sources used
-- **Relevance Scores**: Confidence scores (0-1) for each source
-- **Reasoning**: Explanation of source selection
+#### 🎯 Tóm tắt mức độ liên quan của nguồn
+- **Nguồn liên quan**: Danh sách các nguồn đã sử dụng
+- **Điểm liên quan**: Điểm tin cậy (0-1) cho mỗi nguồn
+- **Lập luận**: Giải thích lý do lựa chọn nguồn
 
-### 2. Multi-Source Intelligence
-- Combines document knowledge, conversation memory, web search, and external APIs
-- Each source operates independently and in parallel for efficiency
+### 2. Trí tuệ đa nguồn
+- Kết hợp tri thức từ tài liệu, bộ nhớ hội thoại, tìm kiếm web và các API bên ngoài
+- Mỗi nguồn hoạt động độc lập và song song để tối ưu hiệu suất
 
-### 3. Intelligent Context Evaluation
-- Evaluator agent filters irrelevant information
-- Only relevant context is used for final response generation
+### 3. Đánh giá ngữ cảnh thông minh
+- Evaluator agent lọc bỏ thông tin không liên quan
+- Chỉ những ngữ cảnh phù hợp mới được dùng để sinh phản hồi cuối cùng
 
-### 4. Coherent Response Synthesis
-- Synthesizer agent creates well-structured responses
-- Proper citation and confidence scoring
-- Handles insufficient context gracefully
+### 4. Tổng hợp phản hồi mạch lạc
+- Synthesizer agent tạo ra các câu trả lời có cấu trúc rõ ràng
+- Trích dẫn nguồn và chấm điểm độ tin cậy hợp lý
+- Xử lý khéo léo khi ngữ cảnh không đủ thông tin
 
-### 5. Persistent Memory
-- Conversation history stored in Zep Cloud
-- User preferences and context maintained across sessions
-- Agentic memory with graph-based internal representations
+### 5. Bộ nhớ bền vững
+- Lịch sử hội thoại được lưu trữ trên Zep Cloud
+- Tùy chọn người dùng và ngữ cảnh được duy trì xuyên suốt các phiên
+- Agentic memory với biểu diễn nội bộ dạng đồ thị (graph-based)
 
-## API Requirements
+## Yêu cầu API
 
-- **TensorLake**: Document parsing and structured extraction
-- **Voyage AI**: Contextualized embeddings
-- **OpenAI**: Response generation with structured outputs
-- **Zep Cloud**: Persistent memory and conversation management
-- **Firecrawl**: Web search capabilities
+- **TensorLake**: Phân tích cú pháp tài liệu và trích xuất có cấu trúc
+- **Voyage AI**: Embedding theo ngữ cảnh
+- **OpenAI**: Sinh phản hồi với đầu ra có cấu trúc
+- **Zep Cloud**: Bộ nhớ bền vững và quản lý hội thoại
+- **Firecrawl**: Khả năng tìm kiếm web
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
+**Nhận MIỄN PHÍ eBook Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn, góc nhìn chuyên sâu mới nhất và các tài nguyên độc quyền. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements. 
+Mọi đóng góp đều được hoan nghênh! Vui lòng fork kho lưu trữ và gửi pull request kèm theo các cải tiến của bạn. 

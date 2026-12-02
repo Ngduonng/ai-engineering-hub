@@ -1,18 +1,18 @@
-# AssemblyAI Audio Analysis Toolkit
+# Bộ công cụ Phân tích Âm thanh AssemblyAI
 
-This project demonstrates how to build an audio analysis system powered by AssemblyAI and the Model Context Protocol (MCP).
+Dự án này minh họa cách xây dựng một hệ thống phân tích âm thanh được vận hành bởi AssemblyAI và Model Context Protocol (MCP).
 
-We use the following tech stack:
+Chúng tôi sử dụng bộ công nghệ sau:
 
-- AssemblyAI for audio transcription and analysis (audio-RAG)
-- Streamlit for the interactive web UI
-- Cursor as the MCP host for programmatic access
+- AssemblyAI để chuyển giọng nói thành văn bản và phân tích âm thanh (audio-RAG)
+- Streamlit cho giao diện web tương tác
+- Cursor làm MCP host để truy cập theo chương trình (programmatic access)
 
-## Setup and Installation
+## Thiết lập và Cài đặt
 
-Ensure you have Python 3.12 or later installed on your system.
+Đảm bảo hệ thống của bạn đã cài đặt Python 3.12 trở lên.
 
-### Install dependencies
+### Cài đặt các thư viện phụ thuộc
 
 ```bash
 # Clone the repository and navigate to the project directory
@@ -32,41 +32,41 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Configure environment variables
-Copy `.env.example` to `.env` and configure the following environment variables:
+## Cấu hình các biến môi trường
+Sao chép `.env.example` thành `.env` và cấu hình các biến môi trường sau:
 
 ```
 ASSEMBLYAI_API_KEY=your_assemblyai_api_key
 ```
 
-## Usage
+## Cách sử dụng
 
-### 1. Run as a Streamlit App (Interactive UI)
+### 1. Chạy dưới dạng Ứng dụng Streamlit (Giao diện Tương tác)
 
-Launch the web app for interactive audio analysis:
+Khởi chạy ứng dụng web để phân tích âm thanh tương tác:
 
 ```bash
 streamlit run app.py
 ```
 
-- **Upload Audio**: Drag and drop or browse for audio files (WAV, MP3, MP4, M4A, FLAC)
-- **Processing**: The app automatically processes your audio with AssemblyAI
-- **Analysis**: Navigate through different tabs to explore results:
-  - View timestamped transcription
-  - Read AI-generated summaries
-  - Analyze speaker patterns
-  - Explore sentiment analysis
-  - Discover key topics
-  - Chat with your audio content
+- **Tải lên Âm thanh**: Kéo và thả hoặc duyệt chọn các tệp âm thanh (WAV, MP3, MP4, M4A, FLAC)
+- **Xử lý**: Ứng dụng tự động xử lý âm thanh của bạn bằng AssemblyAI
+- **Phân tích**: Điều hướng qua các tab khác nhau để khám phá kết quả:
+  - Xem bản ghi chép (transcription) kèm dấu thời gian
+  - Đọc bản tóm tắt do AI tạo ra
+  - Phân tích mẫu hình người nói (speaker patterns)
+  - Khám phá phân tích cảm xúc (sentiment analysis)
+  - Khám phá các chủ đề chính
+  - Trò chuyện với nội dung âm thanh của bạn
 
-### 2. Run as an MCP Server (for Cursor/Agent Integration)
+### 2. Chạy dưới dạng Máy chủ MCP (cho tích hợp Cursor/Agent)
 
-First, set up your MCP server as follows:
+Trước tiên, thiết lập máy chủ MCP của bạn như sau:
 
-1. Go to Cursor settings
-2. Select MCP Tools
-3. Add new global MCP server.
-4. In the JSON file, add this:
+1. Đi tới phần cài đặt (settings) của Cursor
+2. Chọn MCP Tools
+3. Thêm một máy chủ MCP toàn cục mới (global MCP server).
+4. Trong tệp JSON, thêm nội dung sau:
 
 ```json
 {
@@ -83,33 +83,33 @@ First, set up your MCP server as follows:
     }
 }
 ```
-You should now be able to see the MCP server listed in the MCP settings. In Cursor MCP settings make sure to toggle the button to connect the server to the host.
+Bây giờ bạn sẽ thấy máy chủ MCP được liệt kê trong phần cài đặt MCP. Trong cài đặt MCP của Cursor, hãy đảm bảo bật nút chuyển đổi (toggle) để kết nối máy chủ với host.
 
-Done! Your server is now up and running.
+Hoàn tất! Máy chủ của bạn hiện đã sẵn sàng và đang chạy.
 
-## MCP Tools
+## Các công cụ MCP
 
-The custom MCP server provides the following tools:
+Máy chủ MCP tùy chỉnh cung cấp các công cụ sau:
 
-- **transcribe_audio**: Ingests and transcribes audio, returning sentences with timestamps
-- **get_audio_data**: Retrieves features from the last transcript, including:
-  - Full transcript text
-  - Timestamped sentences
-  - Summary
-  - Speaker labels
-  - Sentiment analysis
-  - Topic categories
+- **transcribe_audio**: Nạp và chuyển đổi âm thanh thành văn bản, trả về các câu kèm dấu thời gian
+- **get_audio_data**: Truy xuất các đặc trưng từ bản ghi gần nhất, bao gồm:
+  - Toàn bộ văn bản bản ghi (transcript)
+  - Các câu kèm dấu thời gian
+  - Bản tóm tắt
+  - Nhãn người nói (speaker labels)
+  - Phân tích cảm xúc
+  - Danh mục chủ đề
 
-You can now ingest your audio files, retrieve relevant data, and query it all using the Cursor Agent or any MCP-compatible client. The agent can analyze, summarize, and answer questions about your audio just with a single query.
+Bây giờ bạn có thể nạp các tệp âm thanh của mình, truy xuất dữ liệu liên quan và truy vấn tất cả bằng Cursor Agent hoặc bất kỳ MCP client tương thích nào. Agent có thể phân tích, tóm tắt và trả lời các câu hỏi về âm thanh của bạn chỉ với một truy vấn duy nhất.
 
-## 📬 Stay Updated with Our Newsletter!
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
 
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+**Nhận ngay một cuốn eBook Khoa học Dữ liệu MIỄN PHÍ** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật các hướng dẫn, phân tích chuyên sâu và tài nguyên độc quyền mới nhất. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Feel free to fork this repository and submit pull requests with your improvements.
+Chúng tôi luôn hoan nghênh mọi đóng góp! Hãy thoải mái fork kho lưu trữ này và gửi pull request kèm theo các cải tiến của bạn.
 
 

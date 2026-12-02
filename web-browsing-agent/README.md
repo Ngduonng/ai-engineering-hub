@@ -1,82 +1,82 @@
-# Web Browsing Multi-Agent Workflow
+# Workflow Đa Tác tử (Multi-Agent) Duyệt Web
 
-We're building a local, multi-agent browser automation system powered by CrewAI and Stagehand. It leverages autonomous agents to plan, execute, and synthesize web automation tasks using natural language queries.
+Chúng ta đang xây dựng một hệ thống tự động hóa trình duyệt đa tác tử chạy cục bộ, được hỗ trợ bởi CrewAI và Stagehand. Hệ thống tận dụng các agent tự chủ để lập kế hoạch, thực thi và tổng hợp các tác vụ tự động hóa web thông qua các truy vấn bằng ngôn ngữ tự nhiên.
 
-How It Works:
+Cách thức hoạt động:
 
-1.  **Query Submission**: User submits natural language query describing desired browser automation task.
-2.  **Task Planning**: A **Planner Agent** interprets query and generates structured automation plan, including website URL and task description.
-3.  **Plan Execution**: **Browser Automation Agent** executes plan using Stagehand Tool, which autonomously navigates web pages, interacts with elements, and extracts relevant content.
-4.  **Response Synthesis**: **Synthesis Agent** takes raw output from execution phase and converts it into clean user-friendly response.
-5.  **Final Output**: User receives a polished result containing results of web automation task, such as extracted data or completed actions.
+1.  **Gửi truy vấn**: Người dùng gửi truy vấn bằng ngôn ngữ tự nhiên mô tả tác vụ tự động hóa trình duyệt mong muốn.
+2.  **Lập kế hoạch tác vụ**: Một **Planner Agent** diễn giải truy vấn và tạo ra kế hoạch tự động hóa có cấu trúc, bao gồm URL trang web và mô tả tác vụ.
+3.  **Thực thi kế hoạch**: **Browser Automation Agent** thực thi kế hoạch bằng Stagehand Tool, tự động điều hướng các trang web, tương tác với các phần tử và trích xuất nội dung liên quan.
+4.  **Tổng hợp phản hồi**: **Synthesis Agent** tiếp nhận đầu ra thô từ giai đoạn thực thi và chuyển đổi thành phản hồi rõ ràng, thân thiện với người dùng.
+5.  **Đầu ra cuối cùng**: Người dùng nhận được kết quả hoàn chỉnh chứa kết quả của tác vụ tự động hóa web, chẳng hạn như dữ liệu đã trích xuất hoặc các hành động đã hoàn thành.
 
-We use:
+Chúng tôi sử dụng:
 
-- [Stagehand](https://docs.stagehand.dev/) for open-source AI browser automation
-- [CrewAI](https://docs.crewai.com) for multi-agent orchestration
+- [Stagehand](https://docs.stagehand.dev/) cho tự động hóa trình duyệt bằng AI mã nguồn mở
+- [CrewAI](https://docs.crewai.com) cho điều phối đa tác tử (multi-agent orchestration)
 
-## Set Up
+## Cài đặt
 
-Follow these steps one by one:
+Thực hiện lần lượt từng bước sau:
 
-### Create .env File
+### Tạo tệp .env
 
-Create a `.env` file in the root directory of your project with the following content:
+Tạo một tệp `.env` trong thư mục gốc của dự án với nội dung sau:
 
 ```env
 OPENAI_API_KEY=<your_openai_api_key>
 MODEL_API_KEY=<your_openai_api_key>
 ```
 
-### Download Ollama
+### Tải xuống Ollama
 
-Download and install [Ollama](https://ollama.com/download) for your operating system. Ollama is used to run large language models locally.
+Tải xuống và cài đặt [Ollama](https://ollama.com/download) cho hệ điều hành của bạn. Ollama được dùng để chạy các mô hình ngôn ngữ lớn (LLM) cục bộ.
 
-For example, on linux, you can use the following command:
+Ví dụ, trên Linux, bạn có thể dùng lệnh sau:
 
 ```bash
 curl -fsSL https://ollama.com/install.sh | sh
 ```
 
-Pull the required model:
+Tải mô hình cần thiết:
 
 ```bash
 ollama pull gpt-oss
 ```
 
-### Install Playwright
+### Cài đặt Playwright
 
-Install Playwright for browser automation from the official website: [Playwright](https://playwright.dev/docs/intro).
+Cài đặt Playwright cho tự động hóa trình duyệt từ trang web chính thức: [Playwright](https://playwright.dev/docs/intro).
 
-### Install Dependencies
+### Cài đặt các thư viện phụ thuộc
 
 ```bash
 uv sync
 source .venv/bin/activate
 ```
 
-This command will install all the required dependencies for the project. Additionally, make sure to install the necessary browser binaries by running:
+Lệnh này sẽ cài đặt toàn bộ các thư viện phụ thuộc cần thiết cho dự án. Ngoài ra, hãy đảm bảo cài đặt các tệp thực thi trình duyệt cần thiết bằng lệnh:
 
 ```bash
 playwright install
 ```
 
-## Run CrewAI Agentic Workflow
+## Chạy Workflow Agentic với CrewAI
 
-To run the CrewAI flow, execute the following command:
+Để chạy luồng CrewAI, hãy thực thi lệnh sau:
 
 ```bash
 python flow.py
 ```
 
-Running this command will start the CrewAI agentic workflow, which will handle the multi-agent orchestration for web browsing tasks using Stagehand as AI powered browser automation.
+Việc chạy lệnh này sẽ khởi động workflow agentic của CrewAI, đảm nhiệm việc điều phối đa tác tử cho các tác vụ duyệt web sử dụng Stagehand làm công cụ tự động hóa trình duyệt hỗ trợ AI.
 
-## 📬 Stay Updated with Our Newsletter!
+## 📬 Cập nhật thông tin mới nhất qua Bản tin của chúng tôi!
 
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+**Nhận MIỄN PHÍ eBook Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn, góc nhìn chuyên sâu và tài nguyên độc quyền mới nhất. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Feel free to fork this repository and submit pull requests with your improvements.
+Chúng tôi luôn hoan nghênh mọi đóng góp! Hãy thoải mái fork kho lưu trữ này và gửi pull request kèm theo các cải tiến của bạn.

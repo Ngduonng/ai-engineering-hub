@@ -1,19 +1,19 @@
-# 🤖 Minimal Model Training Demo
+# 🤖 Demo Huấn luyện Mô hình Tối giản
 
-A streamlined example demonstrating how to train a simple machine learning model using Python, scikit-learn, and pandas.
+Một ví dụ tinh gọn minh họa cách huấn luyện một mô hình Machine Learning đơn giản bằng Python, scikit-learn và pandas.
 
-## 📋 Table of Contents
+## 📋 Mục lục
 
-- [Setup](#️-setup)
-- [Running the Scripts](#-running-the-scripts)
-- [Project Structure](#-project-structure)
-- [Using the Trained Model](#-using-the-trained-model)
-- [Troubleshooting](#-troubleshooting)
-- [Next Steps](#-next-steps)
+- [Cài đặt](#️-cài-đặt)
+- [Chạy các Script](#-chạy-các-script)
+- [Cấu trúc dự án](#-cấu-trúc-dự-án)
+- [Sử dụng mô hình đã huấn luyện](#-sử-dụng-mô-hình-đã-huấn-luyện)
+- [Khắc phục sự cố](#-khắc-phục-sự-cố)
+- [Các bước tiếp theo](#-các-bước-tiếp-theo)
 
-## ⚙️ Setup
+## ⚙️ Cài đặt
 
-First, ensure you have Python 3.11+ installed on your system. Install the required dependencies:
+Đầu tiên, hãy đảm bảo bạn đã cài đặt Python 3.11+ trên hệ thống. Cài đặt các thư viện phụ thuộc cần thiết:
 
 ```bash
 # Create a virtual environment (recommended)
@@ -31,24 +31,24 @@ pandas
 scikit-learn
 ```
 
-## 🚀 Running the Scripts
+## 🚀 Chạy các Script
 
-### Train the Model
+### Huấn luyện mô hình
 
-Train the logistic regression model by running:
+Huấn luyện mô hình hồi quy logistic (logistic regression) bằng cách chạy:
 
 ```bash
 python train.py
 ```
 
-This script performs the following operations:
+Script này thực hiện các thao tác sau:
 
-- Loads the data from `data/sample.csv`
-- Preprocesses the features and target variables
-- Trains a logistic regression model on the data
-- Saves the trained model as `model.pkl` under the `model` folder
+- Tải dữ liệu từ `data/sample.csv`
+- Tiền xử lý các đặc trưng (features) và biến mục tiêu (target variables)
+- Huấn luyện mô hình hồi quy logistic trên dữ liệu
+- Lưu mô hình đã huấn luyện dưới dạng `model.pkl` trong thư mục `model`
 
-## 📁 Project Structure
+## 📁 Cấu trúc dự án
 
 ```
 ml-project/
@@ -63,9 +63,9 @@ ml-project/
     └── LICENSE
 ```
 
-## 🔍 Using the Trained Model
+## 🔍 Sử dụng mô hình đã huấn luyện
 
-After training, you can use the model in your applications:
+Sau khi huấn luyện, bạn có thể sử dụng mô hình trong các ứng dụng của mình:
 
 ```python
 import pickle
@@ -83,16 +83,16 @@ predictions = model.predict(new_data)
 print(predictions)
 ```
 
-## ❓ Troubleshooting
+## ❓ Khắc phục sự cố
 
-- **Missing dependencies**: Ensure all packages are installed via `pip install -r requirements.txt`
-- **File not found errors**: Check that your data file exists in the `data/` directory
-- **Version conflicts**: Verify your Python version is 3.11+ and package versions match requirements
-- **Memory issues**: For large datasets, consider batch processing or increasing system resources
+- **Thiếu thư viện phụ thuộc**: Đảm bảo tất cả các gói đã được cài đặt qua `pip install -r requirements.txt`
+- **Lỗi không tìm thấy tệp**: Kiểm tra xem tệp dữ liệu của bạn có tồn tại trong thư mục `data/` hay không
+- **Xung đột phiên bản**: Xác minh phiên bản Python của bạn là 3.11+ và phiên bản các gói khớp với yêu cầu
+- **Vấn đề bộ nhớ**: Đối với các dataset lớn, hãy cân nhắc xử lý theo lô (batch processing) hoặc tăng tài nguyên hệ thống
 
-## 🔮 Next Steps
+## 🔮 Các bước tiếp theo
 
-- Add cross-validation to improve model robustness
-- Experiment with different ML algorithms beyond logistic regression
-- Implement hyperparameter tuning to optimize model performance
-- Add data visualization to better understand your dataset
+- Thêm kiểm chứng chéo (cross-validation) để cải thiện độ ổn định của mô hình
+- Thử nghiệm với các thuật toán ML khác ngoài hồi quy logistic
+- Triển khai tinh chỉnh siêu tham số (hyperparameter tuning) để tối ưu hóa hiệu suất mô hình
+- Thêm trực quan hóa dữ liệu để hiểu rõ hơn về dataset của bạn

@@ -1,18 +1,18 @@
-# Loan Approval Conversational Agent with Parlant
+# Agent Hội thoại Phê duyệt Khoản vay với Parlant
 
-A compliance-driven conversational AI agent built with [Parlant](https://github.com/emcie-co/parlant) that guides customers through a structured loan approval process.
+Một AI Agent hội thoại tuân thủ quy trình được xây dựng bằng [Parlant](https://github.com/emcie-co/parlant) nhằm hướng dẫn khách hàng qua quy trình phê duyệt khoản vay có cấu trúc.
 
-## Overview
+## Tổng quan
 
-This project demonstrates a financial services chatbot that helps customers navigate the loan application process. The agent uses a state-based journey to guide users through eligibility checks, document collection, and approval workflows while maintaining compliance with financial service standards using deterministic and rule-based behavioral patterns.
+Dự án này minh họa một chatbot dịch vụ tài chính giúp khách hàng điều hướng quy trình đăng ký khoản vay. Agent sử dụng hành trình dựa trên trạng thái (state-based journey) để hướng dẫn người dùng qua các bước kiểm tra điều kiện, thu thập tài liệu và quy trình phê duyệt, đồng thời đảm bảo tuân thủ các tiêu chuẩn dịch vụ tài chính bằng các mẫu hành vi tất định (deterministic) và dựa trên quy tắc.
 
-## Installation
+## Cài đặt
 
-1. **Prerequisites**:
+1. **Yêu cầu tiên quyết**:
 - Python 3.12 +
 
-2. **Install dependencies:**
-    First, install `uv` and set up the environment:
+2. **Cài đặt các thư viện phụ thuộc:**
+    Trước tiên, cài đặt `uv` và thiết lập môi trường:
     ```bash
     # MacOS/Linux
     curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -21,7 +21,7 @@ This project demonstrates a financial services chatbot that helps customers navi
     powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
     ```
 
-    Install dependencies:
+    Cài đặt các thư viện phụ thuộc:
     ```bash
     # Create a new directory for our project
     uv init research-assistant
@@ -37,26 +37,26 @@ This project demonstrates a financial services chatbot that helps customers navi
     uv sync
     ```
 
-3. Set up environment variables:
+3. Thiết lập biến môi trường:
 ```bash
 # Create a .env file with your configuration
 cp .env.example .env
 ```
 
-## Usage
+## Cách sử dụng
 
-Run the main application:
+Chạy ứng dụng chính:
 ```bash
 uv run loan_approval.py
 ```
 
-This will start the Parlant server locally on port 8800 with the loan approval agent configured and ready to handle customer interactions.
+Lệnh này sẽ khởi động máy chủ Parlant cục bộ trên cổng 8800 với agent phê duyệt khoản vay đã được cấu hình và sẵn sàng xử lý tương tác của khách hàng.
 
 ![](parlant-chat.png)
 
-## Loan Approval Flow
+## Luồng Phê duyệt Khoản vay
 
-The agent follows a structured conversational journey for processing loan applications:
+Agent tuân theo một hành trình hội thoại có cấu trúc để xử lý đơn đăng ký khoản vay:
 
 ```mermaid
 stateDiagram-v2
@@ -89,27 +89,27 @@ style N6 fill:#006e53,stroke:#ffffff,stroke-width:2px,color:#ffffff
 style N7 fill:#006e53,stroke:#ffffff,stroke-width:2px,color:#ffffff
 ```
 
-## Key Components
+## Các thành phần chính
 
-### Tools
-- **`check_eligibility`**: Validates customer creditworthiness based on credit score, income, and loan amount
-- **`process_documents`**: Simulates document validation for tax returns and pay stubs
-- **`get_current_rates`**: Fetches current interest rates by location
-- **`get_loan_types`**: Returns available loan products
+### Công cụ (Tools)
+- **`check_eligibility`**: Xác thực khả năng tín dụng của khách hàng dựa trên điểm tín dụng, thu nhập và số tiền vay
+- **`process_documents`**: Mô phỏng việc xác thực tài liệu đối với tờ khai thuế và phiếu lương
+- **`get_current_rates`**: Lấy lãi suất hiện tại theo địa điểm
+- **`get_loan_types`**: Trả về các sản phẩm cho vay hiện có
 
-### Agent Capabilities
-- Domain-specific terminology understanding
-- Compliance guidelines for financial advice limitations
-- Structured conversation flow management
-- Human handoff protocols
+### Năng lực của Agent
+- Hiểu thuật ngữ chuyên ngành tài chính
+- Tuân thủ các hướng dẫn về giới hạn tư vấn tài chính
+- Quản lý luồng hội thoại có cấu trúc
+- Các giao thức chuyển giao cho nhân viên hỗ trợ (human handoff)
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
+**Nhận miễn phí một cuốn eBook Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn mới nhất, kiến thức chuyên sâu và tài nguyên độc quyền. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements. 
+Mọi đóng góp đều được hoan nghênh! Vui lòng fork kho lưu trữ và gửi pull request với các cải tiến của bạn.

@@ -1,16 +1,16 @@
-# Documentation Writer Flow using CrewAI and Deepseek-R1
+# Workflow viết tài liệu bằng CrewAI và Deepseek-R1
 
-This project implements a documentation writing agentic workflow that can generate documentation for your code.
+Dự án này triển khai một workflow agentic viết tài liệu, có khả năng tự động tạo tài liệu hướng dẫn cho mã nguồn của bạn.
 
-We use:
-- CrewAI for multi-agent orchestration.
-- Ollama for serving Deepseek-R1 locally.
-- Cursor IDE as the MCP host.
+Chúng ta sử dụng:
+- CrewAI để điều phối đa tác nhân (multi-agent orchestration).
+- Ollama để phục vụ Deepseek-R1 cục bộ.
+- Cursor IDE làm MCP host.
 
 ---
-## Setup and installations
+## Thiết lập và cài đặt
 
-**Install Ollama**
+**Cài đặt Ollama**
 
 ```bash
 # Setting up Ollama on linux
@@ -20,27 +20,27 @@ curl -fsSL https://ollama.com/install.sh | sh
 ollama pull deepseek-r1
 ```
 
-**Install Dependencies**
+**Cài đặt thư viện phụ thuộc**
 
-   Ensure you have Python 3.12 or later installed.
+   Đảm bảo bạn đã cài đặt Python 3.12 trở lên.
    ```bash
    pip install crewai crewai-tools ollama mcp
    ```
 
-   Alternatively, you can also use uv to directly install the required dependencies.
+   Ngoài ra, bạn cũng có thể dùng `uv` để cài đặt trực tiếp các thư viện phụ thuộc cần thiết.
    ```bash
     uv sync
    ```
 ---
 
-## Run the project
+## Chạy dự án
 
-First, set up your MCP server as follows:
-- Go to Cursor settings
-- Select MCP 
-- Add new global MCP server.
+Trước tiên, thiết lập MCP server của bạn như sau:
+- Vào phần cài đặt (settings) của Cursor
+- Chọn MCP 
+- Thêm một global MCP server mới.
 
-In the JSON file, add this:
+Trong file JSON, thêm nội dung sau:
 ```json
 {
     "mcpServers": {
@@ -51,28 +51,28 @@ In the JSON file, add this:
 }
 ```
 
-You should now be able to see the MCP server listed in the MCP settings.
+Lúc này bạn sẽ thấy MCP server hiển thị trong phần cài đặt MCP.
 
-Next, start the server using
+Tiếp theo, khởi động server bằng lệnh:
 ```bash
 python server.py
 ```
 
-In Cursor MCP settings make sure to toggle the button to connect the server to the host.
+Trong phần cài đặt MCP của Cursor, hãy đảm bảo bật nút gạt (toggle) để kết nối server với host.
 
-Done! Your server is now up and running. 
+Xong! Server của bạn hiện đã hoạt động. 
 
-You can now chat with Cursor and generate the documentation for your code. Simply provide the GitHub URL to your project and watch the magic unfold.
+Giờ đây bạn có thể trò chuyện với Cursor và tạo tài liệu cho mã nguồn của mình. Chỉ cần cung cấp URL GitHub của dự án và xem điều kỳ diệu diễn ra.
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
+**Nhận miễn phí eBook Data Science** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi đăng ký bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn, kiến thức chuyên sâu và tài nguyên độc quyền mới nhất. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
+Mọi đóng góp đều được hoan nghênh! Vui lòng fork repository và gửi pull request với các cải tiến của bạn.

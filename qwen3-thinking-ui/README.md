@@ -1,10 +1,10 @@
-# Local ChatGPT with thinking UI
+# ChatGPT cục bộ với giao diện hiển thị quá trình suy luận (Thinking UI)
 
-This project leverages Qwen3:4B and Streamlit to create a 100% locally running mini-ChatGPT app.
+Dự án này tận dụng Qwen3:4B và Streamlit để tạo ra một ứng dụng mini-ChatGPT chạy hoàn toàn cục bộ 100%.
 
-## Installation and setup
+## Cài đặt và thiết lập
 
-**Setup Ollama**:
+**Thiết lập Ollama**:
    ```bash
    # setup ollama on linux 
    curl -fsSL https://ollama.com/install.sh | sh
@@ -13,28 +13,28 @@ This project leverages Qwen3:4B and Streamlit to create a 100% locally running m
    ```
 
 
-**Install Dependencies**:
-   Ensure you have Python 3.11 or later installed.
+**Cài đặt các thư viện phụ thuộc**:
+   Đảm bảo bạn đã cài đặt Python 3.11 trở lên.
    ```bash
    pip install streamlit ollama
    ```
 
-**Run the app**:
+**Chạy ứng dụng**:
 
-   Run the streamlit app as follows:
+   Chạy ứng dụng Streamlit như sau:
    ```bash
    streamlit run app.py -w
    ```
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
+**Nhận MIỄN PHÍ eBook Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn mới nhất, kiến thức chuyên sâu và tài nguyên độc quyền. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
+Mọi đóng góp đều được hoan nghênh! Vui lòng fork repository và gửi pull request với các cải tiến của bạn.

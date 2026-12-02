@@ -1,30 +1,30 @@
 
-# AI News generator
+# Trình tạo tin tức AI
 
-This project leverages CrewAI and Cohere's Command-R:7B model to build an AI news generator!
+Dự án này tận dụng CrewAI và mô hình Command-R:7B của Cohere để xây dựng một trình tạo tin tức AI!
 
-## Installation and setup
+## Cài đặt và Thiết lập
 
-**Get API Keys**:
+**Lấy API Key**:
    - [Serper API Key](https://serper.dev/)
    - [Cohere API Key](https://dashboard.cohere.com/api-keys)
 
 
-**Install Dependencies**:
-   Ensure you have Python 3.11 or later installed.
+**Cài đặt các thư viện phụ thuộc**:
+   Đảm bảo bạn đã cài đặt Python 3.11 trở lên.
    ```bash
    pip install crewai crewai-tools
    ```
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
+**Nhận ngay một cuốn eBook Khoa học Dữ liệu MIỄN PHÍ** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật các hướng dẫn, phân tích chuyên sâu và tài nguyên độc quyền mới nhất. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
+Chúng tôi luôn hoan nghênh mọi đóng góp! Vui lòng fork kho lưu trữ và gửi pull request kèm theo các cải tiến của bạn.

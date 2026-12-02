@@ -7,61 +7,59 @@ sdk: static
 pinned: false
 ---
 
-# Humanity's Last Hackathon (of 2025)
+# Cuộc thi Hackathon cuối cùng của nhân loại (năm 2025)
 
 <img src="https://github.com/huggingface/skills/raw/main/assets/banner.png" alt="Humanity's Last Hackathon (of 2025)" width="100%">
 
-Welcome to our hackathon!
+Chào mừng bạn đến với cuộc thi hackathon của chúng tôi!
 
-Whether you’re a tooled up ML engineer, a classicist NLP dev, or an AGI pilled vibe coder, this hackathon is going to be hard work! We’re going to take the latest and greatest coding agents 
-and use them to level up open source AI. After all, **why use December to relax and spend time with loved ones, when you can solve AI for all humanity?** Jokes aside, this hackathon is not 
-about learning skills from zero or breaking things down in their simplest components. It’s about collaborating, shipping, and making a difference for the open source community.
+Cho dù bạn là một kỹ sư ML trang bị tận răng, một lập trình viên NLP cổ điển, hay một "vibe coder" đam mê AGI, hackathon này sẽ là một thử thách đầy cam go! Chúng ta sẽ sử dụng những coding agent mới nhất và mạnh mẽ nhất để nâng tầm AI mã nguồn mở. Xét cho cùng, **tại sao lại dùng tháng 12 để thư giãn bên người thân, khi bạn có thể giải quyết bài toán AI cho toàn nhân loại?** Đùa chút thôi, hackathon này không phải để học kỹ năng từ con số không hay chia nhỏ mọi thứ thành những thành phần đơn giản nhất. Đây là nơi để hợp tác, xuất xưởng sản phẩm và tạo ra sự khác biệt cho cộng đồng mã nguồn mở.
 
-## What We're Building
+## Chúng ta đang xây dựng gì
 
-Over four weeks, we're using coding agents to level up the open source AI ecosystem:
+Trong suốt bốn tuần, chúng ta sẽ sử dụng các coding agent để nâng tầm hệ sinh thái AI mã nguồn mở:
 
-- **Week 1** — Evaluate models and build a distributed leaderboard
-- **Week 2** — Create high-quality datasets for the community  
-- **Week 3** — Fine-tune and share models on the Hub
-- **Week 4** — Sprint to the finish line together
+- **Tuần 1** — Đánh giá mô hình và xây dựng bảng xếp hạng phân tán
+- **Tuần 2** — Tạo các dataset chất lượng cao cho cộng đồng  
+- **Tuần 3** — Fine-tune và chia sẻ các mô hình trên Hub
+- **Tuần 4** — Cùng nhau bứt tốc về đích
 
-Every contribution earns XP. Top contributors make the leaderboard. Winners get prizes!
+Mỗi đóng góp đều nhận được điểm kinh nghiệm (XP). Những người đóng góp hàng đầu sẽ có tên trên bảng xếp hạng. Người chiến thắng sẽ nhận được giải thưởng!
 
-Here's the schedule:
+Dưới đây là lịch trình:
 
-| Date | Event | Link |
-|------|-------|------|
-| Dec 2 (Mon) | Week 1 Quest Released | [Evaluate a Hub Model](02_evaluate-hub-model.md) |
-| Dec 4 (Wed) | Livestream 1 | [Q&A 1](https://youtube.com/live/rworGSh-Rgk?feature=share) |
-| Dec 9 (Mon) | Week 2 Quest Released | [Publish a Hub Dataset](03_publish-hub-dataset.md) |
-| Dec 11 (Wed) | Livestream 2 | TBA |
-| Dec 16 (Mon) | Week 3 Quest Released | [Supervised Fine-Tuning](04_sft-finetune-hub.md) |
-| Dec 18 (Wed) | Livestream 3 | TBA |
-| Dec 23 (Mon) | Week 4 Community Sprint | TBA |
-| Dec 31 (Tue) | Hackathon Ends | TBA
+| Ngày | Sự kiện | Liên kết |
+|------|---------|----------|
+| 02/12 (Thứ Hai) | Phát hành Nhiệm vụ Tuần 1 | [Đánh giá một Hub Model](02_evaluate-hub-model.md) |
+| 04/12 (Thứ Tư) | Livestream 1 | [Q&A 1](https://youtube.com/live/rworGSh-Rgk?feature=share) |
+| 09/12 (Thứ Hai) | Phát hành Nhiệm vụ Tuần 2 | [Xuất bản một Hub Dataset](03_publish-hub-dataset.md) |
+| 11/12 (Thứ Tư) | Livestream 2 | TBA |
+| 16/12 (Thứ Hai) | Phát hành Nhiệm vụ Tuần 3 | [Supervised Fine-Tuning](04_sft-finetune-hub.md) |
+| 18/12 (Thứ Tư) | Livestream 3 | TBA |
+| 23/12 (Thứ Hai) | Cộng đồng bứt tốc Tuần 4 | TBA |
+| 31/12 (Thứ Ba) | Kết thúc Hackathon | TBA |
 
-## Getting Started
+## Bắt đầu
 
-### 1. Join the Organization
+### 1. Tham gia Tổ chức
 
-Join [hf-skills](https://huggingface.co/organizations/hf-skills/share/KrqrmBxkETjvevFbfkXeezcyMbgMjjMaOp) on Hugging Face. This is where your contributions will be tracked and updated on the leaderboard.
+Tham gia [hf-skills](https://huggingface.co/organizations/hf-skills/share/KrqrmBxkETjvevFbfkXeezcyMbgMjjMaOp) trên Hugging Face. Đây là nơi các đóng góp của bạn được theo dõi và cập nhật lên bảng xếp hạng.
 
-### 2. Set Up Your Coding Agent
+### 2. Thiết lập Coding Agent của bạn
 
-Use whatever coding agent you prefer:
+Sử dụng bất kỳ coding agent nào bạn thích:
 
-- **Claude Code** — `claude` in your terminal
+- **Claude Code** — `claude` trong terminal của bạn
 - **Codex** — `codex` CLI
-- **Gemini CLI** — `gemini` in your terminal
-- **Cursor / Windsurf** — IDE-based agents
-- **Open source** — aider, continue, etc.
+- **Gemini CLI** — `gemini` trong terminal của bạn
+- **Cursor / Windsurf** — Các agent tích hợp trong IDE
+- **Mã nguồn mở** — aider, continue, v.v.
 
-The skills in this repo work with any agent that can read markdown instructions and run Python scripts. To install the skills, follow the instructions in the [README](../README.md).
+Các skill trong kho lưu trữ này hoạt động với bất kỳ agent nào có thể đọc hướng dẫn markdown và chạy script Python. Để cài đặt các skill, hãy làm theo hướng dẫn trong [README](../README.md).
 
-### 3. Get Your HF Token
+### 3. Lấy HF Token của bạn
 
-Most quests require a Hugging Face token with write access:
+Hầu hết các nhiệm vụ yêu cầu Hugging Face token có quyền ghi (write access):
 
 ```bash
 # mac/linux
@@ -74,20 +72,20 @@ powershell -ExecutionPolicy ByPass -c "irm https://hf.co/cli/install.ps1 | iex"
 hf auth login
 ```
 
-This will set your `HF_TOKEN` environment variable.
+Bước này sẽ thiết lập biến môi trường `HF_TOKEN` của bạn.
 
-### 4. Clone the Skills Repo
+### 4. Clone kho lưu trữ Skills
 
 ```bash
 git clone https://github.com/huggingface/skills.git
 cd skills
 ```
 
-Point your coding agent at the relevant configuration. Check the [README](../README.md) for instructions on how to use the skills with your coding agent.
+Trỏ coding agent của bạn đến cấu hình tương ứng. Kiểm tra [README](../README.md) để xem hướng dẫn cách sử dụng các skill với coding agent của bạn.
 
-## Your First Quest
+## Nhiệm vụ đầu tiên của bạn
 
-**Week 1 is live!** Head to [02_evaluate-hub-model.md](02_evaluate-hub-model.md) to start evaluating models and climb the leaderboard.
+**Tuần 1 đã bắt đầu!** Truy cập [02_evaluate-hub-model.md](02_evaluate-hub-model.md) để bắt đầu đánh giá các mô hình và leo lên bảng xếp hạng.
 
 <iframe
 	src="https://hf-skills-hacker-leaderboard.hf.space"
@@ -96,26 +94,26 @@ Point your coding agent at the relevant configuration. Check the [README](../REA
 	height="450"
 ></iframe>
 
-[Leaderboard](https://hf-skills-hacker-leaderboard.hf.space)
+[Bảng xếp hạng](https://hf-skills-hacker-leaderboard.hf.space)
 
-## Earning XP
+## Kiếm XP
 
-Each quest has three tiers:
+Mỗi nhiệm vụ có ba cấp độ:
 
-| Tier | What it takes | XP |
-|------|---------------|-----|
-| 🐢 | Complete the basics | 50-75 XP |
-| 🐕 | Go deeper with more features | 100-125 XP |
-| 🦁 | Ship something impressive | 200-225 XP |
+| Cấp độ | Yêu cầu | XP |
+|--------|---------|----|
+| 🐢 | Hoàn thành các phần cơ bản | 50-75 XP |
+| 🐕 | Đi sâu hơn với nhiều tính năng hơn | 100-125 XP |
+| 🦁 | Tạo ra sản phẩm thực sự ấn tượng | 200-225 XP |
 
-You can complete multiple tiers, and you can complete the same quest multiple times with different models/datasets/spaces.
+Bạn có thể hoàn thành nhiều cấp độ và hoàn thành cùng một nhiệm vụ nhiều lần với các model/dataset/space khác nhau.
 
-## Getting Help
+## Nhận trợ giúp
 
-- [Discord](https://discord.com/channels/879548962464493619/1442881667986624554) — Join the Hugging Face Discord for real-time help
-- [Livestreams](https://www.youtube.com/@HuggingFace/streams) — Weekly streams with walkthroughs and Q&A
-- [Issues](https://github.com/huggingface/skills/issues) — Open an issue in this repo if you're stuck
+- [Discord](https://discord.com/channels/879548962464493619/1442881667986624554) — Tham gia Hugging Face Discord để được hỗ trợ theo thời gian thực
+- [Livestreams](https://www.youtube.com/@HuggingFace/streams) — Các buổi livestream hàng tuần với hướng dẫn chi tiết và Hỏi đáp (Q&A)
+- [Issues](https://github.com/huggingface/skills/issues) — Mở issue trong kho lưu trữ này nếu bạn gặp khó khăn
 
-To join the Hackathon, join the organization on the hub and setup your coding agent. 
+Để tham gia Hackathon, hãy tham gia tổ chức trên Hub và thiết lập coding agent của bạn. 
 
-Ready? Let's ship some AI. 🚀
+Sẵn sàng chưa? Cùng bắt tay vào xây dựng AI thôi nào. 🚀

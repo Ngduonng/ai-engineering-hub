@@ -1,72 +1,72 @@
-# AI Avatar Demo powered by Zep
+# Bản demo AI Avatar sử dụng Zep
 
-A conversational AI assistant powered by [Zep](https://www.getzep.com/) knowledge graphs, custom LLM integration, and Anam AI avatar—creating natural conversations with memory and context-aware responses.
+Một trợ lý AI hội thoại được vận hành bởi knowledge graph của [Zep](https://www.getzep.com/), tích hợp LLM tùy chỉnh và avatar Anam AI—tạo ra các cuộc hội thoại tự nhiên với bộ nhớ và khả năng phản hồi theo ngữ cảnh.
 
-We use:
+Chúng tôi sử dụng:
 
-- [Zep](https://www.getzep.com/) for conversation memory and knowledge graph management
-- Anam AI for realistic avatar and voice interactions
-- OpenRouter with Minimax M2 (LLM)
-- FastAPI for streaming backend
-- Streamlit to wrap the logic in an interactive UI
+- [Zep](https://www.getzep.com/) để quản lý bộ nhớ hội thoại và knowledge graph
+- Anam AI để tạo tương tác giọng nói và avatar chân thực
+- OpenRouter với Minimax M2 (LLM)
+- FastAPI cho backend streaming
+- Streamlit để đóng gói logic vào một giao diện người dùng tương tác
 
-## Architecture
+## Kiến trúc
 
 ![Architecture Diagram](assets/architecture.gif)
 
-## Set Up
+## Thiết lập
 
-Run these commands in project root
+Chạy các lệnh sau tại thư mục gốc của dự án
 
-### Install Dependencies
+### Cài đặt các thư viện phụ thuộc
 
 ```bash
 uv sync
 ```
 
-### Configure Environment
+### Cấu hình Môi trường
 
-Create a `.env` file in the project root, similar to `.env.example`, and add your API keys:
+Tạo một tệp `.env` ở thư mục gốc của dự án, tương tự như `.env.example`, và thêm các API key của bạn:
 
-[Get your Zep API keys here](https://www.getzep.com/)
+[Lấy Zep API key của bạn tại đây](https://www.getzep.com/)
 
-### Ingest Data
+### Nạp dữ liệu
 
-To populate the knowledge graph with your data:
+Để đưa dữ liệu của bạn vào knowledge graph:
 
 ```bash
 python scripts/ingest_to_graph.py
 ```
 
-### Run the Application
+### Chạy ứng dụng
 
-Start the backend server:
+Khởi động máy chủ backend:
 
 ```bash
 uvicorn backend:app --port 8000 --reload
 ```
 
-In a separate terminal, start the frontend:
+Trong một terminal riêng biệt, khởi động frontend:
 
 ```bash
 streamlit run app.py
 ```
 
-## Usage
+## Cách sử dụng
 
-1. Enter your session unique name in the sidebar
-2. Click "Initialize New Session" to create a Zep session
-3. Click "Start Conversation" to interact with the avatar
-4. The assistant uses knowledge graph context and conversation history for personalized responses
+1. Nhập tên phiên (session) duy nhất của bạn ở thanh bên (sidebar)
+2. Nhấp vào "Initialize New Session" để tạo một phiên Zep
+3. Nhấp vào "Start Conversation" để tương tác với avatar
+4. Trợ lý sử dụng ngữ cảnh từ knowledge graph và lịch sử hội thoại để đưa ra phản hồi được cá nhân hóa
 
-Note: To understand Zep better, we recommend going through the Jupyter notebook (`zep_demo.ipynb`) provided in the project root.
+Lưu ý: Để hiểu rõ hơn về Zep, chúng tôi khuyên bạn nên xem qua Jupyter notebook (`zep_demo.ipynb`) được cung cấp tại thư mục gốc của dự án.
 
-## 📬 Stay Updated with Our Newsletter!
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
 
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+**Nhận ngay một cuốn eBook Khoa học Dữ liệu MIỄN PHÍ** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật các hướng dẫn, phân tích chuyên sâu và tài nguyên độc quyền mới nhất. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Feel free to fork this repository and submit pull requests with your improvements.
+Chúng tôi luôn hoan nghênh mọi đóng góp! Hãy thoải mái fork kho lưu trữ này và gửi pull request kèm theo các cải tiến của bạn.

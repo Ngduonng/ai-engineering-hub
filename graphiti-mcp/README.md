@@ -1,32 +1,32 @@
-# Graphiti MCP Demo
+# Demo Graphiti MCP
 
-We are implementing an MCP server and AI agent integration to leverage Zep's Graphiti for persistent memory and context continuity across Cursor and Claude. This will allow AI agents hosted on Cursor and Claude to connect to the MCP for dynamic tool discovery, select the optimal tool for a given query, and formulate responses informed by past interactions, all while Graphiti ensures consistent context across both client platforms.
+Chúng tôi triển khai một MCP server và tích hợp AI Agent để tận dụng Graphiti của Zep cho bộ nhớ bền vững và tính liên tục của ngữ cảnh giữa Cursor và Claude. Điều này cho phép các AI Agent chạy trên Cursor và Claude kết nối với MCP để khám phá công cụ động, chọn công cụ tối ưu cho một truy vấn cụ thể và đưa ra phản hồi dựa trên các tương tác trước đó, trong khi Graphiti đảm bảo ngữ cảnh nhất quán trên cả hai nền tảng client.
 
-We use:
+Chúng tôi sử dụng:
 
-- Graphiti by [Zep AI](https://www.getzep.com/) as a memory layer for an AI agent
-- Cursor and Claude (as MCP Hosts)
+- Graphiti của [Zep AI](https://www.getzep.com/) làm lớp bộ nhớ (memory layer) cho AI Agent
+- Cursor và Claude (đóng vai trò MCP Host)
 
-## Set Up
+## Thiết lập
 
-Follow these steps to set up the project before running the MCP server.
+Làm theo các bước sau để thiết lập dự án trước khi chạy MCP server.
 
-### Clone GitHub Repository
+### Clone kho lưu trữ GitHub
 
 ```bash
 git clone https://github.com/getzep/graphiti.git
 cd graphiti/mcp_server
 ```
 
-### Install Dependencies
+### Cài đặt các thư viện phụ thuộc
 
 ```bash
 uv sync
 ```
 
-### Configuration
+### Cấu hình
 
-Before running the MCP server, you need to configure the environment variables. Here's a look at the `.env` file you need to create in the `graphiti/mcp_server` directory:
+Trước khi chạy MCP server, bạn cần cấu hình các biến môi trường. Dưới đây là nội dung tệp `.env` bạn cần tạo trong thư mục `graphiti/mcp_server`:
 
 ```dotenv
 # Neo4j Database Configuration
@@ -39,29 +39,29 @@ OPENAI_API_KEY=<your_openai_api_key>
 MODEL_NAME=gpt-4.1-mini
 ```
 
-## Use MCP Server
+## Sử dụng MCP Server
 
-Graphiti MCP server can be run using Docker or directly with Python. Docker is recommended for use, while direct Python execution is useful for troubleshooting.
+Graphiti MCP server có thể được chạy bằng Docker hoặc trực tiếp bằng Python. Docker được khuyên dùng để vận hành, trong khi chạy trực tiếp bằng Python hữu ích cho việc khắc phục sự cố.
 
-### Run MCP Server
+### Chạy MCP Server
 
-Docker deployment will start both the Neo4j database and the Graphiti MCP server.
+Việc triển khai bằng Docker sẽ khởi động cả cơ sở dữ liệu Neo4j và Graphiti MCP server.
 
-Start the services using Docker Compose:
+Khởi động các dịch vụ bằng Docker Compose:
 
 ```bash
 docker compose up
 ```
 
-**Note**: When running the Docker Compose for both the Neo4j database and the Graphiti MCP server, if you encounter the `No server info found` error in the MCP logs, try running the server directly using Python to troubleshoot the issue.
+**Lưu ý**: Khi chạy Docker Compose cho cả cơ sở dữ liệu Neo4j và Graphiti MCP server, nếu bạn gặp lỗi `No server info found` trong nhật ký (logs) của MCP, hãy thử chạy server trực tiếp bằng Python để kiểm tra sự cố.
 
 ```bash
 uv run graphiti_mcp_server.py --model gpt-4.1-mini --transport sse
 ```
 
-### Integrate MCP Clients
+### Tích hợp các MCP Client
 
-- **Cursor**: Here's the configuration of the `mcp.json` file to integrate the MCP server with Cursor:
+- **Cursor**: Dưới đây là cấu hình của tệp `mcp.json` để tích hợp MCP server với Cursor:
 
 ```json
 {
@@ -73,7 +73,7 @@ uv run graphiti_mcp_server.py --model gpt-4.1-mini --transport sse
 }
 ```
 
-- **Claude**: Here's the configuration of `claude_desktop_config.json` file to integrate the MCP server with Claude:
+- **Claude**: Dưới đây là cấu hình của tệp `claude_desktop_config.json` để tích hợp MCP server với Claude:
 
 ```json
 {
@@ -97,12 +97,12 @@ uv run graphiti_mcp_server.py --model gpt-4.1-mini --transport sse
 }
 ```
 
-## 📬 Stay Updated with Our Newsletter!
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
 
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+**Nhận MIỄN PHÍ Sách điện tử Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật những hướng dẫn mới nhất, góc nhìn chuyên sâu và tài nguyên độc quyền. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Feel free to fork this repository and submit pull requests with your improvements.
+Mọi đóng góp đều được hoan nghênh! Hãy thoải mái fork kho lưu trữ này và gửi pull request kèm theo các cải tiến của bạn.

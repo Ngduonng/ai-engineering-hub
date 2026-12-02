@@ -1,29 +1,29 @@
-# 100% private Agentic RAG API
+# Agentic RAG API riêng tư 100%
 
-This is a simple API that uses CrewAI and LitServe to create a 100% private Agentic RAG API.
+Đây là một API đơn giản sử dụng CrewAI và LitServe để tạo một Agentic RAG API hoàn toàn riêng tư (100% private).
 
-## How to use
+## Cách sử dụng
 
-1. Clone the repo
-2. Install the dependencies:
+1. Clone repository
+2. Cài đặt các thư viện phụ thuộc:
 
 ```bash
 pip install crewai crewai-tools litserve
 ```
 
-Download Ollama and run the following command to download the Qwen3 model:
+Tải xuống Ollama và chạy lệnh sau để tải mô hình Qwen3:
 
 ```bash
 ollama pull qwen3
 ```
 
-3. Run the server:
+3. Chạy server:
 
 ```bash
 python server.py
 ```
 
-4. Run the client:
+4. Chạy client:
 
 ```bash
 python client.py --query "What is the Qwen3?"
@@ -31,13 +31,13 @@ python client.py --query "What is the Qwen3?"
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
+**Nhận miễn phí eBook Data Science** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi đăng ký bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn, kiến thức chuyên sâu và tài nguyên độc quyền mới nhất. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
+Mọi đóng góp đều được hoan nghênh! Vui lòng fork repository và gửi pull request với các cải tiến của bạn.

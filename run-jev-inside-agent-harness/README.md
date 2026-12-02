@@ -1,65 +1,65 @@
-# How to Run Jev Inside an Open Agent Harness
+# Cách chạy Jev bên trong một Open Agent Harness
 
-AI agents run in a loop where a model decides what to do, calls a tool, processes the result, and continues until the task is complete.
+Các AI agent hoạt động theo một vòng lặp, trong đó mô hình quyết định việc cần làm, gọi một công cụ (tool), xử lý kết quả và tiếp tục cho đến khi hoàn thành tác vụ.
 
-Two capabilities make that loop possible. Tool calling lets a model invoke tools, and structured outputs let it return data in a predictable format. They make it easier for agents to interact with software and connect models to apps.
+Có hai năng lực giúp vòng lặp đó khả thi. Tool calling cho phép mô hình gọi các công cụ, và structured outputs giúp nó trả về dữ liệu theo một định dạng có thể dự đoán trước. Chúng giúp các agent tương tác với phần mềm và kết nối mô hình với ứng dụng dễ dàng hơn.
 
-The harness brings these pieces together. It manages the agent's execution loop, including which tools are available, how their results are handled, what context the model receives, and what happens next.
+Harness là lớp kết nối các mảnh ghép này lại với nhau. Nó quản lý vòng lặp thực thi của agent, bao gồm những công cụ nào khả dụng, cách xử lý kết quả của chúng, ngữ cảnh nào mô hình nhận được và bước tiếp theo là gì.
 
-How the harness manages these steps affects cost. More context and more model calls can make an agent expensive to run.
+Cách harness quản lý các bước này ảnh hưởng trực tiếp đến chi phí. Ngữ cảnh dài hơn và số lần gọi mô hình nhiều hơn có thể khiến việc vận hành một agent trở nên tốn kém.
 
-Consider a client follow-up workflow that needs to match client requests against GitHub issues. The agent needs to decide which issue matches the request. An LLM can make those decisions, but it generates unnecessary text for every match.
+Hãy xem xét một workflow theo dõi phản hồi khách hàng (client follow-up) cần đối chiếu các yêu cầu của khách hàng với các GitHub issue. Agent cần quyết định issue nào khớp với yêu cầu. Một LLM có thể đưa ra những quyết định đó, nhưng nó lại sinh ra lượng văn bản không cần thiết cho mỗi lần đối chiếu.
 
-These are decision problems. The model needs to choose from a fixed set of options and estimate how confident it is in its choice rather than generating text.
+Đây là các bài toán ra quyết định (decision problems). Mô hình cần chọn từ một tập hợp các tùy chọn cố định và ước lượng mức độ tự tin cho lựa chọn của mình thay vì sinh văn bản tự do.
 
-That's where Jev, a System One decision model from TypeSafe AI, comes in. TypeSafe AI reports that Jev runs 40× to 200× faster than LLMs on decision-shaped agentic workflows.
+Đó là lúc Jev, một mô hình ra quyết định System One từ TypeSafe AI, phát huy tác dụng. TypeSafe AI báo cáo rằng Jev chạy nhanh hơn từ 40× đến 200× so với các LLM trên các agentic workflow mang tính chất ra quyết định.
 
-In this article, we'll look at how Jev works, where it fits into an agent harness, and how to run it inside an open-source harness.
+Trong bài viết này, chúng ta sẽ tìm hiểu cách Jev hoạt động, vị trí của nó trong một agent harness và cách chạy nó bên trong một harness mã nguồn mở.
 
-## Where the tokens go
+## Token đã tiêu tốn vào đâu
 
-Consider an account team at a software company. It logs every client request, from features to bugs, in Notion, and engineering tracks the work in GitHub.
+Hãy xem xét một đội ngũ phụ trách khách hàng (account team) tại một công ty phần mềm. Họ ghi lại mọi yêu cầu của khách hàng, từ tính năng mới đến lỗi phần mềm, trong Notion, còn đội ngũ kỹ thuật theo dõi công việc trên GitHub.
 
-![Client requests in a database on one side, 200 open and 100 closed GitHub issues on the other](assets/requests-vs-issues.jpg)
+![Các yêu cầu của khách hàng trong cơ sở dữ liệu ở một bên, 200 GitHub issue đang mở và 100 issue đã đóng ở bên kia](assets/requests-vs-issues.jpg)
 
-The company log has 40 requests. GitHub has 300 issues (200 open and 100 closed), each with a title, discussions, labels, etc. At roughly 230 tokens/issue, that is about 69,000 tokens.
+Nhật ký công ty có 40 yêu cầu. GitHub có 300 issue (200 đang mở và 100 đã đóng), mỗi issue gồm tiêu đề, thảo luận, nhãn (label), v.v. Với khoảng 230 token/issue, tổng cộng vào khoảng 69.000 token.
 
-Matching each request to the right issues is where the tokens go:
+Việc đối chiếu từng yêu cầu với các issue phù hợp chính là nơi tiêu tốn token:
 
-- 40 requests against 300 issues is 12,000 possible pairs.
-- Keywords don't settle them, because clients and engineers rarely describe a problem in the same words.
-- Prompt caching makes rereading the backlog cheaper, but the model still processes all of it.
-- A cheaper model lowers the price per token but gives no reliability on how confident each match is.
+- 40 yêu cầu đối chiếu với 300 issue tạo thành 12.000 cặp khả dĩ.
+- Tìm theo từ khóa không giải quyết được vấn đề, vì khách hàng và kỹ sư hiếm khi mô tả sự cố bằng cùng một từ ngữ.
+- Prompt caching giúp việc đọc lại backlog rẻ hơn, nhưng mô hình vẫn phải xử lý toàn bộ lượng dữ liệu đó.
+- Một mô hình rẻ hơn giúp giảm giá mỗi token nhưng không đảm bảo độ tin cậy về mức độ tự tin của mỗi lần đối chiếu.
 
-![Default, prompt caching, and cheaper model all carry the same context volume](assets/context-volume-levers.jpg)
+![Chế độ mặc định, prompt caching và mô hình rẻ hơn đều mang theo cùng một khối lượng ngữ cảnh](assets/context-volume-levers.jpg)
 
-That last gap is the risky one. A confident wrong match can lead to telling a client that engineers are fixing their bug while the team is working on something else.
+Khoảng trống cuối cùng mới là rủi ro lớn nhất. Một kết quả khớp sai nhưng có độ tự tin cao có thể dẫn đến việc báo với khách hàng rằng kỹ sư đang sửa lỗi của họ trong khi thực tế đội ngũ đang làm một việc hoàn toàn khác.
 
-## Three levers on agent cost
+## Ba đòn bẩy kiểm soát chi phí agent
 
-There are three ways to reduce the cost of a run:
+Có ba cách để giảm chi phí cho một lần chạy:
 
-1. **Context.** How much information the model carries from one call to the next.
-2. **Calls.** How often the harness goes back to the model.
-3. **Assignment.** Which model is responsible for each decision?
+1. **Ngữ cảnh (Context).** Lượng thông tin mô hình mang theo từ lần gọi này sang lần gọi tiếp theo.
+2. **Số lần gọi (Calls).** Tần suất harness quay lại gọi mô hình.
+3. **Phân công (Assignment).** Mô hình nào chịu trách nhiệm cho từng quyết định?
 
-The harness controls the first two. The third is model assignment, where Jev handles the decisions, so let's look at how it works.
+Harness kiểm soát hai yếu tố đầu tiên. Yếu tố thứ ba là phân công mô hình, nơi Jev đảm nhận việc ra quyết định, vì vậy hãy cùng xem cách nó hoạt động.
 
-## How Jev makes decisions
+## Cách Jev đưa ra quyết định
 
-Many agent tasks don't need generated text. They need a choice from a fixed set of options, like classifying a category or scoring priority. A decision model takes the options from the app and returns a structured choice that software can use.
+Nhiều tác vụ của agent không cần sinh văn bản. Chúng cần một lựa chọn từ tập hợp các phương án cố định, như phân loại danh mục hoặc chấm điểm mức độ ưu tiên. Một mô hình ra quyết định nhận các tùy chọn từ ứng dụng và trả về một lựa chọn có cấu trúc mà phần mềm có thể sử dụng ngay.
 
-Jev, from TypeSafe AI, is designed for this kind of task. TypeSafe calls it its first ["System One" model](https://typesafe.ai/blog/introducing-system-one-models-and-jev). For a deeper look at how Jev works, check out [this post](https://x.com/akshay_pachaar/status/2101037514945597645?s=20).
+Jev, từ TypeSafe AI, được thiết kế cho loại tác vụ này. TypeSafe gọi đây là mô hình ["System One" đầu tiên của họ](https://typesafe.ai/blog/introducing-system-one-models-and-jev). Để tìm hiểu sâu hơn về cách Jev hoạt động, hãy xem [bài viết này](https://x.com/akshay_pachaar/status/2101037514945597645?s=20).
 
-![A general LLM writes a full response token by token, while Jev returns a typed answer](assets/llm-vs-jev.jpg)
+![Một LLM thông thường viết toàn bộ câu trả lời từng token một, trong khi Jev trả về một câu trả lời định kiểu sẵn](assets/llm-vs-jev.jpg)
 
-Jev takes a state and one or more typed questions, then returns structured answers:
+Jev nhận vào một trạng thái (state) và một hoặc nhiều câu hỏi định kiểu sẵn (typed questions), sau đó trả về các câu trả lời có cấu trúc:
 
-- **Choice** picks one option from a set you define.
-- **Score** places the state on an ordered set of levels.
-- **Noul** returns the probability that a yes-or-no statement is true.
+- **Choice** chọn một phương án từ tập hợp bạn định nghĩa.
+- **Score** đặt trạng thái vào một tập các mức độ có thứ tự.
+- **Noul** trả về xác suất để một phát biểu đúng-hoặc-sai là đúng.
 
-Here, the state is the customer request and its shortlisted issues. The choice question asks which issue matches, with "none" as an option:
+Ở đây, trạng thái là yêu cầu của khách hàng và danh sách rút gọn các issue liên quan. Câu hỏi lựa chọn (choice question) hỏi xem issue nào khớp, với `"none"` là một tùy chọn:
 
 ```json
 {
@@ -74,189 +74,189 @@ Here, the state is the customer request and its shortlisted issues. The choice q
 }
 ```
 
-TypeSafe describes Jev's confidence as calibrated. Across predictions, answers given 0.88 confidence should be right about 88% of the time. If that holds for our workflow, confidence can decide which matches need review.
+TypeSafe mô tả độ tự tin (confidence) của Jev là đã được hiệu chuẩn (calibrated). Trên các dự đoán, những câu trả lời có mức tự tin 0.88 sẽ đúng khoảng 88% số lần. Nếu điều đó đúng với workflow của chúng ta, độ tự tin có thể quyết định những kết quả khớp nào cần được rà soát lại.
 
-A request can include other questions too, such as the customer's urgency. Jev answers them in parallel, so they add a few tokens rather than another call.
+Một yêu cầu cũng có thể bao gồm các câu hỏi khác, chẳng hạn như mức độ khẩn cấp của khách hàng. Jev trả lời chúng song song, nên chỉ tốn thêm vài token thay vì thêm một lần gọi mô hình.
 
-![Jev takes a state and a choice question and returns a probability for each option](assets/jev-choice-question.jpg)
+![Jev nhận một trạng thái và một câu hỏi lựa chọn rồi trả về xác suất cho từng phương án](assets/jev-choice-question.jpg)
 
-Jev charges $0.042 per million input tokens and nothing for output. Each request is about 900 tokens, so all 40 come to about 36,000 tokens, well under one cent.
+Jev tính phí $0.042 cho mỗi triệu token đầu vào và không tính phí đầu ra. Mỗi yêu cầu dài khoảng 900 token, nên cả 40 yêu cầu chỉ tốn khoảng 36.000 token, thấp hơn rất nhiều so với một xu (cent).
 
-Two limitations shape how we use Jev in this workflow:
+Có hai giới hạn định hình cách chúng ta sử dụng Jev trong workflow này:
 
-- **Jev only chooses among the options it receives.** It can return "none", but it cannot create a new issue.
-- **The input is bounded.** The state and its longest question must fit in 32,000 tokens, with at most 255 options. The 69,000-token backlog will not fit.
+- **Jev chỉ chọn trong số các phương án nó nhận được.** Nó có thể trả về `"none"`, nhưng không thể tạo một issue mới.
+- **Đầu vào bị giới hạn.** Trạng thái và câu hỏi dài nhất của nó phải nằm gọn trong 32.000 token, với tối đa 255 phương án. Backlog 69.000 token sẽ không vừa.
 
-So we will first shortlist the top 10 issues, Jev will choose among them, and a generation model or LLM will handle the rest, all inside an open agent harness.
+Vì vậy, trước tiên chúng ta sẽ lọc nhanh top 10 issue tiềm năng, Jev sẽ chọn trong số đó, và một mô hình tạo sinh (generation model) hoặc LLM sẽ xử lý phần còn lại, tất cả diễn ra bên trong một open agent harness.
 
-## What to look for in an agent harness
+## Cần tìm gì ở một agent harness
 
-A harness manages everything around the model, including calling tools, handling their results, managing context, and deciding what happens next.
+Một harness quản lý mọi thứ xung quanh mô hình, bao gồm gọi công cụ, xử lý kết quả, quản lý ngữ cảnh và quyết định bước tiếp theo.
 
-For our weekly client follow-up workflow, it also needs to handle a few practical requirements:
+Đối với workflow theo dõi khách hàng hàng tuần của chúng ta, nó cũng cần xử lý một vài yêu cầu thực tế:
 
-- start automatically every week
-- recover if the server restarts
-- pause for approval before writing anything
-- keep each manager's session isolated
+- tự động khởi chạy mỗi tuần
+- khôi phục nếu server khởi động lại
+- tạm dừng để chờ phê duyệt trước khi ghi bất kỳ dữ liệu nào
+- giữ cho phiên làm việc của từng quản lý được cô lập
 
-Many agent harnesses support these features. The difference is how efficiently they manage context and how often they call the model. Both affect the cost.
+Nhiều agent harness hỗ trợ các tính năng này. Sự khác biệt nằm ở việc chúng quản lý ngữ cảnh hiệu quả đến đâu và tần suất gọi mô hình nhiều hay ít. Cả hai yếu tố đều ảnh hưởng đến chi phí.
 
-![TrueForge architecture: models, skills, and tools feeding context engineering, agent runtime, and run and interact layers](assets/trueforge-architecture.jpg)
+![Kiến trúc TrueForge: mô hình, kỹ năng và công cụ cung cấp dữ liệu cho kỹ thuật ngữ cảnh, agent runtime và các lớp chạy và tương tác](assets/trueforge-architecture.jpg)
 
-[TrueForge](https://github.com/truefoundry/trueforge) is an open-source agent harness from TrueFoundry. It provides one way to handle these tasks while offering several mechanisms to limit unnecessary context and model calls.
+[TrueForge](https://github.com/truefoundry/trueforge) là một agent harness mã nguồn mở từ TrueFoundry. Nó cung cấp một giải pháp xử lý các tác vụ này đồng thời tích hợp nhiều cơ chế giúp hạn chế ngữ cảnh và các lần gọi mô hình không cần thiết.
 
-TrueForge aims to keep agents efficient without driving up costs.
+TrueForge hướng tới việc giữ cho các agent hoạt động hiệu quả mà không làm đội chi phí.
 
-On DevRev's Enterprise Bench, TrueForge, Claude Managed Agents, and deep agents solved about the same number of tasks. TrueForge got there on 2.7x fewer tokens than Claude Managed Agents and under a quarter of deep agents' tokens.
+Trên bộ đánh giá Enterprise Bench của DevRev, TrueForge, Claude Managed Agents và deep agents giải quyết được số lượng tác vụ tương đương nhau. TrueForge đạt kết quả đó với lượng token ít hơn 2,7 lần so với Claude Managed Agents và chưa bằng một phần tư lượng token của deep agents.
 
-![Enterprise Bench results for TrueForge, Claude Managed Agents, and deepagents](assets/enterprise-bench-results.jpg)
+![Kết quả Enterprise Bench cho TrueForge, Claude Managed Agents và deepagents](assets/enterprise-bench-results.jpg)
 
-Four mechanisms reduce the context used per turn and the number of model calls per run.
+Bốn cơ chế giúp giảm ngữ cảnh sử dụng mỗi lượt và số lần gọi mô hình cho mỗi lần chạy.
 
-### Deferred tool loading
+### Tải công cụ trì hoãn (Deferred tool loading)
 
-TrueForge does not load every MCP tool definition at the start. It begins with each server's name and description, then fetches details when needed:
+TrueForge không tải toàn bộ định nghĩa MCP tool ngay từ đầu. Nó bắt đầu với tên và mô tả của từng server, sau đó mới lấy chi tiết khi cần:
 
-- `list_tools` returns the tool names on a server
-- `get_tool_info` returns one tool's description and input-output schema
-- `get_tool_output_schema` returns the output shape alone, so scripts do not guess keys
-- `call_tool` runs a tool by name
+- `list_tools` trả về tên các công cụ trên một server
+- `get_tool_info` trả về mô tả và schema đầu vào-đầu ra của một công cụ
+- `get_tool_output_schema` chỉ trả về cấu trúc đầu ra, để các script không phải đoán tên khóa (key)
+- `call_tool` chạy một công cụ theo tên
 
-![Loading all tool schemas up front versus deferred loading on demand](assets/deferred-tool-loading.jpg)
+![Tải toàn bộ schema công cụ ngay từ đầu so với tải trì hoãn theo nhu cầu](assets/deferred-tool-loading.jpg)
 
-### Offloading
+### Đẩy dữ liệu ra đĩa (Offloading)
 
-When a tool response is too large to fit in context, TrueForge writes it to a file in the sandbox. The conversation keeps a short preview and the file path. If several responses overflow, it offloads the largest first.
+Khi phản hồi từ công cụ quá lớn để nằm vừa trong ngữ cảnh, TrueForge ghi nó vào một tệp trong sandbox. Cuộc hội thoại chỉ giữ lại một bản xem trước ngắn và đường dẫn tệp. Nếu có nhiều phản hồi bị tràn, hệ thống sẽ đẩy những phản hồi lớn nhất ra trước.
 
-![Oversized tool responses are written to disk while the model keeps a pointer](assets/offloading.jpg)
+![Các phản hồi công cụ quá khổ được ghi ra đĩa trong khi mô hình chỉ giữ một con trỏ tham chiếu](assets/offloading.jpg)
 
-### Code Mode
+### Chế độ Mã nguồn (Code Mode)
 
-In Code Mode, the agent writes a script to call tools and process their results. Intermediate data stays in the script instead of entering the conversation, which limits context growth and can reduce model calls.
+Trong Code Mode, agent viết một script để gọi công cụ và xử lý kết quả. Dữ liệu trung gian nằm lại trong script thay vì đi vào cuộc hội thoại, giúp hạn chế sự phình to của ngữ cảnh và giảm số lần gọi mô hình.
 
-![One tool at a time takes 5 model calls; Code Mode takes 2](assets/code-mode.jpg)
+![Gọi từng công cụ mất 5 lần gọi mô hình; Code Mode chỉ mất 2 lần](assets/code-mode.jpg)
 
-### Subagents
+### Subagent
 
-A subagent handles a focused task in its own context and returns a summary. This keeps the main context smaller, but the generation model still spends tokens reading every record assigned to the subagent.
+Một subagent xử lý một tác vụ tập trung trong ngữ cảnh riêng của nó và chỉ trả về một bản tóm tắt. Điều này giữ cho ngữ cảnh chính nhỏ gọn hơn, nhưng mô hình tạo sinh vẫn tốn token để đọc từng bản ghi được giao cho subagent.
 
-![A subagent reads every record in its own context and returns only a summary](assets/subagents.jpg)
+![Một subagent đọc mọi bản ghi trong ngữ cảnh riêng của nó và chỉ trả về một bản tóm tắt](assets/subagents.jpg)
 
-Some other details matter when a workflow handles customer data:
+Một số chi tiết khác cũng rất quan trọng khi workflow xử lý dữ liệu khách hàng:
 
-- **It runs where you run it.** A managed harness runs in the vendor's infrastructure, and so may your data. TrueForge is MIT-licensed and runs in your own environment.
-- **It is already in production** as the copilot inside TrueFoundry's AI Gateway, and NetApp and Automatiq are building agents on it.
+- **Chạy tại nơi bạn triển khai.** Một managed harness chạy trên hạ tầng của nhà cung cấp, và dữ liệu của bạn cũng có thể đi qua đó. TrueForge dùng giấy phép MIT và chạy ngay trong môi trường của riêng bạn.
+- **Đã vận hành trong môi trường production** với vai trò copilot bên trong AI Gateway của TrueFoundry, và các công ty như NetApp hay Automatiq đang xây dựng agent trên nền tảng này.
 
-![Closed harness versus open harness comparison](assets/closed-vs-open-harness.jpg)
+![So sánh giữa harness đóng và harness mở](assets/closed-vs-open-harness.jpg)
 
-Even with those savings, a generation model still makes the matching decision by default. It is a model built to write text, yet the output needed here is just a choice among candidates. This is where model assignment matters.
+Ngay cả khi đã có những khoản tiết kiệm đó, theo mặc định một mô hình tạo sinh vẫn phải tự đưa ra quyết định đối chiếu. Đó là mô hình được tạo ra để viết văn bản, trong khi đầu ra cần ở đây chỉ là một lựa chọn trong các ứng viên. Đây chính là lúc việc phân công mô hình phát huy giá trị.
 
-## How to run Jev inside TrueForge
+## Cách chạy Jev bên trong TrueForge
 
-The weekly run has three steps:
+Lần chạy hàng tuần gồm ba bước:
 
-1. **Find candidates.** A script ranks issues by shared words to keep the top ten. It misses some semantic matches but shrinks 300 issues to a set Jev can evaluate.
-2. **Pick the match.** Jev receives each request with its candidates and chooses one issue or "none".
-3. **Generate and review.** The generation model drafts a new GitHub issue when Jev returns "none" and reviews matches below the confidence threshold.
+1. **Tìm ứng viên.** Một script xếp hạng các issue theo số từ trùng khớp để giữ lại top 10. Cách này bỏ sót một số kết quả khớp theo ngữ nghĩa nhưng thu gọn 300 issue xuống tập kích thước mà Jev có thể đánh giá.
+2. **Chọn kết quả khớp.** Jev nhận từng yêu cầu cùng các ứng viên của nó và chọn một issue hoặc `"none"`.
+3. **Tạo và rà soát.** Mô hình tạo sinh soạn thảo một GitHub issue mới khi Jev trả về `"none"` và rà soát lại các kết quả khớp có độ tự tin dưới ngưỡng quy định.
 
-![Workflow: candidate finder shortlists 10 issues, Jev picks a match, uncertain results go to LLM review](assets/jev-workflow.jpg)
+![Workflow: bộ tìm ứng viên rút gọn 10 issue, Jev chọn kết quả khớp, các kết quả chưa chắc chắn được chuyển sang LLM rà soát](assets/jev-workflow.jpg)
 
-Once Jev selects an issue, the script maps its fields to a status the account team can act on:
+Khi Jev đã chọn một issue, script ánh xạ các trường của issue đó thành một trạng thái mà đội ngũ phụ trách khách hàng có thể hành động:
 
-- **In progress:** open, with an assignee or an "in progress" label
-- **Tracked, not started:** open, with neither
-- **Fixed or declined:** closed, depending on how it was closed
+- **Đang xử lý (In progress):** đang mở, đã có người phụ trách hoặc có nhãn `"in progress"`
+- **Đã ghi nhận, chưa bắt đầu (Tracked, not started):** đang mở, chưa có cả hai điều kiện trên
+- **Đã sửa hoặc từ chối (Fixed or declined):** đã đóng, tùy thuộc vào lý do/cách thức đóng
 
-The workflow sends all 40 requests in one batched call. Scripts retrieve and process the data, Jev matches the requests, and the generation model drafts new issues and reviews uncertain matches.
+Workflow gửi toàn bộ 40 yêu cầu trong một lần gọi theo lô (batched call). Các script truy xuất và xử lý dữ liệu, Jev đối chiếu các yêu cầu, còn mô hình tạo sinh soạn issue mới và rà soát các kết quả khớp chưa chắc chắn.
 
-Generated scripts create a credential risk. If the Notion, GitHub, and Jev keys are available inside the sandbox, a script can access them. Text retrieved from an issue could also influence what that script does.
+Các script được sinh ra tạo ra một rủi ro về thông tin xác thực (credential). Nếu các khóa của Notion, GitHub và Jev có sẵn bên trong sandbox, một script có thể truy cập chúng. Văn bản lấy từ một issue cũng có thể tác động đến hành vi của script đó.
 
-![The harness holds the credentials; the sandboxed script only gets results](assets/credential-isolation.jpg)
+![Harness nắm giữ thông tin xác thực; script trong sandbox chỉ nhận được kết quả](assets/credential-isolation.jpg)
 
-TrueForge adds two guards:
+TrueForge bổ sung hai lớp bảo vệ:
 
-- **Credentials stay outside the sandbox.** Tool requests go through the harness, which applies the credentials itself.
-- **Writes need approval.** Nothing changes in Notion or GitHub until the account team approves the proposed links and new issues.
+- **Thông tin xác thực nằm ngoài sandbox.** Các yêu cầu gọi công cụ đi qua harness, nơi tự động áp dụng thông tin xác thực.
+- **Thao tác ghi cần được phê duyệt.** Không có gì thay đổi trên Notion hay GitHub cho đến khi đội ngũ phụ trách khách hàng phê duyệt các liên kết đề xuất và các issue mới.
 
-## Deciding which matches to trust
+## Quyết định kết quả khớp nào đáng tin cậy
 
-The workflow accepts Jev matches above the confidence threshold. Lower-confidence answers, including an uncertain "none", go back to the generation model with the shortlist and probabilities for review.
+Workflow chấp nhận các kết quả khớp của Jev vượt trên ngưỡng tự tin. Các câu trả lời có độ tự tin thấp hơn, bao gồm cả trường hợp `"none"` chưa chắc chắn, sẽ được gửi ngược lại cho mô hình tạo sinh cùng danh sách rút gọn và các xác suất để rà soát.
 
-![Matches below the 0.8 confidence threshold go to LLM review; matches above it are kept](assets/confidence-threshold.jpg)
+![Các kết quả khớp dưới ngưỡng tự tin 0.8 đi tới bước LLM rà soát; các kết quả trên ngưỡng được giữ lại](assets/confidence-threshold.jpg)
 
-A higher threshold sends more matches to review. That costs more, but fewer wrong matches pass automatically. A lower threshold saves on review and accepts more risk.
+Ngưỡng cao hơn sẽ đẩy nhiều kết quả khớp hơn sang bước rà soát. Điều đó tốn chi phí hơn, nhưng ít kết quả sai lọt qua tự động hơn. Ngưỡng thấp hơn tiết kiệm chi phí rà soát nhưng chấp nhận nhiều rủi ro hơn.
 
-There is a limit to this. Jev's confidence only covers the candidates it sees. If shortlisting dropped the correct issue, Jev can still confidently pick the closest wrong one.
+Có một giới hạn ở đây. Độ tự tin của Jev chỉ phản ánh trên tập các ứng viên mà nó nhìn thấy. Nếu bước rút gọn ban đầu đã làm rơi mất issue đúng, Jev vẫn có thể tự tin chọn issue sai gần đúng nhất.
 
-The results show why that matters.
+Kết quả thực nghiệm cho thấy tại sao điều đó lại quan trọng.
 
-## Results
+## Kết quả
 
-We tested 40 requests with two versions of the same agent, both on Claude Opus 5.5 with default settings:
+Chúng tôi đã kiểm thử 40 yêu cầu với hai phiên bản của cùng một agent, cả hai đều chạy trên Claude Opus 5.5 với cấu hình mặc định:
 
-**With Jev** (`weekly-client-follow-up`): the agent shortlists 10 issues per request, and Jev picks a match. Anything below 80% confidence, or 90% for closed issues, goes to the generation model for review.
+**Có Jev** (`weekly-client-follow-up`): agent rút gọn 10 issue cho mỗi yêu cầu và Jev chọn một kết quả khớp. Bất kỳ kết quả nào dưới 80% độ tự tin, hoặc dưới 90% đối với các issue đã đóng, sẽ được chuyển cho mô hình tạo sinh rà soát lại.
 
-![The weekly-client-follow-up agent with the Jev MCP connector](assets/agent-with-jev.jpg)
+![Agent weekly-client-follow-up với bộ kết nối Jev MCP](assets/agent-with-jev.jpg)
 
-**Without Jev** (`weekly-client-follow-up-no-jev`): the agent uses the same instructions and shortlisting, with no Jev connector. The generation model reads each shortlist and picks the match.
+**Không có Jev** (`weekly-client-follow-up-no-jev`): agent dùng cùng chỉ dẫn và bước rút gọn danh sách, nhưng không có bộ kết nối Jev. Mô hình tạo sinh tự đọc từng danh sách rút gọn và chọn kết quả khớp.
 
-![The weekly-client-follow-up-no-jev agent without the Jev connector](assets/agent-without-jev.jpg)
+![Agent weekly-client-follow-up-no-jev không có bộ kết nối Jev](assets/agent-without-jev.jpg)
 
-The test set covers straightforward matches, near-duplicates, regressions, feature requests, and requests with no matching issue. Each request has a known answer, so we scored both runs against the same ground truth.
+Tập kiểm thử bao gồm các trường hợp khớp trực tiếp, gần trùng lặp, lỗi hồi quy (regression), yêu cầu tính năng và các yêu cầu không có issue tương ứng. Mỗi yêu cầu đều có đáp án chuẩn đã biết trước, nên chúng tôi chấm điểm cả hai lần chạy dựa trên cùng một ground truth.
 
-![Results for all 40 requests with and without Jev](assets/results-with-vs-without-jev.jpg)
+![Kết quả cho toàn bộ 40 yêu cầu có và không có Jev](assets/results-with-vs-without-jev.jpg)
 
-Both setups got 37 of 40 right. The difference was what happened when a match looked uncertain:
+Cả hai thiết lập đều trả lời đúng 37 trên 40 yêu cầu. Sự khác biệt nằm ở những gì xảy ra khi một kết quả khớp có vẻ chưa chắc chắn:
 
-- With Jev, 16 answers went for a second look, and review caught 5 wrong ones
-- Without Jev, 5 answers went for a second look, and review caught none
+- Với Jev, 16 câu trả lời được chuyển đi kiểm tra lại lần hai, và bước rà soát đã bắt được 5 câu trả lời sai
+- Không có Jev, 5 câu trả lời được chuyển đi kiểm tra lại lần hai, và bước rà soát không bắt được câu nào
 
-REQ-004 shows the failure mode. The customer says their search "keeps spinning and then gives up" now that their whole company uses the product. GitHub has an issue about search timing out, but the cause is different.
+REQ-004 cho thấy rõ kiểu lỗi này. Khách hàng nói rằng tính năng tìm kiếm của họ "keeps spinning and then gives up" (cứ xoay mãi rồi dừng hẳn) khi toàn bộ công ty họ bắt đầu sử dụng sản phẩm. GitHub có một issue về việc tìm kiếm bị hết thời gian chờ (time out), nhưng nguyên nhân gốc rễ lại khác.
 
-- Without Jev, the generation model picked that issue, and the summary would have listed the request as already tracked
-- With Jev, the top candidate scored only 0.40, so it went to review, which correctly marked it as new
+- Khi không có Jev, mô hình tạo sinh đã chọn issue đó, và bản tóm tắt lẽ ra sẽ liệt kê yêu cầu này là đã được theo dõi
+- Với Jev, ứng viên đứng đầu chỉ đạt điểm 0.40, nên nó được chuyển sang bước rà soát, và bước này đã đánh dấu chính xác đây là một issue mới
 
-Not every error reached review. In REQ-001, one of Jev's three misses, Jev gave the wrong issue its highest confidence, so the answer went straight through.
+Không phải mọi lỗi đều đi tới được bước rà soát. Ở REQ-001, một trong ba trường hợp bỏ sót của Jev, Jev đã gán độ tự tin cao nhất cho một issue sai, nên câu trả lời đó đã đi thẳng qua mà không bị giữ lại.
 
-![Measured cost of the decisions: Jev versus Claude Opus 5.5](assets/decision-cost-comparison.jpg)
+![Chi phí đo được của các quyết định: Jev so với Claude Opus 5.5](assets/decision-cost-comparison.jpg)
 
-Decision cost grows roughly in proportion to the number of requests. The table compares Jev with Claude Opus 5.5 making the same 40 decisions from the same shortlists.
+Chi phí ra quyết định tăng gần như tỷ lệ thuận với số lượng yêu cầu. Bảng trên so sánh Jev với Claude Opus 5.5 khi đưa ra cùng 40 quyết định từ cùng các danh sách rút gọn.
 
-At $4 per million input tokens and $20 per million output tokens, Opus would cost an estimated 150 to 250 times as much as Jev. With extended thinking on, Opus bills thinking tokens as output, so the upper end is more likely.
+Với mức giá $4 cho mỗi triệu token đầu vào và $20 cho mỗi triệu token đầu ra, Opus sẽ tốn chi phí ước tính gấp 150 đến 250 lần so với Jev. Khi bật chế độ suy luận mở rộng (extended thinking), Opus tính phí các thinking token như token đầu ra, nên mức chi phí thực tế nhiều khả năng sẽ nghiêng về ngưỡng trên.
 
-The workflow runs on an open agent harness, so you can reproduce the test or point it at your own backlog.
+Workflow này chạy trên một open agent harness, vì vậy bạn có thể tái lập thử nghiệm hoặc trỏ nó vào backlog của chính mình.
 
-## Run it yourself
+## Tự chạy thử nghiệm
 
-TrueForge runs locally as a single process on SQLite. You need Node 22.13 or newer.
+TrueForge chạy cục bộ dưới dạng một tiến trình duy nhất trên SQLite. Bạn cần Node 22.13 trở lên.
 
 ```bash
 npx @truefoundry/trueforge
 ```
 
-Open <http://localhost:8790> and configure the runtime in Settings.
+Mở <http://localhost:8790> và cấu hình runtime trong phần Settings.
 
 <video src="https://github.com/user-attachments/assets/3bb26c33-43cd-4d7b-8e70-71b625b5d8e7" controls width="100%"></video>
 
 > [!WARNING]
-> Local mode has no login, so use it only on a machine you control. For multiple users, run hosted mode on Postgres and Redis, deployed through Docker Compose or Helm.
+> Chế độ cục bộ (local mode) không có màn hình đăng nhập, vì vậy chỉ sử dụng trên máy tính do bạn kiểm soát. Với nhiều người dùng, hãy chạy chế độ hosted trên Postgres và Redis, triển khai qua Docker Compose hoặc Helm.
 
-1. Add your model provider under **Settings → Models**. This demo uses Claude Opus as the generation model.
+1. Thêm nhà cung cấp mô hình của bạn trong mục **Settings → Models**. Bản demo này sử dụng Claude Opus làm mô hình tạo sinh.
 
-   ![Editing the model provider in TrueForge settings](assets/settings-models.jpg)
+   ![Chỉnh sửa nhà cung cấp mô hình trong cài đặt TrueForge](assets/settings-models.jpg)
 
-2. Connect the GitHub, Notion, and Jev MCP servers under **Connectors**, and add a Daytona key under **Sandbox providers** for code execution and file offloading.
+2. Kết nối các MCP server của GitHub, Notion và Jev trong mục **Connectors**, và thêm khóa Daytona trong mục **Sandbox providers** để thực thi mã và đẩy tệp ra đĩa.
 
-   ![Adding the Jev MCP server as a connector](assets/connector-jev-mcp.jpg)
+   ![Thêm Jev MCP server làm một connector](assets/connector-jev-mcp.jpg)
 
-3. Create an agent with the generation model, the three connectors, and the workflow instructions, then save it to the library.
+3. Tạo một agent với mô hình tạo sinh, ba connector và hướng dẫn của workflow, sau đó lưu vào thư viện.
 
-4. Schedule the agent for every Friday morning, with the account team's message as its task.
+4. Lên lịch chạy agent vào mỗi sáng thứ Sáu, với tin nhắn của đội ngũ phụ trách khách hàng làm tác vụ đầu vào.
 
-   ![A weekly Friday schedule for the weekly-client-follow-up agent](assets/weekly-schedule.jpg)
+   ![Lịch chạy thứ Sáu hàng tuần cho agent weekly-client-follow-up](assets/weekly-schedule.jpg)
 
-The message:
+Nội dung tin nhắn:
 
 ```text
 Can you run our weekly client follow-up?
@@ -264,38 +264,38 @@ Check which of our open client requests engineering is already tracking, and whe
 Draft issues for anything new, and give me a summary I can share with the team.
 ```
 
-Each run does the matching and leaves proposed links and new issues waiting for approval when the team starts work.
+Mỗi lần chạy sẽ thực hiện đối chiếu và để lại các liên kết đề xuất cùng các issue mới chờ phê duyệt khi cả nhóm bắt đầu làm việc.
 
-The chat UI is the quickest way to try it. For deeper configuration, use the agent specification, or embed the agent in your own app through the API and SDK.
+Giao diện chat là cách nhanh nhất để trải nghiệm. Để cấu hình sâu hơn, hãy dùng agent specification hoặc nhúng agent vào ứng dụng của riêng bạn thông qua API và SDK.
 
-## What's in it for you
+## Bạn nhận được gì từ giải pháp này
 
-In this workflow, TrueForge cuts context and model calls, and Jev makes each match with a confidence score. The generation model drafts new issues and reviews uncertain matches, and the account lead approves every change.
+Trong workflow này, TrueForge cắt giảm ngữ cảnh và số lần gọi mô hình, còn Jev thực hiện từng phép đối chiếu kèm điểm tự tin. Mô hình tạo sinh soạn các issue mới và rà soát các kết quả khớp chưa chắc chắn, và trưởng nhóm khách hàng phê duyệt mọi thay đổi.
 
-The main takeaways are straightforward:
+Những điểm rút ra chính rất rõ ràng:
 
-- **The harness affects cost.** It controls how much context reaches the model and how often the agent calls it.
-- **Model assignment is part of the architecture.** A generation model does not need to make every bounded decision.
-- **Confidence can control review.** A calibrated score lets the harness accept confident decisions and send uncertain ones back to the generation model.
+- **Harness ảnh hưởng đến chi phí.** Nó kiểm soát lượng ngữ cảnh đi tới mô hình và tần suất agent gọi mô hình.
+- **Phân công mô hình là một phần của kiến trúc.** Một mô hình tạo sinh không cần phải tự đưa ra mọi quyết định có phạm vi cố định.
+- **Độ tự tin có thể điều phối việc rà soát.** Điểm số đã hiệu chuẩn cho phép harness tự động chấp nhận các quyết định chắc chắn và chuyển những quyết định mơ hồ về lại cho mô hình tạo sinh.
 
-The same approach fits any workflow that makes repeated decisions over records, such as inbox triage, ticket tagging, CRM classification, and transaction review.
+Cùng cách tiếp cận này phù hợp với bất kỳ workflow nào phải đưa ra các phán đoán lặp đi lặp lại trên từng bản ghi, chẳng hạn như phân loại hộp thư đến, gắn thẻ ticket, phân loại CRM và rà soát giao dịch.
 
-![TrueForge: the open-source runtime layer that turns an LLM into a working agent](assets/trueforge-banner.jpg)
+![TrueForge: lớp runtime mã nguồn mở biến một LLM thành một agent thực thụ](assets/trueforge-banner.jpg)
 
-- Check out [TrueForge (MIT-licensed) on GitHub](https://github.com/truefoundry/trueforge) →
-- Explore [TypeSafe documentation on Jev](https://docs.typesafe.ai/) →
+- Xem [TrueForge (giấy phép MIT) trên GitHub](https://github.com/truefoundry/trueforge) →
+- Khám phá [tài liệu của TypeSafe về Jev](https://docs.typesafe.ai/) →
 
-👉 Over to you: when your agent has to make a judgment on every row, which model does it use?
+👉 Đến lượt bạn: khi agent của bạn phải đưa ra phán đoán trên từng dòng dữ liệu, nó đang dùng mô hình nào?
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
 
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+**Nhận MIỄN PHÍ eBook Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn mới nhất, kiến thức chuyên sâu và tài nguyên độc quyền. [Đăng ký ngay!](https://join.dailydoseofds.com)
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
+Mọi đóng góp đều được hoan nghênh! Vui lòng fork repository và gửi pull request với các cải tiến của bạn.

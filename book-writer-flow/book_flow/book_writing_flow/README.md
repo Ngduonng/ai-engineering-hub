@@ -1,56 +1,56 @@
 # {{crew_name}} Crew
 
-Welcome to the {{crew_name}} Crew project, powered by [crewAI](https://crewai.com). This template is designed to help you set up a multi-agent AI system with ease, leveraging the powerful and flexible framework provided by crewAI. Our goal is to enable your agents to collaborate effectively on complex tasks, maximizing their collective intelligence and capabilities.
+Chào mừng bạn đến với dự án {{crew_name}} Crew, được vận hành bởi [crewAI](https://crewai.com). Template này được thiết kế để giúp bạn thiết lập một hệ thống AI đa tác nhân (multi-agent AI) một cách dễ dàng, tận dụng framework mạnh mẽ và linh hoạt do crewAI cung cấp. Mục tiêu của chúng tôi là giúp các AI Agent của bạn cộng tác hiệu quả trên các tác vụ phức tạp, tối đa hóa trí tuệ và năng lực tập thể của chúng.
 
-## Installation
+## Cài đặt
 
-Ensure you have Python >=3.10 <3.13 installed on your system. This project uses [UV](https://docs.astral.sh/uv/) for dependency management and package handling, offering a seamless setup and execution experience.
+Đảm bảo bạn đã cài đặt Python >=3.10 <3.13 trên hệ thống. Dự án này sử dụng [UV](https://docs.astral.sh/uv/) để quản lý dependency và xử lý gói, mang lại trải nghiệm thiết lập và thực thi liền mạch.
 
-First, if you haven't already, install uv:
+Đầu tiên, nếu bạn chưa cài đặt, hãy cài đặt uv:
 
 ```bash
 pip install uv
 ```
 
-Next, navigate to your project directory and install the dependencies:
+Tiếp theo, điều hướng đến thư mục dự án của bạn và cài đặt các dependency:
 
-(Optional) Lock the dependencies and install them by using the CLI command:
+(Tùy chọn) Khóa các dependency và cài đặt chúng bằng lệnh CLI:
 ```bash
 crewai install
 ```
 
-### Customizing
+### Tùy chỉnh
 
-**Add your `OPENAI_API_KEY` into the `.env` file**
+**Thêm `OPENAI_API_KEY` của bạn vào tệp `.env`**
 
-- Modify `src/book_writing_flow/config/agents.yaml` to define your agents
-- Modify `src/book_writing_flow/config/tasks.yaml` to define your tasks
-- Modify `src/book_writing_flow/crew.py` to add your own logic, tools and specific args
-- Modify `src/book_writing_flow/main.py` to add custom inputs for your agents and tasks
+- Chỉnh sửa `src/book_writing_flow/config/agents.yaml` để định nghĩa các Agent của bạn
+- Chỉnh sửa `src/book_writing_flow/config/tasks.yaml` để định nghĩa các tác vụ của bạn
+- Chỉnh sửa `src/book_writing_flow/crew.py` để thêm logic, công cụ và các tham số cụ thể của riêng bạn
+- Chỉnh sửa `src/book_writing_flow/main.py` để thêm đầu vào tùy chỉnh cho các Agent và tác vụ của bạn
 
-## Running the Project
+## Chạy dự án
 
-To kickstart your crew of AI agents and begin task execution, run this from the root folder of your project:
+Để khởi chạy đội ngũ AI Agent của bạn và bắt đầu thực thi tác vụ, hãy chạy lệnh sau từ thư mục gốc của dự án:
 
 ```bash
 crewai run
 ```
 
-This command initializes the book_writing_flow Crew, assembling the agents and assigning them tasks as defined in your configuration.
+Lệnh này khởi tạo book_writing_flow Crew, tập hợp các Agent và giao cho chúng các tác vụ như đã định nghĩa trong cấu hình của bạn.
 
-This example, unmodified, will run the create a `report.md` file with the output of a research on LLMs in the root folder.
+Ví dụ này, nếu giữ nguyên không chỉnh sửa, sẽ chạy và tạo một tệp `report.md` chứa kết quả nghiên cứu về các LLM trong thư mục gốc.
 
-## Understanding Your Crew
+## Tìm hiểu về Crew của bạn
 
-The book_writing_flow Crew is composed of multiple AI agents, each with unique roles, goals, and tools. These agents collaborate on a series of tasks, defined in `config/tasks.yaml`, leveraging their collective skills to achieve complex objectives. The `config/agents.yaml` file outlines the capabilities and configurations of each agent in your crew.
+book_writing_flow Crew bao gồm nhiều AI Agent, mỗi Agent có vai trò, mục tiêu và công cụ riêng biệt. Các Agent này cộng tác trong một chuỗi tác vụ được định nghĩa tại `config/tasks.yaml`, tận dụng các kỹ năng tập thể để đạt được những mục tiêu phức tạp. Tệp `config/agents.yaml` mô tả năng lực và cấu hình của từng Agent trong crew của bạn.
 
-## Support
+## Hỗ trợ
 
-For support, questions, or feedback regarding the {{crew_name}} Crew or crewAI.
+Để được hỗ trợ, đặt câu hỏi hoặc gửi phản hồi về {{crew_name}} Crew hoặc crewAI:
 
-- Visit our [documentation](https://docs.crewai.com)
-- Reach out to us through our [GitHub repository](https://github.com/joaomdmoura/crewai)
-- [Join our Discord](https://discord.com/invite/X4JWnZnxPb)
-- [Chat with our docs](https://chatg.pt/DWjSBZn)
+- Truy cập [tài liệu của chúng tôi](https://docs.crewai.com)
+- Liên hệ với chúng tôi qua [kho lưu trữ GitHub](https://github.com/joaomdmoura/crewai)
+- [Tham gia Discord của chúng tôi](https://discord.com/invite/X4JWnZnxPb)
+- [Trò chuyện với tài liệu của chúng tôi](https://chatg.pt/DWjSBZn)
 
-Let's create wonders together with the power and simplicity of crewAI.
+Hãy cùng tạo nên những điều kỳ diệu với sức mạnh và sự đơn giản của crewAI.

@@ -1,39 +1,39 @@
-# MultiModal RAG with DeepSeek-Janus-Pro
+# MultiModal RAG với DeepSeek-Janus-Pro
 
-This project implements a MultiModal RAG with DeepSeek's latest model Janus-Pro.
+Dự án này triển khai một hệ thống MultiModal RAG với mô hình mới nhất của DeepSeek là Janus-Pro.
 
-We use the following tools
-- DeepSeek-Janus-Pro as the multi-modal LLM
-- ColPali as the vision encoder
-- Qdrant as the vector database
-- Streamlit as the web interface
+Chúng ta sử dụng các công cụ sau:
+- DeepSeek-Janus-Pro làm LLM đa phương thức (multi-modal LLM)
+- ColPali làm bộ mã hóa thị giác (vision encoder)
+- Qdrant làm vector database
+- Streamlit làm giao diện web
 
 ## Demo
 
-A demo of the project is available below:
+Bản demo của dự án có sẵn bên dưới:
 
 ![demo](./video-demo.mp4)
 
 ---
-## Setup and installations
+## Thiết lập và cài đặt
 
-**Setup Janus**:
+**Thiết lập Janus**:
 ```
 git clone https://github.com/deepseek-ai/Janus.git
 pip install -e ./Janus
 ```
 
-**Install Dependencies**:
-   Ensure you have Python 3.11 or later installed.
+**Cài đặt thư viện phụ thuộc**:
+   Đảm bảo bạn đã cài đặt Python 3.11 trở lên.
    ```bash
    pip install streamlit fastembed flash-attn transformers
    ```
 
 ---
 
-## Run the project
+## Chạy dự án
 
-Finally, run the project by running the following command:
+Cuối cùng, chạy dự án bằng lệnh sau:
 
 ```bash
 streamlit run app.py
@@ -42,13 +42,13 @@ streamlit run app.py
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
+**Nhận miễn phí eBook Data Science** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi đăng ký bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn, kiến thức chuyên sâu và tài nguyên độc quyền mới nhất. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
+Mọi đóng góp đều được hoan nghênh! Vui lòng fork repository và gửi pull request với các cải tiến của bạn.

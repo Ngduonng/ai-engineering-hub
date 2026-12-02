@@ -1,29 +1,29 @@
-# GRPO Fine-tuning on Fireworks Training API
+# Fine-tuning GRPO trên Fireworks Training API
 
-This project demonstrates how to fine-tune **Qwen3-8B** for structured JSON invoice extraction using GRPO (Group Relative Policy Optimization) via the Fireworks Training API. The training loop runs from a local notebook. The model trains on remote GPUs managed by Fireworks.
+Dự án này minh họa cách thực hiện Fine-tuning **Qwen3-8B** để trích xuất hóa đơn JSON có cấu trúc bằng GRPO (Group Relative Policy Optimization) thông qua Fireworks Training API. Vòng lặp huấn luyện chạy từ một notebook cục bộ. Mô hình được huấn luyện trên các GPU từ xa do Fireworks quản lý.
 
-The fine-tuned model scores **82% schema-valid accuracy** on a held-out eval set, beating both the base Qwen3-8B (62%) and GPT-4.1 (58%) on the same task.
+Mô hình sau khi Fine-tuning đạt **82% độ chính xác hợp lệ theo schema** trên tập đánh giá kiểm thử (held-out eval set), vượt qua cả Qwen3-8B gốc (62%) và GPT-4.1 (58%) trên cùng tác vụ.
 
 ![Eval Chart](eval_chart.png)
 
 ---
 
-## Setup and installations
+## Cài đặt và Thiết lập
 
-**Get API Keys**:
-- [Fireworks AI](https://fireworks.ai) — needed for training and inference. Requires RLOR (training) access. Store it as `FIREWORKS_API_KEY` in a `.env` file.
-- [OpenRouter](https://openrouter.ai) — needed for base model and GPT-4.1 eval. Store it as `OPENROUTER_API_KEY` in a `.env` file.
+**Lấy API Key**:
+- [Fireworks AI](https://fireworks.ai) — cần cho việc huấn luyện và suy luận (inference). Yêu cầu quyền truy cập RLOR (training). Lưu dưới tên `FIREWORKS_API_KEY` trong tệp `.env`.
+- [OpenRouter](https://openrouter.ai) — cần cho việc đánh giá mô hình gốc và GPT-4.1. Lưu dưới tên `OPENROUTER_API_KEY` trong tệp `.env`.
 
-Refer to `.env.example` for the structure of the file. You will also need your Fireworks account ID stored as `FIREWORKS_ACCOUNT_ID`.
+Tham khảo `.env.example` để biết cấu trúc của tệp. Bạn cũng sẽ cần ID tài khoản Fireworks của mình được lưu dưới tên `FIREWORKS_ACCOUNT_ID`.
 
-**Clone the Fireworks cookbook**:
+**Clone kho lưu trữ Fireworks cookbook**:
 ```bash
 git clone https://github.com/fw-ai/cookbook.git
 ```
 
-**Install Dependencies**:
+**Cài đặt các thư viện phụ thuộc**:
 
-Ensure you have Python 3.10 or later installed.
+Đảm bảo bạn đã cài đặt Python 3.10 trở lên.
 
 ```bash
 uv venv
@@ -33,34 +33,34 @@ uv pip install -e "cookbook/training[training]"
 uv pip install eval-protocol nest_asyncio
 ```
 
-Select the virtual environment as the kernel in the notebook.
+Chọn môi trường ảo vừa tạo làm kernel trong notebook.
 
-**Run the notebook**:
+**Chạy notebook**:
 
-Open and run `grpo_json_extraction.ipynb` end-to-end. The notebook covers:
+Mở và chạy `grpo_json_extraction.ipynb` từ đầu đến cuối. Notebook bao gồm:
 
-1. Reward function that scores JSON completions against a schema
-2. Dataset upload to Fireworks
-3. GRPO training loop against remote GPUs
-4. Baseline eval on base Qwen3-8B
-5. Post-training eval on the fine-tuned model
-6. GPT-4.1 comparison eval
-7. Inference on the deployed model
+1. Hàm phần thưởng (reward function) chấm điểm các kết quả JSON so với schema
+2. Tải tập dữ liệu lên Fireworks
+3. Vòng lặp huấn luyện GRPO trên các GPU từ xa
+4. Đánh giá cơ sở (baseline eval) trên Qwen3-8B gốc
+5. Đánh giá sau huấn luyện trên mô hình đã Fine-tuning
+6. Đánh giá so sánh với GPT-4.1
+7. Suy luận (inference) trên mô hình đã triển khai
 
 ---
 
 ## Agent Skill
 
-The `agent-skill/grpo-finetune/` folder contains a reusable agent skill that wraps the full GRPO fine-tuning pipeline — from reward validation to dataset upload to training to inference — into a single runnable script.
+Thư mục `agent-skill/grpo-finetune/` chứa một agent skill có thể tái sử dụng, đóng gói toàn bộ quy trình Fine-tuning GRPO — từ xác thực hàm phần thưởng, tải tập dữ liệu lên, huấn luyện đến suy luận — thành một kịch bản duy nhất có thể chạy ngay.
 
-**What's included**:
+**Những gì được bao gồm**:
 
-- `run_pipeline.py` — end-to-end pipeline: validates reward, uploads dataset, runs GRPO training, evals the fine-tuned model, and runs sample inference
-- `generate_reward.py` — validates that your `reward.py` satisfies the scoring contract before any GPU spend
-- `agent_demo.py` — runs the deployed fine-tuned model on sample invoices and prints structured extraction results
-- `SKILL.md` — skill definition for Claude Code; describes when and how to trigger the skill
+- `run_pipeline.py` — quy trình đầu-cuối (end-to-end): xác thực hàm phần thưởng, tải tập dữ liệu, chạy huấn luyện GRPO, đánh giá mô hình đã Fine-tuning và chạy suy luận mẫu
+- `generate_reward.py` — xác thực rằng `reward.py` của bạn đáp ứng hợp đồng chấm điểm trước khi tiêu tốn bất kỳ chi phí GPU nào
+- `agent_demo.py` — chạy mô hình đã triển khai và Fine-tuning trên các hóa đơn mẫu rồi in ra kết quả trích xuất có cấu trúc
+- `SKILL.md` — định nghĩa skill cho Claude Code; mô tả thời điểm và cách kích hoạt skill
 
-**Run the pipeline**:
+**Chạy quy trình**:
 
 ```bash
 python agent-skill/grpo-finetune/run_pipeline.py \
@@ -70,25 +70,25 @@ python agent-skill/grpo-finetune/run_pipeline.py \
     --output-id <your-model-id>
 ```
 
-**Run inference only** (if you already have a deployed model):
+**Chỉ chạy suy luận** (nếu bạn đã triển khai sẵn mô hình):
 
 ```bash
 python agent-skill/grpo-finetune/agent_demo.py invoices.txt \
     --deployment accounts/<account-id>/deployments/<your-model-id>
 ```
 
-Sample invoices for testing are in `invoices.txt`. Replace them with your own data.
+Các hóa đơn mẫu để kiểm thử nằm trong `invoices.txt`. Hãy thay thế chúng bằng dữ liệu của riêng bạn.
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
 
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+**Nhận MIỄN PHÍ Sách điện tử Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật những hướng dẫn mới nhất, góc nhìn chuyên sâu và tài nguyên độc quyền. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
+Mọi đóng góp đều được hoan nghênh! Vui lòng fork kho lưu trữ và gửi pull request kèm theo các cải tiến của bạn.

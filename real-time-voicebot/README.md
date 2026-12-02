@@ -1,40 +1,38 @@
-# [Realtime Voice Bot](https://blog.dailydoseofds.com/p/assemblyai-voicebot)
+# [Bot Giọng nói Thời gian thực](https://blog.dailydoseofds.com/p/assemblyai-voicebot)
 
-This application provides a real-time, conversational travel guide for tourists visiting London, UK. Powered by AssemblyAI, ElevenLabs, and OpenAI, it transcribes your speech, generates AI responses, and plays them back as audio. It serves as a friendly assistant to help plan your trip, providing concise and conversational guidance.
+Ứng dụng này cung cấp một hướng dẫn viên du lịch đàm thoại thời gian thực dành cho du khách đến thăm London, Vương quốc Anh. Được hỗ trợ bởi AssemblyAI, ElevenLabs và OpenAI, ứng dụng chuyển đổi giọng nói của bạn thành văn bản, tạo phản hồi bằng AI và phát lại dưới dạng âm thanh. Nó đóng vai trò như một trợ lý thân thiện giúp lên kế hoạch cho chuyến đi của bạn, đưa ra những hướng dẫn ngắn gọn và tự nhiên như đang trò chuyện.
 
-## Demo Video
+## Video Demo
 
-Click below to watch the demo video of the AI Assistant in action:
+Nhấp vào liên kết bên dưới để xem video demo Trợ lý AI hoạt động thực tế:
 
-[Watch the video](Voicebot%20video.MP4)
+[Xem video](Voicebot%20video.MP4)
 
-## Features
-- Real-time speech-to-text transcription using AssemblyAI.
-- AI-generated responses using OpenAI's GPT-3.5-Turbo.
-- Voice synthesis and playback with ElevenLabs.
+## Tính năng
+- Chuyển đổi giọng nói thành văn bản (speech-to-text) theo thời gian thực bằng AssemblyAI.
+- Tạo phản hồi bằng AI sử dụng GPT-3.5-Turbo của OpenAI.
+- Tổng hợp và phát lại giọng nói với ElevenLabs.
 
-## API Key Setup
-Before running the application, you need API keys for the following services:
+## Thiết lập API Key
+Trước khi chạy ứng dụng, bạn cần có API Key cho các dịch vụ sau:
 
-- [Get the API key for AssemblyAI here →](https://www.assemblyai.com/dashboard/signup)
-- [Get the API key for OpenAI here →](https://platform.openai.com/api-keys)
-- [Get the API key for ElevenLabs here →](https://elevenlabs.io/app/sign-in)
+- [Lấy API Key cho AssemblyAI tại đây →](https://www.assemblyai.com/dashboard/signup)
+- [Lấy API Key cho OpenAI tại đây →](https://platform.openai.com/api-keys)
+- [Lấy API Key cho ElevenLabs tại đây →](https://elevenlabs.io/app/sign-in)
 
-Update the API keys in the code by replacing the placeholders in the `AI_Assistant` class.
+Cập nhật các API Key trong mã nguồn bằng cách thay thế các giá trị giữ chỗ (placeholder) trong lớp `AI_Assistant`.
 
-## Run the application
+## Chạy ứng dụng
 
 ```bash
 python app.py
 ```
 ---
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
+**Nhận MIỄN PHÍ eBook Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn mới nhất, kiến thức chuyên sâu và tài nguyên độc quyền. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
-## Contribution
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
-
-
+## Đóng góp
+Mọi đóng góp đều được hoan nghênh! Vui lòng fork repository và gửi pull request với các cải tiến của bạn.

@@ -1,47 +1,47 @@
-# RAG with SQL Router
+# RAG với SQL Router
 
-We are developing a system that will guide you in creating a custom agent. This agent can query either your Vector DB index for RAG-based retrieval or a separate SQL query engine. 
+Chúng tôi đang phát triển một hệ thống hướng dẫn bạn tạo một agent tùy chỉnh. Agent này có thể truy vấn chỉ mục Vector Database của bạn để truy xuất dựa trên RAG hoặc truy vấn một engine SQL riêng biệt.
 
-## 🔍 **The Critical Component: Response Validation**
+## 🔍 **Thành phần quan trọng: Xác thực phản hồi (Response Validation)**
 
-**While everyone is trying to build agents, no one tells you how to ensure their outputs are reliable.**
+**Trong khi mọi người đều cố gắng xây dựng các agent, không ai chỉ cho bạn cách đảm bảo đầu ra của chúng đáng tin cậy.**
 
-**[Cleanlab Codex](https://help.cleanlab.ai/codex/)**, developed by researchers from MIT, offers a platform to evaluate and monitor any RAG or agentic app you're building. This system integrates Cleanlab Codex for automatic response validation, ensuring your AI outputs are trustworthy and continuously improving.
+**[Cleanlab Codex](https://help.cleanlab.ai/codex/)**, được phát triển bởi các nhà nghiên cứu từ MIT, cung cấp một nền tảng để đánh giá và giám sát bất kỳ ứng dụng RAG hoặc agentic nào bạn đang xây dựng. Hệ thống này tích hợp Cleanlab Codex để tự động xác thực phản hồi, đảm bảo đầu ra AI của bạn đáng tin cậy và liên tục được cải thiện.
 
-### **Why Cleanlab Codex is Essential:**
+### **Tại sao Cleanlab Codex lại thiết yếu:**
 
-- **🔍 Automatic Detection**: Detects inaccurate/unhelpful responses from your AI automatically
-- **📈 Continuous Improvement**: Allows Subject Matter Experts to directly improve responses without engineering intervention  
-- **🎯 Trust Scoring**: Provides reliability metrics for every response
-- **🔄 Real-time Validation**: Validates queries and responses in real-time
-- **📊 Analytics**: Track improvement rates and response quality over time
+- **🔍 Phát hiện tự động**: Tự động phát hiện các phản hồi không chính xác/không hữu ích từ AI của bạn
+- **📈 Cải tiến liên tục**: Cho phép các Chuyên gia Lĩnh vực (SME) trực tiếp cải thiện phản hồi mà không cần sự can thiệp của đội ngũ kỹ thuật
+- **🎯 Chấm điểm độ tin cậy**: Cung cấp các chỉ số độ tin cậy cho mọi phản hồi
+- **🔄 Xác thực thời gian thực**: Xác thực truy vấn và phản hồi theo thời gian thực
+- **📊 Phân tích**: Theo dõi tỷ lệ cải thiện và chất lượng phản hồi theo thời gian
 
-### **How It Works in This System:**
+### **Cách hoạt động trong hệ thống này:**
 
-1. **Query Processing**: Your queries are automatically validated by Cleanlab Codex
-2. **Response Validation**: AI responses are scored for reliability and accuracy
-3. **SME Intervention**: Subject Matter Experts can improve responses through the Codex interface
-4. **Continuous Learning**: The system learns from validated responses for future queries
+1. **Xử lý truy vấn**: Các truy vấn của bạn được Cleanlab Codex tự động xác thực
+2. **Xác thực phản hồi**: Phản hồi của AI được chấm điểm về độ tin cậy và độ chính xác
+3. **Can thiệp của SME**: Các Chuyên gia Lĩnh vực có thể cải thiện phản hồi thông qua giao diện Codex
+4. **Học tập liên tục**: Hệ thống học hỏi từ các phản hồi đã được xác thực cho các truy vấn trong tương lai
 
-We use:
+Chúng tôi sử dụng:
 
-- [Llama_Index](https://docs.llamaindex.ai/en/stable/) for orchestration
-- [Docling](https://docling-project.github.io/docling) for simplifying document processing
-- [Milvus](https://milvus.io/) to self-host a VectorDB
-- **[Cleanlab Codex](https://help.cleanlab.ai/codex/)** for **response validation and reliability assurance** ⭐
-- [OpenRouterAI](https://openrouter.ai/docs/quick-start) to access Alibaba's Qwen model
+- [Llama_Index](https://docs.llamaindex.ai/en/stable/) để điều phối
+- [Docling](https://docling-project.github.io/docling) để đơn giản hóa việc xử lý tài liệu
+- [Milvus](https://milvus.io/) để tự lưu trữ (self-host) một Vector Database
+- **[Cleanlab Codex](https://help.cleanlab.ai/codex/)** để **xác thực phản hồi và đảm bảo độ tin cậy** ⭐
+- [OpenRouterAI](https://openrouter.ai/docs/quick-start) để truy cập mô hình Qwen của Alibaba
 
-> **💡 Key Insight**: While most tutorials focus on building agents, **[Cleanlab Codex](https://help.cleanlab.ai/codex/)** addresses the critical gap of ensuring those agents produce reliable, trustworthy outputs.
+> **💡 Điểm cốt lõi**: Trong khi hầu hết các bài hướng dẫn chỉ tập trung vào việc xây dựng agent, **[Cleanlab Codex](https://help.cleanlab.ai/codex/)** giải quyết khoảng trống quan trọng là đảm bảo các agent đó tạo ra đầu ra đáng tin cậy và chuẩn xác.
 
-## Set Up
+## Thiết lập
 
-Follow these steps one by one:
+Thực hiện lần lượt từng bước sau:
 
-### Setup Milvus VectorDB
+### Thiết lập Milvus VectorDB
 
-Milvus provides an installation script to install it as a docker container.
+Milvus cung cấp một script cài đặt để chạy nó dưới dạng Docker container.
 
-To install Milvus in Docker, you can use the following command:
+Để cài đặt Milvus trong Docker, bạn có thể sử dụng lệnh sau:
 
 ```bash
 curl -sfL https://raw.githubusercontent.com/milvus-io/milvus/master/scripts/standalone_embed.sh -o standalone_embed.sh
@@ -49,32 +49,32 @@ curl -sfL https://raw.githubusercontent.com/milvus-io/milvus/master/scripts/stan
 bash standalone_embed.sh start
 ```
 
-### Install Dependencies
+### Cài đặt các thư viện phụ thuộc
 
 ```bash
 uv sync
 ```
 
-## Run the Notebook
+## Chạy Notebook
 
-You can run the `notebook.ipynb` file to test the functionality of the code in a Jupyter Notebook environment. This notebook will help you understand routing, tool calling, and validating responses.
+Bạn có thể chạy tệp `notebook.ipynb` để kiểm thử chức năng của mã nguồn trong môi trường Jupyter Notebook. Notebook này sẽ giúp bạn hiểu về định tuyến (routing), gọi công cụ (tool calling) và xác thực phản hồi.
 
-## Run the Application
+## Chạy ứng dụng
 
-To run the Streamlit app, use the following command:
+Để chạy ứng dụng Streamlit, sử dụng lệnh sau:
 
 ```bash
 streamlit run app.py
 ```
 
-Open your browser and navigate to `http://localhost:8501` to access the app.
+Mở trình duyệt của bạn và truy cập `http://localhost:8501` để sử dụng ứng dụng.
 
-## 📬 Stay Updated with Our Newsletter!
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
 
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+**Nhận MIỄN PHÍ eBook Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn mới nhất, kiến thức chuyên sâu và tài nguyên độc quyền. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Feel free to fork this repository and submit pull requests with your improvements.
+Mọi đóng góp đều được hoan nghênh! Hãy thoải mái fork repository này và gửi pull request với các cải tiến của bạn.

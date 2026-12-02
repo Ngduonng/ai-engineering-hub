@@ -1,64 +1,64 @@
-# Biotech Agentic Analyst
+# Chuyên viên Phân tích Sinh học Công nghệ Agentic (Biotech Agentic Analyst)
 
-An agentic workflow for analyzing scientific papers: extract figures from PDFs using Mistral OCR 4, then run CrewAI agentic flow to generate structured intelligence — key findings, biological significance, quantitative highlights, and knowledge-base tags — for each figure.
+Một workflow agentic để phân tích các bài báo khoa học: trích xuất các hình vẽ/biểu đồ (figures) từ tệp PDF bằng Mistral OCR 4, sau đó chạy luồng agentic CrewAI để tạo thông tin phân tích có cấu trúc — phát hiện chính, ý nghĩa sinh học, điểm nổi bật định lượng và các thẻ cơ sở tri thức — cho từng hình.
 
-We use:
+Chúng tôi sử dụng:
 
-- [CrewAI](https://docs.crewai.com/) for multi-agent orchestration (Flow + Crew)
-- [Mistral OCR 4](https://docs.mistral.ai/models/model-cards/ocr-4-0) for PDF conversion and figure extraction
-- [Mistral](https://mistral.ai/) as the LLM provider
-- [Streamlit](https://streamlit.io/) for an interactive UI
+- [CrewAI](https://docs.crewai.com/) để điều phối đa agent (Flow + Crew)
+- [Mistral OCR 4](https://docs.mistral.ai/models/model-cards/ocr-4-0) để chuyển đổi PDF và trích xuất hình ảnh/biểu đồ
+- [Mistral](https://mistral.ai/) làm nhà cung cấp LLM
+- [Streamlit](https://streamlit.io/) cho giao diện người dùng tương tác
 
-## How It Works
+## Cách hoạt động
 
-1. Upload a scientific PDF
-2. Mistral OCR 4 runs with Document AI structured output to identify and extract all figures, axis labels, and captions in one pass
-3. A CrewAI Flow with Analyst agent produces structured intelligence for each figure:
-   - Chart type and key finding
-   - Variables and conditions compared
-   - Quantitative highlights
-   - Biological significance
-   - Knowledge-base tags
-4. Results are displayed in the Streamlit UI with figure thumbnails
+1. Tải lên một tệp PDF khoa học
+2. Mistral OCR 4 chạy với đầu ra có cấu trúc của Document AI để nhận diện và trích xuất tất cả hình vẽ, nhãn trục và chú thích chỉ trong một lượt
+3. Một CrewAI Flow cùng Analyst agent tạo ra thông tin phân tích có cấu trúc cho từng hình:
+   - Loại biểu đồ và phát hiện chính
+   - Các biến và điều kiện được so sánh
+   - Các điểm nổi bật định lượng
+   - Ý nghĩa sinh học
+   - Các thẻ cơ sở tri thức (Knowledge-base tags)
+4. Kết quả được hiển thị trong giao diện Streamlit kèm ảnh thu nhỏ của các hình
 
-## Set Up
+## Thiết lập
 
-### Create .env File
+### Tạo tệp .env
 
-Create a `.env` file in the root directory with the following content:
+Tạo một tệp `.env` trong thư mục gốc với nội dung sau:
 
 ```env
 MISTRAL_API_KEY=<your_mistral_api_key>
 ```
 
-### Install Dependencies
+### Cài đặt các thư viện phụ thuộc
 
 ```bash
 uv sync
 source .venv/bin/activate
 ```
 
-On Windows (PowerShell):
+Trên Windows (PowerShell):
 
 ```powershell
 uv sync
 .venv\Scripts\activate.ps1
 ```
 
-## Run the Streamlit App
+## Chạy ứng dụng Streamlit
 
 ```bash
 streamlit run app.py
 ```
 
-Open the URL shown in the terminal (e.g. `http://localhost:8501`). Upload a scientific PDF in the sidebar and click **Run Analysis** to trigger the full workflow.
+Mở URL hiển thị trong terminal (ví dụ: `http://localhost:8501`). Tải lên một tệp PDF khoa học ở thanh bên (sidebar) và nhấp vào **Run Analysis** để kích hoạt toàn bộ workflow.
 
-## 📬 Stay Updated with Our Newsletter!
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
 
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+**Nhận ngay một cuốn eBook Khoa học Dữ liệu MIỄN PHÍ** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật các hướng dẫn, phân tích chuyên sâu và tài nguyên độc quyền mới nhất. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Feel free to fork this repository and submit pull requests with your improvements.
+Chúng tôi luôn hoan nghênh mọi đóng góp! Hãy thoải mái fork kho lưu trữ này và gửi pull request kèm theo các cải tiến của bạn.

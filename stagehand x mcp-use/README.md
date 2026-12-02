@@ -1,47 +1,47 @@
 # Stagehand × mcp-use
 
-A Streamlit application that provides a chat interface for interacting with MCP (Model Context Protocol) servers using mcp-use local client. This app allows you to configure Stagehand MCP server and chat with it using natural language for web automation tasks.
+Một ứng dụng Streamlit cung cấp giao diện trò chuyện để tương tác với các MCP (Model Context Protocol) server bằng client cục bộ `mcp-use`. Ứng dụng này cho phép bạn cấu hình Stagehand MCP server và trò chuyện với nó bằng ngôn ngữ tự nhiên cho các tác vụ tự động hóa trình duyệt web.
 
-**Tech stack:**
-- [mcp-use](https://github.com/mcp-use/mcp-use) to connect LLM to MCP servers
-- [Stagehand MCP](https://github.com/browserbase/mcp-server-browserbase) for browser access and web automation
-- [Ollama](https://ollama.ai) for local LLM support
+**Ngăn xếp công nghệ (Tech stack):**
+- [mcp-use](https://github.com/mcp-use/mcp-use) để kết nối LLM với các MCP server
+- [Stagehand MCP](https://github.com/browserbase/mcp-server-browserbase) để truy cập trình duyệt và tự động hóa web
+- [Ollama](https://ollama.ai) để hỗ trợ LLM cục bộ
 
-## Setup
+## Cài đặt
 
-1. **Install Dependencies**: 
+1. **Cài đặt các thư viện phụ thuộc**: 
    ```bash
    uv sync 
    ```
 
-2. **Environment Variables**:
-   Create a `.env` file with your API keys:
+2. **Biến môi trường**:
+   Tạo tệp `.env` với các API key của bạn:
    ```env
    BROWSERBASE_API_KEY=your-browserbase-api-key
    BROWSERBASE_PROJECT_ID=your-browserbase-project-id
    ```
 
-3. **Setup MCP Servers**:
-   Go to `mcp-config.json` and update the paths to the MCP servers according to your system.
+3. **Thiết lập MCP Server**:
+   Mở `mcp-config.json` và cập nhật đường dẫn tới các MCP server theo hệ thống của bạn.
 
-4. **Run the App**:
+4. **Chạy ứng dụng**:
    ```bash
    streamlit run app.py
    ```
 
-## Usage
+## Hướng dẫn sử dụng
 
-1. **Configure MCP Servers**:
-   - Use the sidebar to enter your MCP server configuration in JSON format
-   - Click "Load Example Config" to see a sample configuration
-   - Click "Activate Configuration" to initialize the MCP client
+1. **Cấu hình MCP Server**:
+   - Sử dụng thanh bên để nhập cấu hình MCP server của bạn ở định dạng JSON
+   - Nhấp "Load Example Config" để xem cấu hình mẫu
+   - Nhấp "Activate Configuration" để khởi tạo MCP client
 
-2. **Chat with MCP Tools**:
-   - Once configured, use the chat interface to interact with your MCP servers
-   - Ask questions about available tools or request specific actions
-   - The agent will use the appropriate MCP tools to respond
+2. **Trò chuyện với các công cụ MCP**:
+   - Sau khi cấu hình xong, sử dụng giao diện trò chuyện để tương tác với các MCP server của bạn
+   - Đặt câu hỏi về các công cụ hiện có hoặc yêu cầu thực hiện các hành động cụ thể
+   - AI Agent sẽ sử dụng các công cụ MCP phù hợp để phản hồi
 
-## Example Configuration
+## Cấu hình mẫu
 
 ```json
 {
@@ -66,13 +66,13 @@ A Streamlit application that provides a chat interface for interacting with MCP 
 
 
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin mới nhất qua Bản tin của chúng tôi!
+**Nhận MIỄN PHÍ eBook Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn, góc nhìn chuyên sâu và tài nguyên độc quyền mới nhất. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
+Chúng tôi luôn hoan nghênh mọi đóng góp! Vui lòng fork kho lưu trữ này và gửi pull request kèm theo các cải tiến của bạn.

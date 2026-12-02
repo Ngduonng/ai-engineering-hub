@@ -1,54 +1,54 @@
-# NotebookLM Clone
-In this project we build an open-source implementation of Google's NotebookLM that grounds AI responses in your documents with accurate citations. Built with modern AI technologies including RAG (Retrieval-Augmented Generation), vector databases, and conversational memory.
+# Bản sao NotebookLM
+Trong dự án này, chúng tôi xây dựng một phiên bản triển khai mã nguồn mở của Google NotebookLM, giúp căn cứ các phản hồi của AI trên tài liệu của bạn kèm theo trích dẫn chính xác. Dự án được xây dựng bằng các công nghệ AI hiện đại bao gồm RAG (Retrieval-Augmented Generation), Vector Database và bộ nhớ hội thoại.
 
-## Overview
+## Tổng quan
 
-NotebookLM Clone is a document-grounded AI assistant that allows you to:
+NotebookLM Clone là một trợ lý AI gắn kết với tài liệu cho phép bạn:
 
-- Upload and process multiple document types (PDF, text, audio, YouTube videos, web pages)
-- Ask questions and receive cited, verifiable answers
-- Maintain conversational context intelligently across sessions
-- Generate AI podcasts from your documents
-- Clean and intuitive web interface inspired by NotebookLM
+- Tải lên và xử lý nhiều loại tài liệu khác nhau (PDF, văn bản, âm thanh, video YouTube, trang web)
+- Đặt câu hỏi và nhận câu trả lời có trích dẫn, có thể kiểm chứng
+- Duy trì ngữ cảnh hội thoại một cách thông minh qua nhiều phiên làm việc
+- Tạo podcast AI từ tài liệu của bạn
+- Giao diện web gọn gàng và trực quan lấy cảm hứng từ NotebookLM
 
-### Tech Stack
+### Ngăn xếp công nghệ
 
-- PyMuPDF for complex document parsing with PDF, TXT and Markdown support.
-- AssemblyAI for audio transcription with speaker diarization.
-- Firecrawl for scraping and content extraction from websites.
-- Milvus vector database for efficient semantic search.
-- Zep's temporal knowledge graphs as the memory layer.
-- Kokoro as the open source Text-to-Speech model.
-- Streamlit for the interactive web UI.
+- PyMuPDF để phân tích tài liệu phức tạp với hỗ trợ PDF, TXT và Markdown.
+- AssemblyAI để chuyển đổi âm thanh thành văn bản kèm phân tách người nói (speaker diarization).
+- Firecrawl để thu thập (scrape) và trích xuất nội dung từ các trang web.
+- Vector Database Milvus để tìm kiếm ngữ nghĩa hiệu quả.
+- Đồ thị tri thức theo thời gian (temporal knowledge graphs) của Zep làm lớp bộ nhớ.
+- Kokoro làm mô hình Text-to-Speech mã nguồn mở.
+- Streamlit cho giao diện web tương tác.
 
-### NotebookLM UI
+### Giao diện NotebookLM
 
-- NotebookLM-Inspired Design: Three-Panel Layout with sources panel, chat interface, and studio features.
-- Add your documents via the Upload panel.
-- Interactive source citations with detailed metadata in chat responses.
-- Podcast Generation: AI podcast creation with script generation and multi speaker TTS
+- Thiết kế lấy cảm hứng từ NotebookLM: Bố cục ba khung (Three-Panel Layout) gồm bảng nguồn tài liệu, giao diện trò chuyện và các tính năng studio.
+- Thêm tài liệu của bạn thông qua bảng Tải lên (Upload).
+- Trích dẫn nguồn tương tác kèm metadata chi tiết trong các phản hồi trò chuyện.
+- Tạo Podcast: Tạo podcast AI với tính năng sinh kịch bản và TTS đa người nói.
 
-## Architecture
+## Kiến trúc
 
 ![architecture-diagram](assets/flow-diagram.jpg)
 
-## Data Flow
-1. Document Ingestion: User uploads PDF, audio, video, text, or web URL
-2. Processing: Content extracted with metadata (page numbers, timestamps, and other metadata)
-3. Chunking: Text split into overlapping segments preserving context
-4. Embedding: Chunks converted to vector representations
-5. Storage: Vectors stored in Milvus with citation metadata
-6. Query: User asks question → Query embedded → Semantic search
-7. Retrieval: Top-k relevant chunks retrieved with metadata
-8. Generation: Agent generates cited response using memory
-9. Memory: Conversation saved to Zep for future context
+## Luồng dữ liệu
+1. Nạp tài liệu: Người dùng tải lên tệp PDF, âm thanh, video, văn bản hoặc URL web
+2. Xử lý: Trích xuất nội dung kèm theo metadata (số trang, dấu thời gian và các metadata khác)
+3. Chia đoạn (Chunking): Văn bản được chia thành các đoạn chồng lấn nhau để bảo toàn ngữ cảnh
+4. Embedding: Các đoạn văn bản được chuyển đổi thành biểu diễn vector
+5. Lưu trữ: Các vector được lưu trong Milvus kèm theo metadata trích dẫn
+6. Truy vấn: Người dùng đặt câu hỏi → Truy vấn được nhúng (embedded) → Tìm kiếm ngữ nghĩa
+7. Truy xuất: Truy xuất top-k đoạn liên quan nhất kèm theo metadata
+8. Sinh câu trả lời: Agent tạo ra phản hồi có trích dẫn bằng bộ nhớ
+9. Bộ nhớ: Cuộc hội thoại được lưu vào Zep để làm ngữ cảnh cho tương lai
 
-## Installation & Setup
+## Cài đặt & Thiết lập
 
-**Prerequisites**: Python 3.11
+**Yêu cầu tiên quyết**: Python 3.11
     
-1. **Install dependencies:**
-    First, install `uv` and set up the environment:
+1. **Cài đặt các thư viện phụ thuộc:**
+    Trước tiên, cài đặt `uv` và thiết lập môi trường:
     ```bash
     # MacOS/Linux
     curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -57,7 +57,7 @@ NotebookLM Clone is a document-grounded AI assistant that allows you to:
     powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
     ```
 
-    Install dependencies:
+    Cài đặt các thư viện phụ thuộc:
     ```bash
     # Create a new directory for our project
     uv init notebook-lm
@@ -77,8 +77,8 @@ NotebookLM Clone is a document-grounded AI assistant that allows you to:
     uv pip install pip         # pip for TTS model dependencies
     ```
 
-2. **Set up environment variables:**
-   Create a `.env` file with your API keys as specified in `.env.example` file:
+2. **Thiết lập biến môi trường:**
+   Tạo một tệp `.env` với các API Key của bạn theo mẫu trong tệp `.env.example`:
    ```env
    OPENAI_API_KEY=<YOUR_OPENAI_API_KEY>
    ASSEMBLYAI_API_KEY=<YOUR_ASSEMBLYAI_API_KEY>
@@ -86,24 +86,24 @@ NotebookLM Clone is a document-grounded AI assistant that allows you to:
    ZEP_API_KEY=<YOUR_ZEP_API_KEY>
    ```
 
-   Get the API keys here:
+   Lấy API Key tại đây:
    - [Assembly AI →](https://www.assemblyai.com/)
    - [Zep AI →](https://www.getzep.com/)
    - [Firecrawl →](https://www.firecrawl.dev/)
    - [OpenAI →](https://openai.com)
 
 
-## Usage
-Running the Web Application
+## Cách sử dụng
+Chạy ứng dụng web
 ```python
 uv run app.py or streamlit run app.py
 ```
-The app will open at http://localhost:8501
+Ứng dụng sẽ mở tại `http://localhost:8501`
 
 ![app UI](assets/app-UI.png)
 
 
-## Project Structure
+## Cấu trúc dự án
 ```
 ├── 📂 src/                            # Main source code
 │   ├── 📂 audio_processing/           # Audio transcription and processing
@@ -146,21 +146,21 @@ The app will open at http://localhost:8501
 ├── 📝 README.md                       # Project documentation
 ```
 
-## Key Features
+## Tính năng chính
 
-- **Citation-First Approach**: Every claim is backed by specific sources with page numbers and references as in the original NotebookLM.
-- **Memory-Powered**: Uses temporal knowledge graphs to remember context and preferences during conversations.
-- **Multi-Format Support**: Process PDFs, text files, audio recordings, YouTube videos and web content seamlessly.
-- **Efficient Retrieval**: All relevant chunks retrieved intelligently along with citation metadata.
-- **AI Podcast Generation**: Transform documents into engaging multi-speaker podcast conversations.
+- **Ưu tiên trích dẫn (Citation-First)**: Mọi luận điểm đều được chứng minh bằng các nguồn cụ thể kèm số trang và tài liệu tham khảo giống như NotebookLM gốc.
+- **Hỗ trợ bộ nhớ (Memory-Powered)**: Sử dụng đồ thị tri thức theo thời gian để ghi nhớ ngữ cảnh và tùy chọn trong suốt cuộc hội thoại.
+- **Hỗ trợ đa định dạng**: Xử lý liền mạch tệp PDF, tệp văn bản, bản ghi âm, video YouTube và nội dung web.
+- **Truy xuất hiệu quả**: Tất cả các đoạn liên quan đều được truy xuất thông minh cùng với metadata trích dẫn.
+- **Tạo Podcast AI**: Chuyển đổi tài liệu thành các cuộc trò chuyện podcast đa người nói hấp dẫn.
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
+**Nhận miễn phí một cuốn eBook Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn mới nhất, kiến thức chuyên sâu và tài nguyên độc quyền. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements. 
+Mọi đóng góp đều được hoan nghênh! Vui lòng fork kho lưu trữ và gửi pull request với các cải tiến của bạn.

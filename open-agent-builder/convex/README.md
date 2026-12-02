@@ -1,9 +1,9 @@
-# Welcome to your Convex functions directory!
+# Chào mừng đến với thư mục các hàm Convex của bạn!
 
-Write your Convex functions here.
-See https://docs.convex.dev/functions for more.
+Hãy viết các hàm Convex của bạn tại đây.
+Xem https://docs.convex.dev/functions để biết thêm chi tiết.
 
-A query function that takes two arguments looks like:
+Một hàm query nhận hai tham số trông như sau:
 
 ```ts
 // convex/myFunctions.ts
@@ -33,7 +33,7 @@ export const myQueryFunction = query({
 });
 ```
 
-Using this query function in a React component looks like:
+Sử dụng hàm query này trong một React component trông như sau:
 
 ```ts
 const data = useQuery(api.myFunctions.myQueryFunction, {
@@ -42,7 +42,7 @@ const data = useQuery(api.myFunctions.myQueryFunction, {
 });
 ```
 
-A mutation function looks like:
+Một hàm mutation trông như sau:
 
 ```ts
 // convex/myFunctions.ts
@@ -70,7 +70,7 @@ export const myMutationFunction = mutation({
 });
 ```
 
-Using this mutation function in a React component looks like:
+Sử dụng hàm mutation này trong một React component trông như sau:
 
 ```ts
 const mutation = useMutation(api.myFunctions.myMutationFunction);
@@ -85,6 +85,4 @@ function handleButtonPress() {
 }
 ```
 
-Use the Convex CLI to push your functions to a deployment. See everything
-the Convex CLI can do by running `npx convex -h` in your project root
-directory. To learn more, launch the docs with `npx convex docs`.
+Sử dụng Convex CLI để đẩy (push) các hàm của bạn lên một bản triển khai (deployment). Xem mọi thứ mà Convex CLI có thể làm bằng cách chạy `npx convex -h` trong thư mục gốc dự án của bạn. Để tìm hiểu thêm, hãy mở tài liệu bằng lệnh `npx convex docs`.

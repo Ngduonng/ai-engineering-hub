@@ -1,110 +1,110 @@
-# Reasoning Model Comparison using Opik
+# So sánh các mô hình suy luận bằng Opik
 
-This application compares the reasoning capabilities of different frontier models using Opik's G-Eval metrics. The app allows users to ask reasoning questions to two models simultaneously and evaluate their responses across multiple dimensions. Both models run in parallel side-by-side, giving a fair comparison of their reasoning abilities. The system evaluates responses using custom reasoning metrics and provides detailed performance comparisons with clean visualizations.
+Ứng dụng này so sánh khả năng suy luận của các mô hình tiên tiến (frontier models) khác nhau bằng các chỉ số G-Eval của Opik. Ứng dụng cho phép người dùng đặt câu hỏi suy luận cho hai mô hình cùng lúc và đánh giá phản hồi của chúng trên nhiều khía cạnh. Cả hai mô hình chạy song song cạnh nhau, mang lại sự so sánh công bằng về khả năng suy luận của chúng. Hệ thống đánh giá phản hồi bằng các chỉ số suy luận tùy chỉnh và cung cấp bảng so sánh hiệu suất chi tiết cùng trực quan hóa rõ ràng.
 
-We use:
+Chúng tôi sử dụng:
 
-- LiteLLM for model orchestration
-- Opik for evaluation and observability with G-Eval
-- Streamlit for the UI
-- OpenRouter for accessing multiple AI models
+- LiteLLM để điều phối mô hình
+- Opik để đánh giá và giám sát (observability) với G-Eval
+- Streamlit cho giao diện người dùng (UI)
+- OpenRouter để truy cập nhiều mô hình AI
 
 ---
 
-## Setup and Installation
+## Cài đặt và Thiết lập
 
-Ensure you have Python 3.12 or later installed on your system.
+Đảm bảo bạn đã cài đặt Python 3.12 trở lên trên hệ thống.
 
-Install dependencies:
+Cài đặt các thư viện phụ thuộc:
 
 ```bash
 uv sync
 ```
 
-Copy `.env.example` to `.env` and configure the following environment variables:
+Sao chép `.env.example` thành `.env` và cấu hình các biến môi trường sau:
 
 ```
 OPENAI_API_KEY=your_openai_api_key_here
 OPENROUTER_API_KEY=your_openrouter_api_key_here
 ```
 
-Look for the `.opik.config` file in the root directory and set your respective credentials for Opik.
+Tìm tệp `.opik.config` trong thư mục gốc và thiết lập thông tin xác thực tương ứng cho Opik.
 
-Run the Streamlit app:
+Chạy ứng dụng Streamlit:
 
 ```bash
 streamlit run app.py
 ```
 
-## Usage
+## Cách sử dụng
 
-1. Select the models you want to compare from the dropdown menu
-2. Enter your reasoning question in the chat interface
-3. View the generated responses from both models side by side
-4. Optionally add a reference answer in the sidebar for comparison
-5. Click on "Evaluate Reasoning Responses" to evaluate responses using Opik
-6. View the evaluation metrics comparing both models' reasoning performance
+1. Chọn các mô hình bạn muốn so sánh từ menu thả xuống
+2. Nhập câu hỏi suy luận của bạn vào giao diện trò chuyện
+3. Xem phản hồi được tạo ra từ cả hai mô hình đặt cạnh nhau
+4. Tùy chọn thêm câu trả lời tham chiếu (reference answer) ở thanh bên để đối chiếu
+5. Nhấn vào "Evaluate Reasoning Responses" để đánh giá các phản hồi bằng Opik
+6. Xem các chỉ số đánh giá so sánh hiệu suất suy luận của cả hai mô hình
 
-## Evaluation Metrics
+## Các chỉ số đánh giá
 
-The app evaluates reasoning responses using four comprehensive metrics powered by Opik's G-Eval:
+Ứng dụng đánh giá các phản hồi suy luận bằng bốn chỉ số toàn diện được cung cấp bởi G-Eval của Opik:
 
-### 1. **Logical Reasoning** 
-Assesses the coherence and validity of logical steps and conclusions. Evaluates:
-- Logical consistency throughout the response
-- Identification of logical fallacies or contradictions  
-- Validity of conclusions drawn from premises
-- Overall reasoning structure and flow
+### 1. **Suy luận logic (Logical Reasoning)** 
+Đánh giá tính mạch lạc và hợp lệ của các bước logic và kết luận. Xem xét:
+- Tính nhất quán về mặt logic xuyên suốt phản hồi
+- Nhận diện các ngụy biện logic hoặc mâu thuẫn  
+- Tính hợp lệ của các kết luận rút ra từ tiền đề
+- Cấu trúc và mạch suy luận tổng thể
 
-### 2. **Factual Accuracy**
-Evaluates the correctness of factual claims and information. Assesses:
-- Accuracy of factual claims made in the response
-- Detection of misleading or incorrect information
-- Whether claims are properly supported or justified
-- Reliability of information sources if mentioned
+### 2. **Độ chính xác thực tế (Factual Accuracy)**
+Đánh giá tính đúng đắn của các khẳng định thực tế và thông tin. Xem xét:
+- Độ chính xác của các thông tin thực tế được đưa ra trong phản hồi
+- Phát hiện thông tin gây hiểu lầm hoặc sai lệch
+- Các khẳng định có được chứng minh hoặc giải thích thỏa đáng hay không
+- Độ tin cậy của các nguồn thông tin nếu được đề cập
 
-### 3. **Coherence**
-Measures how well-structured and clear the response is. Evaluates:
-- Overall organization and structure of the response
-- Clear transitions between ideas and concepts
-- Clarity and readability of the writing
-- Whether the response follows a logical sequence
+### 3. **Tính mạch lạc (Coherence)**
+Đo lường mức độ tổ chức tốt và rõ ràng của phản hồi. Xem xét:
+- Cách tổ chức và cấu trúc tổng thể của phản hồi
+- Sự chuyển tiếp rõ ràng giữa các ý tưởng và khái niệm
+- Tính rõ ràng và dễ đọc của văn phong
+- Phản hồi có tuân theo trình tự logic hay không
 
-### 4. **Depth of Analysis**
-Assesses the thoroughness and insight of the reasoning. Evaluates:
-- Depth and thoroughness of the analysis provided
-- Evidence of critical thinking and insight
-- Whether multiple perspectives are considered where appropriate
-- If the response goes beyond surface-level observations
+### 4. **Độ sâu phân tích (Depth of Analysis)**
+Đánh giá mức độ kỹ lưỡng và chiều sâu của quá trình suy luận. Xem xét:
+- Độ sâu và tính toàn diện của phần phân tích được cung cấp
+- Minh chứng cho tư duy phản biện và góc nhìn sâu sắc
+- Có xem xét nhiều khía cạnh khi phù hợp hay không
+- Phản hồi có vượt ra khỏi những nhận xét bề mặt hay không
 
-Each metric is scored on a scale of 0-10, with the following general interpretation:
+Mỗi chỉ số được chấm trên thang điểm từ 0-10, với cách diễn giải chung như sau:
 
-- **0-2**: Major issues (logical fallacies, factual errors, poor structure, superficial analysis)
-- **3-5**: Basic implementation with significant gaps
-- **6-8**: Good performance with minor issues
-- **9-10**: Excellent performance meeting all criteria
+- **0-2**: Vấn đề nghiêm trọng (ngụy biện logic, sai sót thực tế, cấu trúc kém, phân tích hời hợt)
+- **3-5**: Thực hiện ở mức cơ bản với nhiều khoảng trống đáng kể
+- **6-8**: Hiệu suất tốt với một vài lỗi nhỏ
+- **9-10**: Hiệu suất xuất sắc, đáp ứng tất cả các tiêu chí
 
-The **overall score** is calculated as an average of these four metrics, with a passing threshold of 7.0 (70%).
+**Điểm tổng thể (overall score)** được tính bằng trung bình cộng của bốn chỉ số này, với ngưỡng đạt là 7.0 (70%).
 
-## Key Features
+## Tính năng chính
 
-- **Side-by-side comparison**: Compare responses from two different reasoning models simultaneously
-- **Real-time streaming**: See responses being generated in real-time
-- **Comprehensive evaluation**: Four distinct reasoning metrics for thorough assessment
-- **Reference comparison**: Optional reference answer comparison for better evaluation context
-- **Visual analytics**: Clean charts and detailed breakdowns of evaluation results
-- **Model flexibility**: Easy switching between different AI models via dropdown selection
+- **So sánh song song**: So sánh phản hồi từ hai mô hình suy luận khác nhau cùng một lúc
+- **Streaming thời gian thực**: Xem phản hồi được tạo ra theo thời gian thực
+- **Đánh giá toàn diện**: Bốn chỉ số suy luận riêng biệt giúp đánh giá kỹ lưỡng
+- **Đối chiếu tham chiếu**: Tùy chọn so sánh với câu trả lời tham chiếu để có ngữ cảnh đánh giá tốt hơn
+- **Phân tích trực quan**: Biểu đồ rõ ràng và phân tích chi tiết kết quả đánh giá
+- **Linh hoạt mô hình**: Dễ dàng chuyển đổi giữa các mô hình AI khác nhau thông qua lựa chọn thả xuống
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
 
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+**Nhận MIỄN PHÍ Sách điện tử Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật những hướng dẫn mới nhất, góc nhìn chuyên sâu và tài nguyên độc quyền. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
+Mọi đóng góp đều được hoan nghênh! Vui lòng fork kho lưu trữ và gửi pull request kèm theo các cải tiến của bạn.

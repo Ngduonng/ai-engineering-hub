@@ -1,16 +1,16 @@
-# Streaming AI Chatbot
+# Chatbot AI Streaming
 
-A minimal example demonstrating **real-time AI streaming** and **conversation state management** using the Motia framework.
+Một ví dụ tối giản minh họa **AI streaming theo thời gian thực** và **quản lý trạng thái hội thoại** bằng framework Motia.
 ![streaming-ai-chatbot](docs/images/streaming-ai-chatbot.gif)
 
-## 🚀 Features
+## 🚀 Tính năng
 
-- **Real-time AI Streaming**: Token-by-token response generation using OpenAI's streaming API
-- **Live State Management**: Conversation state updates in real-time with message history
-- **Event-driven Architecture**: Clean API → Event → Streaming Response flow
-- **Minimal Complexity**: Maximum impact with just 3 core files
+- **AI Streaming theo thời gian thực**: Sinh phản hồi từng token một bằng streaming API của OpenAI
+- **Quản lý trạng thái trực tiếp**: Cập nhật trạng thái hội thoại theo thời gian thực cùng lịch sử tin nhắn
+- **Kiến trúc hướng sự kiện (Event-driven)**: Luồng API → Event → Streaming Response rõ ràng
+- **Độ phức tạp tối thiểu**: Hiệu quả tối đa chỉ với 3 tệp cốt lõi
 
-## 📁 Architecture
+## 📁 Kiến trúc
 
 ```
 streaming-ai-chatbot/
@@ -23,9 +23,9 @@ streaming-ai-chatbot/
 └── README.md                    # This file
 ```
 
-## 🛠️ Setup
+## 🛠️ Cài đặt
 
-### Installation & Setup
+### Cài đặt & Thiết lập
 
 ```bash
 # Clone the repository
@@ -39,18 +39,18 @@ npm install
 npm run dev
 ```
 
-### Configure OpenAI API
+### Cấu hình OpenAI API
    ```bash
    cp .env.example .env
    # Edit .env and add your OpenAI API key
    ```
 
-**Open Motia Workbench**:
-   Navigate to `http://localhost:3000` to interact with the chatbot
+**Mở Motia Workbench**:
+   Điều hướng đến `http://localhost:3000` để tương tác với chatbot
 
-## 🔧 Usage
+## 🔧 Hướng dẫn sử dụng
 
-### Send a Chat Message
+### Gửi tin nhắn trò chuyện
 
 **POST** `/chat`
 
@@ -61,7 +61,7 @@ npm run dev
 }
 ```
 
-**Response:**
+**Phản hồi:**
 ```json
 {
   "conversationId": "uuid-v4",
@@ -70,23 +70,23 @@ npm run dev
 }
 ```
 
-The response will update as the AI processes the message, with possible status values:
-- `created`: Initial message state
-- `streaming`: AI is generating the response
-- `completed`: Response is complete with full message
+Phản hồi sẽ được cập nhật khi AI xử lý tin nhắn, với các giá trị trạng thái có thể có:
+- `created`: Trạng thái tin nhắn ban đầu
+- `streaming`: AI đang tạo phản hồi
+- `completed`: Phản hồi đã hoàn tất với toàn bộ nội dung tin nhắn
 
-When completed, the response will contain the actual AI message instead of the processing message.
+Khi hoàn tất, phản hồi sẽ chứa tin nhắn AI thực tế thay cho thông báo đang xử lý.
 
-### Real-time State Updates
+### Cập nhật trạng thái theo thời gian thực
 
-The conversation state stream provides live updates as the AI generates responses:
+Luồng trạng thái hội thoại cung cấp các bản cập nhật trực tiếp khi AI tạo phản hồi:
 
-- **User messages**: Immediately stored with `status: 'completed'`
-- **AI responses**: Start with `status: 'streaming'`, update in real-time, end with `status: 'completed'`
+- **Tin nhắn người dùng**: Được lưu ngay lập tức với `status: 'completed'`
+- **Phản hồi của AI**: Bắt đầu với `status: 'streaming'`, cập nhật theo thời gian thực, kết thúc với `status: 'completed'`
 
-## 🎯 Key Concepts Demonstrated
+## 🎯 Các khái niệm cốt lõi được minh họa
 
-### 1. **Streaming API Integration**
+### 1. **Tích hợp Streaming API**
 ```typescript
 const stream = await openai.chat.completions.create({
   model: 'gpt-4o-mini',
@@ -104,7 +104,7 @@ for await (const chunk of stream) {
 }
 ```
 
-### 2. **Real-time State Management**
+### 2. **Quản lý trạng thái theo thời gian thực**
 ```typescript
 export const config: StreamConfig = {
   name: 'conversation',
@@ -118,7 +118,7 @@ export const config: StreamConfig = {
 }
 ```
 
-### 3. **Event-driven Flow**
+### 3. **Luồng hướng sự kiện (Event-driven Flow)**
 ```typescript
 // API emits event
 await emit({
@@ -133,25 +133,25 @@ export const config: EventConfig = {
 }
 ```
 
-## 🌟 Why This Example Matters
+## 🌟 Tại sao ví dụ này quan trọng
 
-This example showcases Motia's power in just **3 files**:
+Ví dụ này thể hiện sức mạnh của Motia chỉ trong **3 tệp**:
 
-- **Effortless streaming**: Real-time AI responses with automatic state updates
-- **Type-safe events**: End-to-end type safety from API to event handlers
-- **Built-in state management**: No external state libraries needed
-- **Scalable architecture**: Event-driven design that grows with your needs
+- **Streaming dễ dàng**: Phản hồi AI theo thời gian thực với khả năng tự động cập nhật trạng thái
+- **Sự kiện an toàn kiểu dữ liệu (Type-safe)**: Đảm bảo an toàn kiểu xuyên suốt từ API đến các trình xử lý sự kiện
+- **Quản lý trạng thái tích hợp sẵn**: Không cần đến các thư viện quản lý trạng thái bên ngoài
+- **Kiến trúc có khả năng mở rộng**: Thiết kế hướng sự kiện dễ dàng phát triển theo nhu cầu của bạn
 
-Perfect for demonstrating how Motia makes complex real-time applications simple and maintainable.
+Hoàn hảo để minh họa cách Motia giúp các ứng dụng thời gian thực phức tạp trở nên đơn giản và dễ bảo trì.
 
-## 🔑 Environment Variables
+## 🔑 Biến môi trường
 
-- `OPENAI_API_KEY`: Your OpenAI API key (required)
-- `AZURE_OPENAI_ENDPOINT`: Your Azure OpenAI endpoint URL (optional)
-- `AZURE_OPENAI_API_KEY`: Your Azure OpenAI API key (optional)
+- `OPENAI_API_KEY`: OpenAI API key của bạn (bắt buộc)
+- `AZURE_OPENAI_ENDPOINT`: URL Azure OpenAI endpoint của bạn (tùy chọn)
+- `AZURE_OPENAI_API_KEY`: Azure OpenAI API key của bạn (tùy chọn)
 
-## 📝 Notes
+## 📝 Ghi chú
 
-- Azure OpenAI integration code is included but commented out for demo purposes
-- The example uses `gpt-4o-mini` model for cost-effective responses
-- All conversation data is stored in Motia's built-in state management
+- Mã tích hợp Azure OpenAI đã được bao gồm nhưng được chú thích (comment) lại cho mục đích demo
+- Ví dụ sử dụng mô hình `gpt-4o-mini` để tối ưu chi phí phản hồi
+- Toàn bộ dữ liệu hội thoại được lưu trữ trong hệ thống quản lý trạng thái tích hợp sẵn của Motia

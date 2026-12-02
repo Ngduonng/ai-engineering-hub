@@ -1,52 +1,52 @@
-# Conversational Customer Support Agent
+# AI Agent Hỗ trợ Khách hàng Hội thoại
 
-A conversational customer support assistant built on CrewAI's conversational flows. An LLM router sends each incoming message to the route that fits it (a deterministic order lookup, a RAG answer over the return policy, or a live web search crew), and conversation state carries across turns so follow-ups and pronouns resolve. The running flow streams to a custom chat UI over the AG-UI protocol.
+Một trợ lý hỗ trợ khách hàng dạng hội thoại được xây dựng trên conversational flows của CrewAI. Một LLM router điều hướng từng tin nhắn đến đúng nhánh xử lý phù hợp (tra cứu đơn hàng xác định, trả lời RAG dựa trên chính sách đổi trả, hoặc một crew tìm kiếm web trực tiếp), và trạng thái hội thoại được duy trì xuyên suốt các lượt để các câu hỏi nối tiếp và đại từ tham chiếu được hiểu chính xác. Flow đang chạy sẽ stream tới giao diện chat tùy chỉnh thông qua giao thức AG-UI.
 
-We use:
+Chúng tôi sử dụng:
 
-- [CrewAI](https://docs.crewai.com/) for multi-agent orchestration (the conversational flow, router, and crews)
-- [AG-UI](https://docs.ag-ui.com/) for streaming the running agent to the browser
-- [CopilotKit](https://docs.copilotkit.ai/) for the React chat runtime
-- [OpenRouter](https://openrouter.ai/) as the LLM provider
-- [Exa](https://exa.ai/) for live web search
-- [Next.js](https://nextjs.org/) for the frontend
-- [FastAPI](https://fastapi.tiangolo.com/) + [Uvicorn](https://www.uvicorn.org/) for the agent server
+- [CrewAI](https://docs.crewai.com/) để điều phối đa tác nhân (conversational flow, router và các crew)
+- [AG-UI](https://docs.ag-ui.com/) để stream Agent đang chạy tới trình duyệt
+- [CopilotKit](https://docs.copilotkit.ai/) cho React chat runtime
+- [OpenRouter](https://openrouter.ai/) làm nhà cung cấp LLM
+- [Exa](https://exa.ai/) cho tìm kiếm web trực tiếp
+- [Next.js](https://nextjs.org/) cho frontend
+- [FastAPI](https://fastapi.tiangolo.com/) + [Uvicorn](https://www.uvicorn.org/) cho máy chủ Agent
 
-## How It Works
+## Cách thức hoạt động
 
-1. Open the chat UI and send a message about an order, a return, or a shipping question
-2. A router LLM (`gpt-4o-mini`) classifies the message into one of the flow's routes. The route catalog is built automatically from each handler's docstring
-3. The matched route handles the turn:
-   - **ORDER_LOOKUP**: deterministic lookup against the order database (status, carrier, tracking, delivery date); no agent
-   - **RETURN_POLICY**: a single agent Crew runs real RAG over the return policy knowledge base and answers in plain language
-   - **RESEARCH**: a two-agent Crew (researcher plus communicator) uses Exa web search for live conditions (carrier delays, weather) and rewrites the findings for the customer
-   - **converse**: a plain conversational reply for everything else, answered from history when possible
-4. Conversation state (last order id, message history) persists across turns within a session, so pronouns and follow-ups resolve ("Has that arrived yet?", "What was the order number again?")
-5. The flow streams over AG-UI to the custom chat UI (built on CopilotKit's runtime) in the browser
+1. Mở giao diện chat và gửi tin nhắn về một đơn hàng, việc đổi trả hoặc câu hỏi vận chuyển
+2. Một router LLM (`gpt-4o-mini`) phân loại tin nhắn vào một trong các nhánh (route) của flow. Danh mục route được tự động xây dựng từ docstring của từng trình xử lý
+3. Route khớp sẽ xử lý lượt hội thoại:
+   - **ORDER_LOOKUP**: tra cứu xác định trong cơ sở dữ liệu đơn hàng (trạng thái, đơn vị vận chuyển, mã theo dõi, ngày giao dự kiến); không dùng Agent
+   - **RETURN_POLICY**: một Crew một Agent chạy RAG thực tế trên cơ sở tri thức chính sách đổi trả và trả lời bằng ngôn ngữ tự nhiên
+   - **RESEARCH**: một Crew hai Agent (nhà nghiên cứu và người truyền đạt) sử dụng tìm kiếm web Exa cho các điều kiện thực tế trực tiếp (chậm trễ vận chuyển, thời tiết) và viết lại kết quả cho khách hàng
+   - **converse**: phản hồi hội thoại thông thường cho mọi trường hợp khác, trả lời từ lịch sử khi có thể
+4. Trạng thái hội thoại (mã đơn hàng gần nhất, lịch sử tin nhắn) được lưu giữ qua các lượt trong cùng một phiên, nhờ đó các đại từ và câu hỏi nối tiếp được phân giải chính xác ("Đơn đó tới nơi chưa?", "Mã đơn hàng lúc nãy là gì nhỉ?")
+5. Flow stream qua AG-UI tới giao diện chat tùy chỉnh (xây dựng trên runtime của CopilotKit) trên trình duyệt
 
-> **Demo scope:** the order database, return policy knowledge base, and web search stand in for real systems. There is no authentication, so `ORDER_LOOKUP` resolves any known order id typed into the chat. A production build would scope order lookups to an authenticated customer and return the same "not found" reply for unknown and unauthorized orders alike.
+> **Phạm vi bản demo:** cơ sở dữ liệu đơn hàng, cơ sở tri thức chính sách đổi trả và tìm kiếm web đóng vai trò mô phỏng các hệ thống thực tế. Không có bước xác thực người dùng, nên `ORDER_LOOKUP` sẽ tra cứu bất kỳ mã đơn hàng hợp lệ nào được nhập vào khung chat. Bản dựng cho môi trường sản xuất (production) cần giới hạn việc tra cứu đơn hàng theo khách hàng đã xác thực và trả về cùng một phản hồi "không tìm thấy" cho cả đơn hàng không tồn tại lẫn đơn hàng không có quyền truy cập.
 
-## Set Up
+## Thiết lập
 
-### Create .env File
+### Tạo tệp .env
 
-Create a `.env` file in the root directory with the following content:
+Tạo một tệp `.env` trong thư mục gốc với nội dung sau:
 
 ```env
 OPENROUTER_API_KEY=<your_openrouter_api_key>
 EXA_API_KEY=<your_exa_api_key>
 ```
 
-### Install Dependencies
+### Cài đặt các Dependency
 
-Backend (Python 3.12, via [uv](https://docs.astral.sh/uv/)):
+Backend (Python 3.12, qua [uv](https://docs.astral.sh/uv/)):
 
 ```bash
 uv sync
 source .venv/bin/activate
 ```
 
-On Windows (PowerShell):
+Trên Windows (PowerShell):
 
 ```powershell
 uv sync
@@ -60,29 +60,29 @@ cd frontend
 npm install
 ```
 
-## Run the App
+## Chạy ứng dụng
 
-Start the backend (serves the flow at `http://127.0.0.1:8000/conversation`):
+Khởi động backend (phục vụ flow tại `http://127.0.0.1:8000/conversation`):
 
 ```bash
 uvicorn server:app --port 8000
 ```
 
-In a second terminal, start the frontend:
+Trong terminal thứ hai, khởi động frontend:
 
 ```bash
 cd frontend
 npm run dev
 ```
 
-Open the URL shown in the terminal (e.g. `http://localhost:3000`). Ask about an order (try order `4471`), a return, or a shipping delay to trigger each route.
+Mở URL hiển thị trên terminal (ví dụ: `http://localhost:3000`). Hỏi về một đơn hàng (thử mã đơn `4471`), việc đổi trả hoặc sự cố chậm giao hàng để kích hoạt từng route.
 
-## 📬 Stay Updated with Our Newsletter!
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
 
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+**Nhận MIỄN PHÍ eBook Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn, góc nhìn chuyên sâu mới nhất và các tài nguyên độc quyền. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/js.png)](https://join.dailydoseofds.com)
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Feel free to fork this repository and submit pull requests with your improvements.
+Mọi đóng góp đều được hoan nghênh! Vui lòng fork kho lưu trữ này và gửi pull request kèm theo các cải tiến của bạn.

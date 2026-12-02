@@ -1,45 +1,45 @@
-# Enterprise-grade, agentic RAG over complex real-world docs
+# Agentic RAG cấp doanh nghiệp trên các tài liệu thực tế phức tạp
 
-The project uses EyelevelAI's state of the art document parsing and retrieval system GroundX. It's integrated as a custom tool with CrewAI.
+Dự án sử dụng hệ thống phân tích và truy xuất tài liệu tiên tiến GroundX của EyelevelAI, được tích hợp dưới dạng một công cụ tùy chỉnh với CrewAI.
 
-Before you start, quickly test it on your own document [here](https://dashboard.eyelevel.ai/xray)
+Trước khi bắt đầu, hãy thử nghiệm nhanh trên tài liệu của riêng bạn [tại đây](https://dashboard.eyelevel.ai/xray)
 
-GroundX can also be deployed completely on premise as well, the code is open-source, here's their [GitHub repo](https://github.com/eyelevelai/groundx-on-prem).
+GroundX cũng có thể được triển khai hoàn toàn tại chỗ (on-premise) với mã nguồn mở, đây là [kho lưu trữ GitHub](https://github.com/eyelevelai/groundx-on-prem) của họ.
 
-Grab your API keys's here.
+Lấy các API key của bạn tại đây.
 - [GroundX API keys](https://docs.eyelevel.ai/documentation/fundamentals/quickstart#step-1-getting-your-api-key)
 - [SERPER API keys](https://serper.dev/)
 
-### Watch this tutorial on YouTube
+### Xem hướng dẫn này trên YouTube
 [![Watch this tutorial on YouTube](https://github.com/patchy631/ai-engineering-hub/blob/main/agentic_rag_deepseek/assets/thumbnail.png)](https://www.youtube.com/watch?v=79xvgj4wvHQ)
 
 ---
-## Setup and installations
+## Cài đặt và Thiết lập
 
-**Setup Environment**:
-- Paste your API keys by creating a `.env`
-- Refer `.env.example` file
+**Thiết lập môi trường**:
+- Dán các API key của bạn bằng cách tạo một tệp `.env`
+- Tham khảo tệp `.env.example`
 
 
-**Install Dependencies**:
-   Ensure you have Python 3.11 or later installed.
+**Cài đặt các thư viện phụ thuộc**:
+   Đảm bảo bạn đã cài đặt Python 3.11 trở lên.
    ```bash
    pip install groundx crewai crewai-tools
    ```
-**Running the app**:
+**Chạy ứng dụng**:
 ```bash
 streamlit run app_deep_seek.py
 ```
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
+**Nhận ngay một cuốn eBook Khoa học Dữ liệu MIỄN PHÍ** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật các hướng dẫn, phân tích chuyên sâu và tài nguyên độc quyền mới nhất. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
+Chúng tôi luôn hoan nghênh mọi đóng góp! Vui lòng fork kho lưu trữ và gửi pull request kèm theo các cải tiến của bạn.

@@ -2,48 +2,48 @@
   <img src="https://pl-bolts-doc-images.s3.us-east-2.amazonaws.com/app-2/studio-badge.svg" alt="Open In Studio"/>
 </a>
 
-# LLama3.3-RAG application
+# Ứng dụng LLama3.3-RAG
 
-This project leverages a locally Llama 3.3 to build a RAG application to **chat with your docs** and Streamlit to build the UI.
+Dự án này tận dụng mô hình Llama 3.3 chạy cục bộ để xây dựng một ứng dụng RAG giúp **trò chuyện với tài liệu của bạn** và sử dụng Streamlit để xây dựng giao diện người dùng.
 
 ## Demo
 
-Watch the demo video:
+Xem video demo:
 
 [![Watch the video](https://github.com/patchy631/ai-engineering-hub/blob/main/document-chat-rag/resources/thumbnail.png)](https://www.youtube.com/watch?v=ZgNJMWipirk)
 
 
-## Installation and setup
+## Cài đặt và thiết lập
 
-**Setup Ollama**:
+**Thiết lập Ollama**:
    ```bash
    # setup ollama on linux 
    curl -fsSL https://ollama.com/install.sh | sh
    # pull llama 3.3:70B
    ollama pull llama3.3 
    ```
-**Setup Qdrant VectorDB**
+**Thiết lập Qdrant VectorDB**
    ```bash
    docker run -p 6333:6333 -p 6334:6334 \
    -v $(pwd)/qdrant_storage:/qdrant/storage:z \
    qdrant/qdrant
    ```
 
-**Install Dependencies**:
-   Ensure you have Python 3.11 or later installed.
+**Cài đặt thư viện phụ thuộc**:
+   Đảm bảo bạn đã cài đặt Python 3.11 trở lên.
    ```bash
    pip install streamlit ollama llama-index-vector-stores-qdrant
    ```
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
+**Nhận miễn phí eBook Data Science** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi đăng ký bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn, kiến thức chuyên sâu và tài nguyên độc quyền mới nhất. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
+Mọi đóng góp đều được hoan nghênh! Vui lòng fork repository và gửi pull request với các cải tiến của bạn.

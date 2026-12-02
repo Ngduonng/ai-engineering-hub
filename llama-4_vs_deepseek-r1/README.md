@@ -1,41 +1,40 @@
-# MetaAI's Llama 4 and DeeSeek-R1 compared using RAG
+# So sánh MetaAI Llama 4 và DeepSeek-R1 bằng RAG
 
-This tutorials build a RAG app powered by [LlamaIndex](https://www.llamaindex.ai/) to compare Llama 4 and DeeSeek-R1. We have used [Opik](https://github.com/comet-ml/opik) for evaluation and observability, which is 100% open-source and nicely integrates with alsmot all popular frameworks.
+Bài hướng dẫn này xây dựng một ứng dụng RAG sử dụng [LlamaIndex](https://www.llamaindex.ai/) để so sánh Llama 4 và DeepSeek-R1. Chúng tôi sử dụng [Opik](https://github.com/comet-ml/opik) cho việc đánh giá và giám sát (observability), một công cụ mã nguồn mở 100% và tích hợp mượt mà với hầu hết các framework phổ biến.
 
-You can quickly test it on your own complex docs [here](https://eyelevel.ai/).
+Bạn có thể nhanh chóng thử nghiệm trên các tài liệu phức tạp của riêng mình [tại đây](https://eyelevel.ai/).
 
-### Setup
+### Thiết lập
 
-To sync dependencies, run:
+Để đồng bộ các gói phụ thuộc, chạy lệnh:
 
 ```sh
 uv sync
 ```
 
-### Environment Variables
+### Biến môi trường
 
-You need to set up the following environment variables:
+Bạn cần thiết lập các biến môi trường sau:
 
 ```sh
 GROQ_API_KEY=...
 OPENAI_API_KEY=...
 ```
-OpenAI API key needed for using o1 and a judge during evaluation
+Cần có OpenAI API key để sử dụng o1 làm mô hình đánh giá (judge) trong quá trình evaluation.
 
-Ensure these variables are configured correctly before running the application use `.env.example` as reference and create your own `.env` file.
+Đảm bảo các biến này được cấu hình chính xác trước khi chạy ứng dụng; hãy tham khảo `.env.example` và tạo tệp `.env` của riêng bạn.
 
-Run the streamlit app using `streamlit run app.py`
+Chạy ứng dụng Streamlit bằng lệnh `streamlit run app.py`
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
+**Nhận MIỄN PHÍ eBook Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Data Science khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn mới nhất, góc nhìn chuyên sâu và tài nguyên độc quyền. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
-
+Chúng tôi luôn hoan nghênh mọi đóng góp! Vui lòng fork repository và gửi pull request với những cải tiến của bạn.

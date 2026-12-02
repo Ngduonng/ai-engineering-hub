@@ -1,10 +1,10 @@
-# 🎬 Video RAG Usage Guide
+# 🎬 Hướng dẫn sử dụng Video RAG
 
-This guide will help you get started with the Video RAG demo using Google's Gemini API.
+Hướng dẫn này sẽ giúp bạn bắt đầu với bản demo Video RAG sử dụng Gemini API của Google.
 
-## Quick Start
+## Bắt đầu nhanh
 
-### 1. Setup Environment
+### 1. Thiết lập Môi trường
 
 ```bash
 # Clone or navigate to the video-rag-gemini directory
@@ -17,16 +17,16 @@ pip install -r requirements.txt
 python test_setup.py
 ```
 
-### 2. Get Gemini API Key
+### 2. Lấy Gemini API Key
 
-1. Visit [Google AI Studio](https://aistudio.google.com/app/apikey)
-2. Sign in with your Google account
-3. Click "Create API Key"
-4. Copy your API key
+1. Truy cập [Google AI Studio](https://aistudio.google.com/app/apikey)
+2. Đăng nhập bằng tài khoản Google của bạn
+3. Nhấp vào "Create API Key"
+4. Sao chép API key của bạn
 
-### 3. Configure API Key
+### 3. Cấu hình API Key
 
-**Option A: Environment Variable (Recommended)**
+**Tùy chọn A: Biến môi trường (Khuyên dùng)**
 ```bash
 # Create .env file
 cp .env.example .env
@@ -35,118 +35,118 @@ cp .env.example .env
 GEMINI_API_KEY=your_actual_api_key_here
 ```
 
-**Option B: Enter in App**
-- You can also enter the API key directly in the Streamlit sidebar
+**Tùy chọn B: Nhập trong Ứng dụng**
+- Bạn cũng có thể nhập trực tiếp API key vào thanh bên của Streamlit
 
-### 4. Run the Application
+### 4. Chạy Ứng dụng
 
 ```bash
 streamlit run app.py
 ```
 
-The app will open in your browser at `http://localhost:8501`
+Ứng dụng sẽ mở trong trình duyệt của bạn tại `http://localhost:8501`
 
-## Using the App
+## Sử dụng Ứng dụng
 
-### Step 1: Enter API Key
-- If you haven't set up the environment variable, enter your Gemini API key in the sidebar
-- The key is masked for security
+### Bước 1: Nhập API Key
+- Nếu bạn chưa thiết lập biến môi trường, hãy nhập Gemini API key vào thanh bên
+- Key sẽ được che ký tự để đảm bảo bảo mật
 
-### Step 2: Upload Video
-- Click "Choose a video file" in the sidebar
-- Supported formats: MP4, AVI, MOV, MKV, WEBM
-- File size limit: ~100MB (larger files may fail)
-- Wait for the video to be processed (this can take several minutes)
+### Bước 2: Tải Video lên
+- Nhấp vào "Choose a video file" ở thanh bên
+- Các định dạng được hỗ trợ: MP4, AVI, MOV, MKV, WEBM
+- Giới hạn dung lượng tệp: ~100MB (các tệp lớn hơn có thể bị lỗi)
+- Chờ video được xử lý (quá trình này có thể mất vài phút)
 
-### Step 3: Start Chatting
-- Once processing is complete, you'll see example questions
-- Click on example questions or type your own
-- Ask anything about the video content!
+### Bước 3: Bắt đầu Trò chuyện
+- Khi quá trình xử lý hoàn tất, bạn sẽ thấy các câu hỏi mẫu
+- Nhấp vào các câu hỏi mẫu hoặc tự nhập câu hỏi của bạn
+- Hỏi bất cứ điều gì về nội dung video!
 
-## Example Questions
+## Câu hỏi mẫu
 
-### General Analysis
+### Phân tích chung
 - "What is happening in this video?"
 - "Summarize the main events"
 - "Describe the overall scene"
 
-### People & Objects
+### Con người & Đối tượng
 - "Who are the people in this video?"
 - "What objects can you see?"
 - "Describe the clothing or appearance of people"
 
-### Actions & Events
+### Hành động & Sự kiện
 - "What actions are taking place?"
 - "What is the sequence of events?"
 - "What happens at the beginning/middle/end?"
 
-### Environment & Setting
+### Môi trường & Bối cảnh
 - "What is the setting or location?"
 - "Describe the environment"
 - "What time of day is it?"
 
-### Specific Details
+### Chi tiết cụ thể
 - "What colors are prominent in the video?"
-- "What sounds might be present?" (Note: Gemini analyzes visual content)
+- "What sounds might be present?" (Lưu ý: Gemini phân tích nội dung hình ảnh)
 - "What emotions are expressed?"
 
-## Tips for Best Results
+## Mẹo để có Kết quả tốt nhất
 
-### Video Quality
-- Use clear, well-lit videos
-- Avoid very shaky or blurry footage
-- Higher resolution generally works better
+### Chất lượng Video
+- Sử dụng video rõ nét, đủ ánh sáng
+- Tránh cảnh quay quá rung hoặc mờ
+- Độ phân giải cao hơn thường cho kết quả tốt hơn
 
-### Question Types
-- Be specific in your questions
-- Ask about visual elements (Gemini can't hear audio)
-- Break complex questions into simpler parts
+### Loại câu hỏi
+- Đặt câu hỏi cụ thể
+- Hỏi về các yếu tố hình ảnh (Gemini không thể nghe âm thanh)
+- Chia nhỏ các câu hỏi phức tạp thành nhiều phần đơn giản hơn
 
-### File Management
-- Keep video files under 100MB when possible
-- Use common formats (MP4 is most reliable)
-- Compress large files if needed
+### Quản lý Tệp
+- Giữ tệp video dưới 100MB khi có thể
+- Sử dụng các định dạng phổ biến (MP4 là ổn định nhất)
+- Nén các tệp lớn nếu cần thiết
 
-## Troubleshooting
+## Khắc phục sự cố
 
-### Common Issues
+### Các lỗi thường gặp
 
 **"Error uploading video"**
-- Check file format and size
-- Ensure stable internet connection
-- Try a different video file
+- Kiểm tra định dạng và dung lượng tệp
+- Đảm bảo kết nối internet ổn định
+- Thử một tệp video khác
 
 **"Video processing failed"**
-- File may be too large or corrupted
-- Try compressing the video
-- Check if format is supported
+- Tệp có thể quá lớn hoặc bị hỏng
+- Thử nén video lại
+- Kiểm tra xem định dạng có được hỗ trợ không
 
 **"Error generating response"**
-- API key may be invalid or expired
-- Check your API quota/billing
-- Try a simpler question first
+- API key có thể không hợp lệ hoặc đã hết hạn
+- Kiểm tra hạn mức/thanh toán API của bạn
+- Thử một câu hỏi đơn giản hơn trước
 
-**App is slow or unresponsive**
-- Large videos take time to process
-- Wait a few minutes before trying again
-- Refresh the page if needed
+**Ứng dụng chậm hoặc không phản hồi**
+- Video lớn mất nhiều thời gian để xử lý
+- Chờ vài phút trước khi thử lại
+- Tải lại trang nếu cần
 
-### Getting Help
+### Nhận trợ giúp
 
-1. **Check Setup**: Run `python test_setup.py`
-2. **Verify API Key**: Make sure it's correct and has quota
-3. **Test with Small Video**: Try a short, small video first
-4. **Check Logs**: Look at the Streamlit terminal for error messages
+1. **Kiểm tra Thiết lập**: Chạy `python test_setup.py`
+2. **Xác minh API Key**: Đảm bảo key chính xác và còn hạn mức
+3. **Thử nghiệm với Video nhỏ**: Thử một video ngắn, dung lượng nhỏ trước
+4. **Kiểm tra Nhật ký (Logs)**: Xem terminal của Streamlit để kiểm tra thông báo lỗi
 
-## Advanced Usage
+## Sử dụng nâng cao
 
-### Command Line Demo
+### Demo dòng lệnh (Command Line Demo)
 ```bash
 # Run the command-line demo
 python demo.py
 ```
 
-### Environment Variables
+### Biến môi trường
 ```bash
 # Set API key for session
 export GEMINI_API_KEY=your_key_here
@@ -155,30 +155,29 @@ export GEMINI_API_KEY=your_key_here
 streamlit run app.py
 ```
 
-### Custom Configuration
-You can modify `app.py` to:
-- Change the Gemini model (e.g., gemini-1.5-flash for faster responses)
-- Adjust file size limits
-- Customize the UI theme
-- Add additional video formats
+### Cấu hình Tùy chỉnh
+Bạn có thể chỉnh sửa `app.py` để:
+- Thay đổi mô hình Gemini (ví dụ: gemini-1.5-flash để phản hồi nhanh hơn)
+- Điều chỉnh giới hạn dung lượng tệp
+- Tùy chỉnh giao diện (theme UI)
+- Thêm các định dạng video khác
 
-## API Limits & Costs
+## Giới hạn API & Chi phí
 
-- **Free Tier**: Limited requests per minute/day
-- **File Size**: ~100MB per file
-- **Processing Time**: Varies by video length and complexity
-- **Rate Limits**: May need to wait between requests
+- **Gói miễn phí (Free Tier)**: Giới hạn số lượng yêu cầu mỗi phút/ngày
+- **Dung lượng Tệp**: ~100MB mỗi tệp
+- **Thời gian Xử lý**: Thay đổi tùy theo độ dài và độ phức tạp của video
+- **Giới hạn Tần suất (Rate Limits)**: Có thể cần chờ giữa các yêu cầu
 
-Check [Gemini API pricing](https://ai.google.dev/pricing) for current limits and costs.
+Kiểm tra [Gemini API pricing](https://ai.google.dev/pricing) để biết giới hạn và chi phí hiện tại.
 
-## Security Notes
+## Lưu ý Bảo mật
 
-- Never share your API key publicly
-- Use environment variables for production
-- The app doesn't store videos permanently
-- Videos are uploaded to Google's servers for processing
+- Không bao giờ chia sẻ công khai API key của bạn
+- Sử dụng biến môi trường cho môi trường sản xuất (production)
+- Ứng dụng không lưu trữ video vĩnh viễn
+- Video được tải lên máy chủ của Google để xử lý
 
 ---
 
-*Happy video chatting! 🎬✨*
-
+*Chúc bạn trò chuyện cùng video vui vẻ! 🎬✨*

@@ -1,10 +1,10 @@
-# Gemma-3 OCR App
+# Ứng dụng Gemma-3 OCR
 
-This project leverages Gemma-3 vision capabilities and Streamlit to create a 100% locally running computer vision app that can perform both OCR and extract structured text from the image.
+Dự án này tận dụng khả năng thị giác (vision) của Gemma-3 và Streamlit để tạo ra một ứng dụng thị giác máy tính chạy 100% cục bộ (local), có thể thực hiện cả OCR lẫn trích xuất văn bản có cấu trúc từ hình ảnh.
 
-## Installation and setup
+## Cài đặt và Thiết lập
 
-**Setup Ollama**:
+**Thiết lập Ollama**:
    ```bash
    # setup ollama on linux 
    curl -fsSL https://ollama.com/install.sh | sh
@@ -12,21 +12,21 @@ This project leverages Gemma-3 vision capabilities and Streamlit to create a 100
    ollama run gemma3:12b
    ```
 
-**Install Dependencies**:
-   Ensure you have Python 3.11 or later installed.
+**Cài đặt các thư viện phụ thuộc**:
+   Đảm bảo bạn đã cài đặt Python 3.11 trở lên.
    ```bash
    pip install streamlit ollama pillow
    ```
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
+**Nhận MIỄN PHÍ Sách điện tử Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật những hướng dẫn mới nhất, góc nhìn chuyên sâu và tài nguyên độc quyền. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
+Mọi đóng góp đều được hoan nghênh! Vui lòng fork kho lưu trữ và gửi pull request kèm theo các cải tiến của bạn.

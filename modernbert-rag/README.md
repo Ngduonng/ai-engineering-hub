@@ -1,37 +1,37 @@
-# LLama3.2-RAG application powered by ModernBert
+# Ứng dụng LLama3.2-RAG sử dụng ModernBert
 
-This project leverages a locally Llama 3.2 to build a RAG application to **chat with your docs** powered by
-- ModernBert for embeddings.
-- Llama 3.2 for the LLM.
-- Streamlit to build the UI.
+Dự án này tận dụng Llama 3.2 chạy cục bộ để xây dựng một ứng dụng RAG giúp **trò chuyện với tài liệu của bạn**, được hỗ trợ bởi:
+- ModernBert cho Embeddings.
+- Llama 3.2 cho LLM.
+- Streamlit để xây dựng giao diện người dùng (UI).
 
 ## Demo
 
-Watch the demo video:
+Xem video demo:
 
 ![Watch the demo](modernbert-demo.mp4)
 
 
-## Installation and setup
+## Cài đặt và thiết lập
 
-**Setup Transformers**:
+**Thiết lập Transformers**:
 
-As of now, ModernBERT requires transformers to be installed from the (stable) main branch of the transformers repository. After the next transformers release (4.48.x), it will be supported in the python package available everywhere.
+Hiện tại, ModernBERT yêu cầu cài đặt `transformers` từ nhánh chính (ổn định) của kho lưu trữ `transformers`. Sau bản phát hành `transformers` tiếp theo (4.48.x), nó sẽ được hỗ trợ trong gói Python phát hành rộng rãi.
 
-So first, create a new virtual environment.
+Vì vậy, trước tiên hãy tạo một môi trường ảo mới.
     
 ```bash
 python -m venv modernbert-env
 source modernbert-env/bin/activate
 ```
 
-Then, install the latest transformers.
+Sau đó, cài đặt phiên bản `transformers` mới nhất.
 
 ```bash
 pip install git+https://github.com/huggingface/transformers
 ```
 
-**Setup Ollama**:
+**Thiết lập Ollama**:
    ```bash
    # setup ollama on linux 
    curl -fsSL https://ollama.com/install.sh | sh
@@ -40,15 +40,15 @@ pip install git+https://github.com/huggingface/transformers
    ```
 
 
-**Install Dependencies (in the virtual environment)**:
-   Ensure you have Python 3.11 or later installed.
+**Cài đặt các thư viện phụ thuộc (trong môi trường ảo)**:
+   Đảm bảo bạn đã cài đặt Python 3.11 trở lên.
    ```bash
    pip install streamlit ollama llama_index-llms-ollama llama_index-embeddings-huggingface
    ```
 
-## Running the app
+## Chạy ứng dụng
 
-Finally, run the app.
+Cuối cùng, chạy ứng dụng.
 
 ```bash
 streamlit run rag-modernbert.py
@@ -57,13 +57,13 @@ streamlit run rag-modernbert.py
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
+**Nhận miễn phí một cuốn eBook Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn mới nhất, kiến thức chuyên sâu và tài nguyên độc quyền. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
+Mọi đóng góp đều được hoan nghênh! Vui lòng fork kho lưu trữ và gửi pull request với các cải tiến của bạn.

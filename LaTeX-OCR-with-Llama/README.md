@@ -1,25 +1,25 @@
 # LaTeX-OCR
 
-This project leverages Llama 3.2 vision and Streamlit to create a LaTeX OCR app that converts images of LaTeX equations to LaTeX code.
+Dự án này tận dụng Llama 3.2 vision và Streamlit để xây dựng một ứng dụng LaTeX OCR giúp chuyển đổi hình ảnh chứa công thức LaTeX thành mã LaTeX.
 
-## Demo Video
+## Video Demo
 
-Click below to watch the demo video of the AI Assistant in action:
+Nhấn vào liên kết bên dưới để xem video demo hoạt động của AI Assistant:
 
-[Watch the video](LaTeX-OCR.mp4)
+[Xem video](LaTeX-OCR.mp4)
 
-## Installation and setup
+## Cài đặt và thiết lập
 
-**Setup Ollama**:
+**Thiết lập Ollama**:
 
-   *On Linux*:
+   *Trên Linux*:
    ```bash 
    curl -fsSL https://ollama.com/install.sh | sh
    # pull llama 3.2 vision model
    ollama run llama3.2-vision 
    ```
 
-   *On MacOS*:
+   *Trên MacOS*:
    ```bash 
    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"    # get homebrew
    xcode-select --install
@@ -29,21 +29,21 @@ Click below to watch the demo video of the AI Assistant in action:
    ```
 
 
-**Install Dependencies**:
-   Ensure you have Python 3.11 or later installed.
+**Cài đặt các gói phụ thuộc**:
+   Đảm bảo bạn đã cài đặt Python 3.11 trở lên.
    ```bash
    pip install streamlit ollama
    ```
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
+**Nhận MIỄN PHÍ eBook Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Data Science khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn mới nhất, góc nhìn chuyên sâu và tài nguyên độc quyền. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
+Chúng tôi luôn hoan nghênh mọi đóng góp! Vui lòng fork repository và gửi pull request với những cải tiến của bạn.

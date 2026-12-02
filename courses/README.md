@@ -1,7 +1,7 @@
-# 📚 Courses
+# 📚 Khóa học
 
-Curated links to free AI/ML courses organized by provider.
+Danh sách tuyển chọn các khóa học AI/ML miễn phí được sắp xếp theo nhà cung cấp.
 
-| Folder | Description |
-|--------|-------------|
-| [anthropic-academy-courses](./anthropic-academy-courses/) | 13 free courses from Anthropic covering Agents, MCP, Claude Code, API, and RAG |
+| Thư mục | Mô tả |
+|---------|-------|
+| [anthropic-academy-courses](./anthropic-academy-courses/) | 13 khóa học miễn phí từ Anthropic về Agents, MCP, Claude Code, API và RAG |

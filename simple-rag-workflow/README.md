@@ -1,15 +1,15 @@
-# Simple RAG Workflow with LlamaIndex
+# Simple RAG Workflow với LlamaIndex
 
-A basic implementation guide for building a Retrieval-Augmented Generation (RAG) system using LlamaIndex.
+Hướng dẫn triển khai cơ bản để xây dựng hệ thống Retrieval-Augmented Generation (RAG) sử dụng LlamaIndex.
 
-## Prerequisites
+## Điều kiện tiên quyết
 
 - Python 3.10+
 - Ollama
 
-## Installation
+## Cài đặt
 
-1. Install Ollama:
+1. Cài đặt Ollama:
 
 **macOS**
 ```bash
@@ -21,28 +21,28 @@ curl -fsSL https://ollama.com/install.sh | sh
 curl -fsSL https://ollama.com/install.sh | sh
 ```
 
-2. Pull the Llama 2 model:
+2. Kéo mô hình Llama 2:
 ```bash
 ollama pull llama3.2
 ```
 
-## Project Overview
+## Tổng quan dự án
 
-This project demonstrates how to:
-- Set up a basic RAG system using LlamaIndex
-- Integrate with Ollama for local LLM inference
-- Process and index documents for retrieval
-- Generate contextual responses using the indexed knowledge
+Dự án này minh họa cách:
+- Thiết lập một hệ thống RAG cơ bản sử dụng LlamaIndex
+- Tích hợp với Ollama để suy luận (inference) LLM cục bộ
+- Xử lý và lập chỉ mục tài liệu để truy xuất
+- Tạo phản hồi theo ngữ cảnh bằng cách sử dụng tri thức đã lập chỉ mục
 
-## Getting Started
+## Bắt đầu
 
-1. Clone this repository
-2. Follow the installation steps above
-3. Run the Jupyter notebook `workflow.ipynb` to see the RAG system in action
+1. Clone repository này
+2. Làm theo các bước cài đặt ở trên
+3. Chạy Jupyter notebook `workflow.ipynb` để xem hệ thống RAG hoạt động
 
-## Note
+## Lưu ý
 
-Make sure Ollama is running in the background before executing the notebook:
+Đảm bảo Ollama đang chạy ở chế độ nền trước khi thực thi notebook:
 ```bash
 ollama serve
-``` 
+```

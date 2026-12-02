@@ -1,35 +1,35 @@
 
-# Evaluation and Observability for AI Apps
+# Đánh giá và Quan sát (Evaluation & Observability) cho Ứng dụng AI
 
-This project leverages [CometML Opik](https://github.com/comet-ml/opik) to build an e2e evaluation and observability pipeline for a RAG application.
+Dự án này tận dụng [CometML Opik](https://github.com/comet-ml/opik) để xây dựng một pipeline đánh giá (evaluation) và quan sát (observability) đầu-cuối (e2e) cho ứng dụng RAG.
 
 
-## Installation and setup
+## Cài đặt và thiết lập
 
-**Get API Keys**:
+**Lấy API Key**:
    - [Opik API Key](https://www.comet.com/signup)  
    - [Open AI API Key](https://platform.openai.com/api-keys) 
 
 
-**Install Dependencies**:
-   Ensure you have Python 3.11 or later installed.
+**Cài đặt thư viện phụ thuộc**:
+   Đảm bảo bạn đã cài đặt Python 3.11 trở lên.
    ```bash
    pip install opik llama-index llama-index-agent-openai llama-index-llms-openai --upgrade --quiet
    ```
 
-**Running**:
+**Chạy ứng dụng**:
 
-You can run the code in notebook ```demo.ipynb```.
+Bạn có thể chạy mã nguồn trong notebook ```demo.ipynb```.
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
+**Nhận miễn phí eBook Data Science** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi đăng ký bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn, kiến thức chuyên sâu và tài nguyên độc quyền mới nhất. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
+Mọi đóng góp đều được hoan nghênh! Vui lòng fork repository và gửi pull request với các cải tiến của bạn.

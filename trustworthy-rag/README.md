@@ -1,39 +1,39 @@
-# Trustworthy RAG over complex documents using TLM and LlamaParse
+# RAG Đáng tin cậy trên tài liệu phức tạp sử dụng TLM và LlamaParse
 
-The project uses a trustworthy language model from Cleanlab (TLM) that prvides a confidence score and reasoning on the generated output. It also uses [LlamaParse](https://docs.cloud.llamaindex.ai/llamacloud/getting_started/api_key) to parse complex documents into LLM ready clean markdown format.
+Dự án này sử dụng mô hình ngôn ngữ đáng tin cậy từ Cleanlab (TLM) cung cấp điểm số độ tin cậy (confidence score) và lý giải cho đầu ra được tạo. Dự án cũng sử dụng [LlamaParse](https://docs.cloud.llamaindex.ai/llamacloud/getting_started/api_key) để phân tích các tài liệu phức tạp sang định dạng markdown sạch, sẵn sàng cho LLM.
 
-Before you start, grab your API keys for LlamaParse and TLM
+Trước khi bắt đầu, hãy lấy API key của bạn cho LlamaParse và TLM
 
 - [LlamaParse API Key](https://docs.cloud.llamaindex.ai/llamacloud/getting_started/api_key)
 - [Cleanlab TLM API Key](https://tlm.cleanlab.ai/)
 
 ---
-## Setup and installations
+## Cài đặt và Thiết lập
 
-**Setup Environment**:
-- Paste your API keys by creating a `.env`
-- Refer `.env.example` file
+**Thiết lập Môi trường**:
+- Dán các API key của bạn bằng cách tạo một tệp `.env`
+- Tham khảo tệp `.env.example`
 
 
-**Install Dependencies**:
-   Ensure you have Python 3.11 or later installed.
+**Cài đặt các thư viện phụ thuộc**:
+   Đảm bảo bạn đã cài đặt Python 3.11 trở lên.
    ```bash
    pip install llama-index-llms-cleanlab llama-index llama-index-embeddings-huggingface
    ```
-**Running the app**:
+**Chạy ứng dụng**:
 ```bash
    streamlit run app.py
 ```
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin mới nhất qua Bản tin của chúng tôi!
+**Nhận MIỄN PHÍ eBook Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn, góc nhìn chuyên sâu và tài nguyên độc quyền mới nhất. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
+Chúng tôi luôn hoan nghênh mọi đóng góp! Vui lòng fork kho lưu trữ này và gửi pull request kèm theo các cải tiến của bạn.

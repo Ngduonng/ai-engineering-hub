@@ -1,48 +1,48 @@
-# Train YOLO26 Object Detection Model on a Custom Dataset
+# Huấn luyện Mô hình Phát hiện Đối tượng YOLO26 trên Tập Dữ liệu Tùy chỉnh
 
-This project demonstrates how to fine-tune a **YOLO26m** checkpoint on a custom object detection dataset using Ultralytics, download datasets directly from Roboflow Universe, and track experiments with Comet ML. The full workflow — from pre-trained inference to validation and test-set visualization — is covered in a single Jupyter notebook.
+Dự án này minh họa cách fine-tune một checkpoint **YOLO26m** trên tập dữ liệu phát hiện đối tượng tùy chỉnh bằng Ultralytics, tải trực tiếp tập dữ liệu từ Roboflow Universe và theo dõi các thử nghiệm bằng Comet ML. Toàn bộ quy trình làm việc — từ suy luận với mô hình huấn luyện sẵn (pre-trained) đến đánh giá và trực quan hóa trên tập kiểm thử (test-set) — được trình bày trong một Jupyter notebook duy nhất.
 
 ---
 
-## Setup and installations
+## Cài đặt và Thiết lập
 
-**Get API Keys**:
+**Lấy API Key**:
 
-- [Roboflow](https://roboflow.com/) — needed to download the dataset. Store it as `ROBOFLOW_API_KEY` in a `.env` file.
-- [Comet ML](https://www.comet.com/) — needed for experiment tracking. Store it as `api_key` in a `.comet.config` file.
+- [Roboflow](https://roboflow.com/) — cần thiết để tải tập dữ liệu. Lưu dưới tên `ROBOFLOW_API_KEY` trong tệp `.env`.
+- [Comet ML](https://www.comet.com/) — cần thiết để theo dõi thử nghiệm. Lưu dưới tên `api_key` trong tệp `.comet.config`.
 
-Refer to `.env.example` and `.comet.config.example` files for the structure of the files.
+Tham khảo các tệp `.env.example` và `.comet.config.example` để xem cấu trúc tệp.
 
-**Install Dependencies**:
+**Cài đặt các thư viện phụ thuộc**:
 
-Ensure you have Python 3.12 or later installed.
+Đảm bảo bạn đã cài đặt Python 3.12 trở lên.
 
 ```bash
 uv sync
 ```
 
-Select the above python virtual environment as kernel in the notebook.
+Chọn môi trường ảo Python ở trên làm kernel trong notebook.
 
-**Run the notebook**:
+**Chạy notebook**:
 
-Open and run `train_yolo26_object_detection.ipynb` end-to-end. The notebook covers:
+Mở và chạy `train_yolo26_object_detection.ipynb` từ đầu đến cuối. Notebook bao gồm:
 
-1. Pre-trained YOLO26 inference on a sample image
-2. Dataset download from Roboflow Universe (boxing-punch detection)
-3. Fine-tuning YOLO26 with Comet ML logging
-4. Validation on the best checkpoint
-5. Inference and annotated prediction on the test set
+1. Suy luận YOLO26 huấn luyện sẵn trên một ảnh mẫu
+2. Tải tập dữ liệu từ Roboflow Universe (phát hiện cú đấm boxing)
+3. Fine-tuning YOLO26 kèm ghi log bằng Comet ML
+4. Đánh giá (Validation) trên checkpoint tốt nhất
+5. Suy luận và dự đoán có gắn nhãn trên tập kiểm thử
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
+## 📬 Cập nhật thông tin mới nhất qua Bản tin của chúng tôi!
 
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+**Nhận MIỄN PHÍ eBook Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn, góc nhìn chuyên sâu và tài nguyên độc quyền mới nhất. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
+Chúng tôi luôn hoan nghênh mọi đóng góp! Vui lòng fork kho lưu trữ này và gửi pull request kèm theo các cải tiến của bạn.

@@ -1,40 +1,40 @@
-# 🎬 Video RAG with Gemini
+# 🎬 Video RAG với Gemini
 
-A Streamlit demo that allows you to upload videos and chat with them using Google's Gemini AI with multimodal capabilities.
+Một bản demo Streamlit cho phép bạn tải video lên và trò chuyện với nội dung video đó bằng Gemini AI của Google với khả năng đa phương thức (multimodal).
 
-## Features
+## Tính năng
 
-- 📹 **Video Upload**: Support for multiple video formats (MP4, AVI, MOV, MKV, WEBM)
-- 🤖 **AI-Powered Chat**: Ask questions about your video content using Gemini's advanced video understanding
-- 💬 **Interactive Interface**: Clean chat interface with streaming responses
-- 🔄 **Session Management**: Maintain chat history and video context
-- ⚡ **Real-time Processing**: Upload and process videos with progress feedback
+- 📹 **Tải Video lên**: Hỗ trợ nhiều định dạng video (MP4, AVI, MOV, MKV, WEBM)
+- 🤖 **Trò chuyện với AI**: Đặt câu hỏi về nội dung video của bạn bằng khả năng hiểu video nâng cao của Gemini
+- 💬 **Giao diện Tương tác**: Giao diện trò chuyện gọn gàng với phản hồi streaming
+- 🔄 **Quản lý Phiên (Session)**: Duy trì lịch sử trò chuyện và ngữ cảnh video
+- ⚡ **Xử lý theo Thời gian thực**: Tải lên và xử lý video kèm phản hồi tiến độ trực tiếp
 
-## Setup
+## Cài đặt
 
-1. **Install Dependencies**
+1. **Cài đặt các thư viện phụ thuộc**
    ```bash
    pip install -r requirements.txt
    ```
 
-2. **Get Gemini API Key**
-   - Visit [Google AI Studio](https://aistudio.google.com/app/apikey)
-   - Create a new API key
-   - Keep it secure - you'll enter it in the app
+2. **Lấy Gemini API Key**
+   - Truy cập [Google AI Studio](https://aistudio.google.com/app/apikey)
+   - Tạo một API key mới
+   - Giữ key an toàn - bạn sẽ nhập nó vào trong ứng dụng
 
-3. **Run the Application**
+3. **Chạy Ứng dụng**
    ```bash
    streamlit run app.py
    ```
 
-## Usage
+## Hướng dẫn sử dụng
 
-1. **Enter API Key**: Input your Gemini API key in the sidebar
-2. **Upload Video**: Choose a video file (supported formats listed above)
-3. **Wait for Processing**: The video will be uploaded and processed by Gemini
-4. **Start Chatting**: Ask questions about your video content!
+1. **Nhập API Key**: Nhập Gemini API key của bạn vào thanh bên
+2. **Tải Video lên**: Chọn một tệp video (các định dạng được hỗ trợ liệt kê ở trên)
+3. **Chờ Xử lý**: Video sẽ được tải lên và xử lý bởi Gemini
+4. **Bắt đầu Trò chuyện**: Đặt câu hỏi về nội dung video của bạn!
 
-## Example Questions
+## Câu hỏi mẫu
 
 - "What is happening in this video?"
 - "Summarize the main events"
@@ -43,34 +43,33 @@ A Streamlit demo that allows you to upload videos and chat with them using Googl
 - "Describe the setting and environment"
 - "What actions are taking place?"
 
-## Technical Details
+## Chi tiết Kỹ thuật
 
-- **Video Processing**: Uses Gemini's File API for video upload and processing
-- **Multimodal AI**: Combines video understanding with natural language processing
-- **File Size Limits**: Large files (>100MB) may take longer to process
-- **Supported Formats**: MP4, AVI, MOV, MKV, WEBM
+- **Xử lý Video**: Sử dụng File API của Gemini để tải lên và xử lý video
+- **AI Đa phương thức (Multimodal AI)**: Kết hợp khả năng hiểu video với xử lý ngôn ngữ tự nhiên
+- **Giới hạn Dung lượng Tệp**: Các tệp lớn (>100MB) có thể mất nhiều thời gian xử lý hơn
+- **Định dạng được Hỗ trợ**: MP4, AVI, MOV, MKV, WEBM
 
-## Limitations
+## Giới hạn
 
-- Video processing time depends on file size and complexity
-- Large files may fail to upload or process
-- API rate limits may apply based on your Gemini API plan
-- Some video formats may not be supported
+- Thời gian xử lý video phụ thuộc vào dung lượng tệp và độ phức tạp
+- Các tệp lớn có thể gặp lỗi khi tải lên hoặc xử lý
+- Giới hạn tần suất API (rate limits) có thể áp dụng tùy theo gói Gemini API của bạn
+- Một số định dạng video có thể không được hỗ trợ
 
-## Troubleshooting
+## Khắc phục sự cố
 
-- **Upload Fails**: Check video format and file size
-- **Processing Stuck**: Wait a few minutes, large files take time
-- **API Errors**: Verify your API key is correct and has sufficient quota
-- **No Response**: Try refreshing the page and re-uploading the video
+- **Tải lên Thất bại**: Kiểm tra định dạng và dung lượng tệp video
+- **Xử lý bị Treo**: Chờ vài phút, các tệp lớn cần nhiều thời gian
+- **Lỗi API**: Xác minh API key của bạn là chính xác và còn đủ hạn mức (quota)
+- **Không có Phản hồi**: Thử tải lại trang và tải video lên lại
 
-## Built With
+## Được xây dựng với
 
-- [Streamlit](https://streamlit.io/) - Web app framework
-- [Google Gemini API](https://ai.google.dev/gemini-api) - Multimodal AI capabilities
-- [Python](https://python.org/) - Backend processing
+- [Streamlit](https://streamlit.io/) - Framework xây dựng ứng dụng web
+- [Google Gemini API](https://ai.google.dev/gemini-api) - Khả năng AI đa phương thức
+- [Python](https://python.org/) - Xử lý backend
 
 ---
 
-*Part of the AI Engineering Hub - Building practical AI applications*
-
+*Một phần của AI Engineering Hub - Xây dựng các ứng dụng AI thực tiễn*

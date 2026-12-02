@@ -1,26 +1,26 @@
-# World-class Document Processing Pipeline with Ground X
+# Quy trình Xử lý Tài liệu Đẳng cấp Thế giới với Ground X
 
-This application demonstrates how to build a Document Processing Pipeline that processes complex documents with tables, figures, and dense text using GroundX's state-of-the-art parsing technology. Users can upload documents and receive comprehensive insights including extracted text, semantic analysis, key insights, and interactive AI-powered document queries.
+Ứng dụng này minh họa cách xây dựng một Quy trình Xử lý Tài liệu (Document Processing Pipeline) xử lý các tài liệu phức tạp chứa bảng biểu, hình ảnh minh họa và văn bản dày đặc bằng công nghệ phân tích cú pháp tiên tiến của GroundX. Người dùng có thể tải tài liệu lên và nhận được thông tin chi tiết toàn diện bao gồm văn bản đã trích xuất, phân tích ngữ nghĩa, các điểm nổi bật chính và truy vấn tài liệu tương tác bằng AI.
 
-We use:
+Chúng tôi sử dụng:
 
-- Ground X for SOTA document processing and X-Ray analysis
-- Streamlit for the UI
-- Ollama for serving LLM locally
+- Ground X cho xử lý tài liệu tiên tiến (SOTA) và phân tích X-Ray
+- Streamlit cho giao diện người dùng (UI)
+- Ollama để phục vụ LLM cục bộ (local)
 
 ---
 
-## Setup and Installation
+## Cài đặt và Thiết lập
 
-Ensure you have Python 3.8.1 or later installed on your system.
+Đảm bảo bạn đã cài đặt Python 3.8.1 trở lên trên hệ thống.
 
-Install dependencies:
+Cài đặt các thư viện phụ thuộc:
 
 ```bash
 uv sync
 ```
 
-Copy `.env.example` to `.env` and configure the following environment variables:
+Sao chép `.env.example` thành `.env` và cấu hình các biến môi trường sau:
 
 ```
 GROUNDX_API_KEY=your_groundx_api_key_here
@@ -34,13 +34,13 @@ ollama pull phi3:mini
 ollama serve
 ```
 
-Run the Streamlit app:
+Chạy ứng dụng Streamlit:
 
 ```bash
 streamlit run app.py
 ```
 
-## Project Structure
+## Cấu trúc dự án
 
 ```
 groundX-doc-pipeline/
@@ -55,39 +55,39 @@ groundX-doc-pipeline/
 └── run_evaluation_cli.py           # CLI evaluation runner
 ```
 
-## Usage
+## Cách sử dụng
 
-1. Upload a document using the sidebar (supports PDF, PNG, JPG, JPEG, DOCX)
-2. Wait for the document to be processed by Ground X
-3. Explore the X-Ray analysis results in different tabs:
-   - JSON Output: Raw analysis data
-   - Narrative Summary: Extracted narratives
-   - File Summary: Document overview
-   - Suggested Text: AI-suggested content
-   - Extracted Text: Raw text extraction
-   - Keywords: Document keywords
-4. Use the chat interface to ask questions about your document
+1. Tải lên một tài liệu bằng thanh bên (hỗ trợ PDF, PNG, JPG, JPEG, DOCX)
+2. Chờ tài liệu được xử lý bởi Ground X
+3. Khám phá kết quả phân tích X-Ray trong các tab khác nhau:
+   - JSON Output: Dữ liệu phân tích thô
+   - Narrative Summary: Các đoạn tóm tắt tường thuật đã trích xuất
+   - File Summary: Tổng quan tài liệu
+   - Suggested Text: Nội dung được AI gợi ý
+   - Extracted Text: Văn bản thô đã trích xuất
+   - Keywords: Từ khóa của tài liệu
+4. Sử dụng giao diện trò chuyện để đặt câu hỏi về tài liệu của bạn
 
-## Features
+## Tính năng
 
-The app implements a world-class document processing workflow:
+Ứng dụng triển khai một Workflow xử lý tài liệu đẳng cấp thế giới:
 
-- **Ground X Bucket Management**: Automatic bucket creation and document organization
-- **Document Ingestion**: Support for PDF, Word docs, images, and more
-- **X-Ray Analysis**: Rich structured data with summaries, page chunks, keywords, and metadata
-- **Context Engineering**: Intelligent context preparation for LLM queries
-- **AI Chat Interface**: Interactive Q&A powered by local LLM
+- **Quản lý Bucket trên Ground X**: Tự động tạo bucket và sắp xếp tài liệu
+- **Nạp tài liệu (Document Ingestion)**: Hỗ trợ PDF, tài liệu Word, hình ảnh và nhiều định dạng khác
+- **Phân tích X-Ray**: Dữ liệu có cấu trúc phong phú với bản tóm tắt, các đoạn theo trang (page chunks), từ khóa và siêu dữ liệu (metadata)
+- **Kỹ thuật ngữ cảnh (Context Engineering)**: Chuẩn bị ngữ cảnh thông minh cho các truy vấn LLM
+- **Giao diện trò chuyện AI**: Hỏi đáp tương tác được hỗ trợ bởi LLM cục bộ
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
 
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+**Nhận MIỄN PHÍ Sách điện tử Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật những hướng dẫn mới nhất, góc nhìn chuyên sâu và tài nguyên độc quyền. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
+Mọi đóng góp đều được hoan nghênh! Vui lòng fork kho lưu trữ và gửi pull request kèm theo các cải tiến của bạn.

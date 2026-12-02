@@ -1,25 +1,25 @@
 # SDV MCP Server
 
-We are going to implement an MCP server to orchestrate the Synthetic Data Vault (SDV) for completely local synthetic data generation. Agents will be able to connect to discover tools and then create, statistically evaluate, and visualize synthetic datasets based on our real-world tabular data.
+Chúng ta sẽ triển khai một MCP server để điều phối Synthetic Data Vault (SDV) nhằm tạo dữ liệu tổng hợp (synthetic data) hoàn toàn cục bộ. Các agent sẽ có thể kết nối để khám phá công cụ, sau đó tạo, đánh giá thống kê và trực quan hóa các tập dữ liệu tổng hợp dựa trên dữ liệu dạng bảng thực tế của chúng ta.
 
-We use:
+Chúng tôi sử dụng:
 
-- [SDV](https://docs.sdv.dev/sdv) for synthetic data generation of tabular data
+- [SDV](https://docs.sdv.dev/sdv) để tạo dữ liệu tổng hợp cho dữ liệu dạng bảng
 - Cursor (MCP Host)
 
-## Set Up
+## Thiết lập
 
-Run these commands in project root
+Chạy các lệnh sau tại thư mục gốc của dự án
 
-### Install Dependencies
+### Cài đặt các thư viện phụ thuộc
 
 ```bash
 uv sync
 ```
 
-### Use MCP Server
+### Sử dụng MCP Server
 
-Run the MCP server with the created configuration file as `mcp.json` either globally or in the current project directory. Here's the code of configuring MCP globally to run the server:
+Chạy MCP server với tệp cấu hình đã tạo tên là `mcp.json` ở phạm vi toàn cục (global) hoặc trong thư mục dự án hiện tại. Dưới đây là mã cấu hình MCP toàn cục để chạy server:
 
 ```json
 {
@@ -39,12 +39,12 @@ Run the MCP server with the created configuration file as `mcp.json` either glob
 }
 ```
 
-## 📬 Stay Updated with Our Newsletter!
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
 
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+**Nhận MIỄN PHÍ eBook Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn mới nhất, kiến thức chuyên sâu và tài nguyên độc quyền. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Feel free to fork this repository and submit pull requests with your improvements.
+Mọi đóng góp đều được hoan nghênh! Hãy thoải mái fork repository này và gửi pull request với các cải tiến của bạn.

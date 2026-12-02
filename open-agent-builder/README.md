@@ -1,36 +1,36 @@
-# Open Agent Builder (with Composio)
+# Open Agent Builder (với Composio)
 
-> **Note:** This project is actually a fork of [Open Agent Builder](https://github.com/firecrawl/open-agent-builder) released by [Firecrawl](https://firecrawl.dev) team. Some features are still very new and we welcome contributions and PRs!
+> **Lưu ý:** Dự án này thực chất là một bản fork của [Open Agent Builder](https://github.com/firecrawl/open-agent-builder) do nhóm [Firecrawl](https://firecrawl.dev) phát hành. Một số tính năng vẫn còn rất mới và chúng tôi hoan nghênh mọi đóng góp cũng như PR!
 
-The application is a visual workflow builder for creating AI agent pipelines powered by [Composio's](https://composio.dev/) 10,000 + tools integration making a skill layer for your AI agents. You essentially build complex agent workflows with a drag-and-drop interface, then execute them with real-time streaming updates.
+Ứng dụng này là một trình tạo Workflow trực quan để xây dựng các pipeline AI Agent được hỗ trợ bởi tích hợp hơn 10.000 công cụ của [Composio](https://composio.dev/), tạo nên một lớp kỹ năng (skill layer) cho các AI Agent của bạn. Về cơ bản, bạn xây dựng các Workflow agent phức tạp bằng giao diện kéo-thả, sau đó thực thi chúng với các bản cập nhật streaming theo thời gian thực.
 
-How It Works:
+Cách thức hoạt động:
 
-1. **Drag-and-drop interface** for building agent workflows
-2. **Real-time execution** with streaming updates
-3. **8 core node types**: Start, Agent, Tools, Transform, If/Else, While Loop, User Approval, End
-4. **MCP protocol support** for extensible tool integration using Composio
+1. **Giao diện kéo-thả** để xây dựng các Workflow agent
+2. **Thực thi theo thời gian thực** với các bản cập nhật streaming
+3. **8 loại node cốt lõi**: Start, Agent, Tools, Transform, If/Else, While Loop, User Approval, End
+4. **Hỗ trợ giao thức MCP** để tích hợp công cụ có khả năng mở rộng bằng Composio
 
-We use:
+Chúng tôi sử dụng:
 
-| Technology                                                 | Purpose                                                                                                 |
+| Công nghệ                                                  | Mục đích                                                                                                |
 | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| **[Composio](https://composio.dev)**                       | 10,000 + tools integration making a skill layer for your AI agents                                      |
-| **[Next.js 16 (canary)](https://nextjs.org/)**             | React framework with App Router for frontend and API routes                                             |
-| **[TypeScript](https://www.typescriptlang.org/)**          | Type-safe development across the stack                                                                  |
-| **[LangGraph](https://github.com/langchain-ai/langgraph)** | Workflow orchestration engine with state management, conditional routing, and human-in-the-loop support |
-| **[Convex](https://convex.dev)**                           | Real-time database with automatic reactivity for workflows, executions, and user data                   |
-| **[Clerk](https://clerk.com)**                             | Authentication and user management with JWT integration                                                 |
-| **[Tailwind CSS](https://tailwindcss.com/)**               | Utility-first CSS framework for responsive UI                                                           |
-| **[React Flow](https://reactflow.dev/)**                   | Visual workflow builder canvas with drag-and-drop nodes                                                 |
-| **[Anthropic](https://www.anthropic.com/)**                | Claude AI integration with native MCP support (Claude Haiku 4.5 & Sonnet 4.5)                           |
-| **[OpenAI](https://platform.openai.com/)**                 | gpt-5 integration                                                                                       |
-| **[Groq](https://groq.com/)**                              | Fast inference for open models                                                                          |
-| **[E2B](https://e2b.dev)**                                 | Sandboxed code execution for secure transform nodes
+| **[Composio](https://composio.dev)**                       | Tích hợp hơn 10.000 công cụ tạo thành lớp kỹ năng cho các AI Agent của bạn                              |
+| **[Next.js 16 (canary)](https://nextjs.org/)**             | Framework React với App Router cho frontend và các API route                                            |
+| **[TypeScript](https://www.typescriptlang.org/)**          | Phát triển an toàn kiểu (type-safe) trên toàn bộ stack                                                  |
+| **[LangGraph](https://github.com/langchain-ai/langgraph)** | Công cụ điều phối Workflow với quản lý trạng thái, định tuyến có điều kiện và hỗ trợ human-in-the-loop |
+| **[Convex](https://convex.dev)**                           | Cơ sở dữ liệu thời gian thực với khả năng phản ứng tự động cho các Workflow, lượt thực thi và dữ liệu người dùng |
+| **[Clerk](https://clerk.com)**                             | Xác thực và quản lý người dùng với tích hợp JWT                                                         |
+| **[Tailwind CSS](https://tailwindcss.com/)**               | Framework CSS utility-first cho giao diện đáp ứng (responsive UI)                                       |
+| **[React Flow](https://reactflow.dev/)**                   | Khung vẽ tạo Workflow trực quan với các node kéo-thả                                                    |
+| **[Anthropic](https://www.anthropic.com/)**                | Tích hợp Claude AI với hỗ trợ MCP gốc (Claude Haiku 4.5 & Sonnet 4.5)                                  |
+| **[OpenAI](https://platform.openai.com/)**                 | Tích hợp gpt-5                                                                                          |
+| **[Groq](https://groq.com/)**                              | Suy luận (inference) nhanh cho các mô hình mở                                                           |
+| **[E2B](https://e2b.dev)**                                 | Thực thi mã trong môi trường sandbox cho các node transform bảo mật                                     |
 
-## Installation & Setup
+## Cài đặt & Thiết lập
 
-### 1. Clone the Repository
+### 1. Clone kho lưu trữ
 
 ```bash
 git clone https://github.com/patchy631/ai-engineering-hub.git
@@ -38,9 +38,9 @@ cd ai-engineering-hub/open-agent-builder
 npm install
 ```
 
-### 2. Set Up Convex (Database)
+### 2. Thiết lập Convex (Cơ sở dữ liệu)
 
-Convex handles all workflow and execution data persistence.
+Convex xử lý toàn bộ việc lưu trữ dữ liệu Workflow và quá trình thực thi.
 
 ```bash
 # Install Convex CLI globally
@@ -50,27 +50,27 @@ npm install -g convex
 npx convex dev
 ```
 
-This will:
+Thao tác này sẽ:
 
-- Open your browser to create/link a Convex project
-- Generate a `NEXT_PUBLIC_CONVEX_URL` in your `.env.local`
-- Start the Convex development server
+- Mở trình duyệt của bạn để tạo/liên kết một dự án Convex
+- Tạo biến `NEXT_PUBLIC_CONVEX_URL` trong tệp `.env.local` của bạn
+- Khởi động máy chủ phát triển Convex
 
-Keep the Convex dev server running in a separate terminal.
+Hãy giữ máy chủ phát triển Convex tiếp tục chạy trong một terminal riêng.
 
-### 3. Set Up Clerk (Authentication)
+### 3. Thiết lập Clerk (Xác thực)
 
-Clerk provides secure user authentication and management.
+Clerk cung cấp tính năng xác thực và quản lý người dùng bảo mật.
 
-1. Go to [clerk.com](https://clerk.com) and create a new application
-2. In your Clerk dashboard:
-   - Go to **API Keys**
-   - Copy your keys
-3. Go to **JWT Templates** → **Convex**:
-   - Click "Apply"
-   - Copy the issuer URL
+1. Truy cập [clerk.com](https://clerk.com) và tạo một ứng dụng mới
+2. Trong bảng điều khiển Clerk của bạn:
+   - Đi tới **API Keys**
+   - Sao chép các khóa của bạn
+3. Đi tới **JWT Templates** → **Convex**:
+   - Nhấp vào "Apply"
+   - Sao chép issuer URL
 
-Add to your `.env.local`:
+Thêm vào tệp `.env.local` của bạn:
 
 ```bash
 # Clerk Authentication
@@ -81,9 +81,9 @@ CLERK_SECRET_KEY=sk_test_...
 CLERK_JWT_ISSUER_DOMAIN=https://your-clerk-domain.clerk.accounts.dev
 ```
 
-### 4. Configure Convex Authentication
+### 4. Cấu hình Xác thực Convex
 
-Edit `convex/auth.config.ts` and update the domain:
+Chỉnh sửa `convex/auth.config.ts` và cập nhật tên miền:
 
 ```typescript
 export default {
@@ -96,15 +96,15 @@ export default {
 };
 ```
 
-Then push the auth config to Convex:
+Sau đó đẩy cấu hình xác thực lên Convex:
 
 ```bash
 npx convex dev
 ```
 
-### 5. Optional: Configure Default LLM Provider
+### 5. Tùy chọn: Cấu hình Nhà cung cấp LLM Mặc định
 
-While users can add their own LLM API keys through the UI (Settings → API Keys), you can optionally set a default provider in `.env.local`:
+Mặc dù người dùng có thể thêm các LLM API Key của riêng mình thông qua giao diện người dùng (Settings → API Keys), bạn vẫn có thể tùy chọn thiết lập nhà cung cấp mặc định trong `.env.local`:
 
 ```bash
 # Anthropic Claude (Recommended - Native MCP support with Haiku 4.5 & Sonnet 4.5)
@@ -117,20 +117,20 @@ OPENAI_API_KEY=sk-...
 GROQ_API_KEY=gsk_...
 ```
 
-> **Important:** For workflows using MCP tools, Anthropic Claude is currently the recommended provider as it has native MCP support.
+> **Quan trọng:** Đối với các Workflow sử dụng công cụ MCP, Anthropic Claude hiện là nhà cung cấp được khuyến nghị vì có hỗ trợ MCP gốc.
 
-### 6. Optional: E2B Code Interpreter
+### 6. Tùy chọn: Trình thông dịch mã E2B
 
-For advanced transform nodes with sandboxed code execution:
+Đối với các node transform nâng cao có thực thi mã trong sandbox:
 
 ```bash
 # E2B Code Interpreter (Optional)
 E2B_API_KEY=e2b_...
 ```
 
-Get your key at [e2b.dev](https://e2b.dev)
+Lấy khóa của bạn tại [e2b.dev](https://e2b.dev)
 
-## Running the Application
+## Chạy ứng dụng
 
 ```bash
 # Terminal 1: Convex dev server
@@ -140,20 +140,20 @@ npx convex dev
 npm run dev
 ```
 
-Or run both with one command:
+Hoặc chạy cả hai bằng một lệnh:
 
 ```bash
 npm run dev:all
 ```
 
-Visit [http://localhost:3000](http://localhost:3000)
+Truy cập [http://localhost:3000](http://localhost:3000)
 
-## 📬 Stay Updated with Our Newsletter!
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
 
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+**Nhận miễn phí một cuốn eBook Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn mới nhất, kiến thức chuyên sâu và tài nguyên độc quyền. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Feel free to fork this repository and submit pull requests with your improvements.
+Mọi đóng góp đều được hoan nghênh! Vui lòng fork kho lưu trữ này và gửi pull request với các cải tiến của bạn.

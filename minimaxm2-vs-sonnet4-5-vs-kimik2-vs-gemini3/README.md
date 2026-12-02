@@ -1,52 +1,52 @@
-# Claude Sonnet 4.5 vs Minimax M2 vs Kimi K2 vs Gemini 3.0 on code generation using Opik
+# So sánh Claude Sonnet 4.5 vs Minimax M2 vs Kimi K2 vs Gemini 3.0 trong sinh mã nguồn bằng Opik
 
-This application compares the code generation capabilities of different frontier models (MiniMax-M2, Kimi-K2, Claude Sonnet 4.5, and Gemini 3.0) that you can select from the dropdown menu, using Opik metrics. The app allows users to ingest code from a GitHub repository as context and generate new code based on that context. Both models run in parallel side by side, giving a fair comparison of their capabilities. Finally, it evaluates both models on custom code metrics and provides a detailed performance comparison with neat and clean visuals.
+Ứng dụng này so sánh khả năng sinh mã nguồn của các mô hình tiên tiến khác nhau (MiniMax-M2, Kimi-K2, Claude Sonnet 4.5 và Gemini 3.0) mà bạn có thể chọn từ menu thả xuống, sử dụng các chỉ số đánh giá của Opik. Ứng dụng cho phép người dùng nạp mã nguồn từ một GitHub repository làm ngữ cảnh và sinh mã mới dựa trên ngữ cảnh đó. Cả hai mô hình chạy song song cạnh nhau, mang lại sự so sánh công bằng về năng lực của chúng. Cuối cùng, ứng dụng đánh giá cả hai mô hình dựa trên các chỉ số mã nguồn tùy chỉnh và cung cấp bảng so sánh hiệu năng chi tiết với hình ảnh trực quan gọn gàng, rõ ràng.
 
 ## Tech Stack
 
-- **[LiteLLM](https://github.com/BerriAI/litellm)** - For orchestration and model management
-- **[Opik by Comet](https://www.comet.com/)** - To build the evaluation pipeline using G-Eval
-- **[OpenRouter](https://openrouter.ai/)** - To access cutting-edge models like MiniMax-M2, Gemini 3.0, Kimi-K2, and Claude Sonnet 4.5
-- **[Gitingest](https://gitingest.com/)** - For ingesting code from GitHub repositories
-- **[Streamlit](https://streamlit.io/)** - For the intuitive UI
+- **[LiteLLM](https://github.com/BerriAI/litellm)** - Để điều phối và quản lý mô hình
+- **[Opik by Comet](https://www.comet.com/)** - Để xây dựng pipeline đánh giá sử dụng G-Eval
+- **[OpenRouter](https://openrouter.ai/)** - Để truy cập các mô hình tiên tiến như MiniMax-M2, Gemini 3.0, Kimi-K2 và Claude Sonnet 4.5
+- **[Gitingest](https://gitingest.com/)** - Để nạp mã nguồn từ các GitHub repository
+- **[Streamlit](https://streamlit.io/)** - Cho giao diện người dùng trực quan
 
-## Supported Models
+## Các mô hình được hỗ trợ
 
-This application supports comparison of various frontier models accessible via OpenRouter:
+Ứng dụng này hỗ trợ so sánh nhiều mô hình tiên tiến có thể truy cập qua OpenRouter:
 
-- **MiniMax-M2**: Features 200k context window (128k max output tokens) with ~100 TPS throughput. Offers the best intelligence-to-cost ratio, enabling practical large-scale use cases. Currently free for developers worldwide for a limited time.
-- **Kimi-K2**: High-performance model for code generation from Moonshot AI
-- **Claude Sonnet 4.5**: Advanced model from Anthropic
-- **Gemini 3.0**: Newest and advanced model from Google expert in code, reasoning, etc.
+- **MiniMax-M2**: Sở hữu cửa sổ ngữ cảnh 200k (tối đa 128k output token) với thông lượng ~100 TPS. Mang lại tỷ lệ trí tuệ trên chi phí tốt nhất, cho phép triển khai thực tế ở quy mô lớn. Hiện đang miễn phí cho các nhà phát triển trên toàn thế giới trong thời gian giới hạn.
+- **Kimi-K2**: Mô hình hiệu năng cao cho việc sinh mã nguồn từ Moonshot AI
+- **Claude Sonnet 4.5**: Mô hình tiên tiến từ Anthropic
+- **Gemini 3.0**: Mô hình mới nhất và tiên tiến từ Google, chuyên sâu về lập trình, suy luận, v.v.
 
-You'll also learn about **G-Eval** and building custom evaluation metrics through this project.
+Bạn cũng sẽ được tìm hiểu về **G-Eval** và cách xây dựng các chỉ số đánh giá tùy chỉnh thông qua dự án này.
 
 ---
 
-## Setup and Installation
+## Thiết lập và Cài đặt
 
-Ensure you have Python 3.12 or later installed on your system.
+Đảm bảo bạn đã cài đặt Python 3.12 trở lên trên hệ thống của mình.
 
-Install dependencies:
+Cài đặt các gói phụ thuộc:
 
 ```bash
 uv sync
 ```
 
-Copy `.env.example` to `.env` and configure the following environment variables:
+Sao chép `.env.example` sang `.env` và cấu hình các biến môi trường sau:
 
 ```
 OPENAI_API_KEY=your_openai_api_key_here
 OPENROUTER_API_KEY=your_openrouter_api_key_here
 ```
 
-**Note**: 
-- OpenRouter API key is needed to access models like MiniMax-M2, Gemini 3.0, Kimi-K2, and Claude Sonnet 4.5
-- OpenAI API key is required as the judge LLM in G-Eval for evaluation metrics
+**Lưu ý**: 
+- Cần OpenRouter API key để truy cập các mô hình như MiniMax-M2, Gemini 3.0, Kimi-K2 và Claude Sonnet 4.5
+- Cần OpenAI API key để làm mô hình LLM đánh giá (judge) trong G-Eval cho các chỉ số đánh giá
 
-Look for the `.opik.config` file in the root directory and set your respective credentials for Opik.
+Tìm tệp `.opik.config` trong thư mục gốc và thiết lập thông tin xác thực tương ứng của bạn cho Opik.
 
-Run the Streamlit app:
+Chạy ứng dụng Streamlit:
 
 ```bash
 streamlit run app.py
@@ -56,139 +56,139 @@ streamlit run app.py
 
 ![Application workflow diagram of step-by-step code generation and evaluation pr](assets/workflow.gif)
 
-Here's how the application works step by step:
+Dưới đây là cách ứng dụng hoạt động theo từng bước:
 
-### 0️⃣ Load API Keys
+### 0️⃣ Tải API Key
 
-Access models like MiniMax-M2, Gemini 3.0, Kimi-K2, and Claude Sonnet 4.5 via OpenRouter. MiniMax-M2 offers ~100 TPS throughput and is scalable for enterprise use. Store your OpenRouter and OpenAI keys in the `.env` file.
+Truy cập các mô hình như MiniMax-M2, Gemini 3.0, Kimi-K2 và Claude Sonnet 4.5 thông qua OpenRouter. MiniMax-M2 cung cấp thông lượng ~100 TPS và có khả năng mở rộng cho nhu cầu doanh nghiệp. Lưu các key OpenRouter và OpenAI của bạn vào tệp `.env`.
 
 ![](assets/api_keys.png)
 
-### 1️⃣ Ingest GitHub Repository
+### 1️⃣ Nạp GitHub Repository
 
-Use GitIngest to convert a user-specified GitHub repository into straightforward, LLM-ready text data. LLMs will utilize this data as context to generate code in response to the user's query. MiniMax-M2's 200k context window makes it particularly well-suited for large repository understanding.
+Sử dụng GitIngest để chuyển đổi một GitHub repository do người dùng chỉ định thành dữ liệu văn bản đơn giản, sẵn sàng cho LLM. Các LLM sẽ sử dụng dữ liệu này làm ngữ cảnh để sinh mã nhằm trả lời truy vấn của người dùng. Cửa sổ ngữ cảnh 200k của MiniMax-M2 khiến nó đặc biệt phù hợp cho việc hiểu các repository lớn.
 
 ![](assets/ingest_repository.png)
 
-### 2️⃣ Code Correctness Metric
+### 2️⃣ Chỉ số Độ chính xác Mã nguồn (Code Correctness)
 
-Create evaluation metrics using Opik's G-Eval. The code correctness metric assesses the quality and correctness of generated code by comparing it to reference ground truth code.
+Tạo các chỉ số đánh giá bằng G-Eval của Opik. Chỉ số độ chính xác mã nguồn đánh giá chất lượng và tính đúng đắn của mã được sinh ra bằng cách so sánh với mã chuẩn tham chiếu (ground truth).
 
 ![](assets/code_correctness.png)
 
-### 3️⃣ Code Readability Metric
+### 3️⃣ Chỉ số Khả năng đọc hiểu Mã nguồn (Code Readability)
 
-This metric ensures that code adheres to proper formatting and consistent naming conventions. It also evaluates the quality of comments and docstrings, which make code easy to understand.
+Chỉ số này đảm bảo mã nguồn tuân thủ định dạng phù hợp và quy ước đặt tên nhất quán. Nó cũng đánh giá chất lượng của comment và docstring giúp mã nguồn dễ hiểu.
 
 ![](assets/code_readability.png)
 
-### 4️⃣ Best Practices Metric
+### 4️⃣ Chỉ số Thực hành tốt nhất (Best Practices)
 
-This metric ensures code is modular, efficient, and implements proper error handling.
+Chỉ số này đảm bảo mã nguồn có tính mô-đun, hiệu quả và triển khai xử lý lỗi đúng cách.
 
 ![](assets/best_practices.png)
 
-### 5️⃣ Generate Model Response
+### 5️⃣ Sinh phản hồi từ mô hình
 
-Generate responses using selected models by providing the ingested codebase as context. Results are streamed in parallel for both models, allowing for side-by-side comparison. MiniMax-M2 offers the best intelligence-to-cost ratio, enabling practical large-scale use cases.
+Sinh phản hồi bằng các mô hình đã chọn thông qua việc cung cấp codebase đã nạp làm ngữ cảnh. Kết quả được stream song song cho cả hai mô hình, cho phép so sánh trực tiếp cạnh nhau. MiniMax-M2 mang lại tỷ lệ trí tuệ trên chi phí tốt nhất, cho phép triển khai thực tế ở quy mô lớn.
 
 ![](assets/generate_model_response.png)
 
-### 6️⃣ Evaluate Generated Code
+### 6️⃣ Đánh giá mã nguồn đã sinh
 
-Evaluate the responses generated by models using the metrics mentioned above, providing detailed reasoning for each metric.
+Đánh giá các phản hồi được sinh ra bởi các mô hình sử dụng các chỉ số đã nêu ở trên, cung cấp lập luận chi tiết cho từng chỉ số.
 
 ![](assets/evaluate_generated_code.png)
 
-### 7️⃣ Streamlit UI
+### 7️⃣ Giao diện Streamlit
 
-The intuitive Streamlit UI simplifies comparing and evaluating models within a single interface.
+Giao diện Streamlit trực quan giúp đơn giản hóa việc so sánh và đánh giá các mô hình trong một màn hình duy nhất.
 
 ![](assets/streamlit_ui.png)
 
-## Quick Start Usage
+## Hướng dẫn sử dụng nhanh
 
-1. Select the models you want to compare from the dropdown menu
-2. Enter a GitHub repository URL in the sidebar
-3. Click "Ingest Repository" to load the repository context
-4. Enter your code generation prompt in the chat
-5. View the generated code from both models side by side
-6. Click on "Evaluate Code" to evaluate code using Opik
-7. View the evaluation metrics comparing both models' performance
+1. Chọn các mô hình bạn muốn so sánh từ menu thả xuống
+2. Nhập URL của một GitHub repository vào thanh bên (sidebar)
+3. Nhấn "Ingest Repository" để tải ngữ cảnh của repository
+4. Nhập prompt sinh mã của bạn vào khung chat
+5. Xem mã nguồn được sinh ra từ cả hai mô hình cạnh nhau
+6. Nhấn vào "Evaluate Code" để đánh giá mã bằng Opik
+7. Xem các chỉ số đánh giá so sánh hiệu năng của cả hai mô hình
 
-## Evaluation Metrics
+## Các chỉ số đánh giá
 
-The app evaluates generated code using three comprehensive metrics powered by Opik's G-Eval:
+Ứng dụng đánh giá mã nguồn được sinh ra bằng ba chỉ số toàn diện được hỗ trợ bởi G-Eval của Opik:
 
-- **Code Correctness**: Evaluates the functional correctness of the generated code
+- **Code Correctness**: Đánh giá tính đúng đắn về mặt chức năng của mã được sinh ra
 
-- **Code Readability**: Measures how easy the code is to understand and maintain
+- **Code Readability**: Đo lường mức độ dễ hiểu và dễ bảo trì của mã nguồn
 
-- **Best Practices**: Assesses adherence to coding standards and coding best practices
+- **Best Practices**: Đánh giá mức độ tuân thủ các tiêu chuẩn lập trình và các phương pháp hay nhất (best practices)
 
-Each metric is scored on a scale of 0-10, with the following general interpretation:
+Mỗi chỉ số được chấm theo thang điểm 0–10, với cách diễn giải chung như sau:
 
-- 0-2: Major issues or non-functional code
-- 3-5: Basic implementation with significant gaps
-- 6-8: Good implementation with minor issues
-- 9-10: Excellent implementation meeting all criteria
+- 0–2: Lỗi nghiêm trọng hoặc mã không hoạt động
+- 3–5: Triển khai cơ bản với nhiều thiếu sót đáng kể
+- 6–8: Triển khai tốt với các vấn đề nhỏ
+- 9–10: Triển khai xuất sắc, đáp ứng mọi tiêu chí
 
-The overall score is calculated as an average of these three metrics.
+Điểm tổng thể được tính bằng trung bình cộng của ba chỉ số này.
 
-## Test Results
+## Kết quả thử nghiệm
 
-Here are some example evaluations comparing different models:
+Dưới đây là một số ví dụ đánh giá so sánh các mô hình khác nhau:
 
-### Query 1: Build an MCP Server for GitHub
+### Truy vấn 1: Xây dựng MCP Server cho GitHub
 
-**Task**: Build an MCP server that lets AI agents and chatbots read code, manage issues/PRs, analyze repos, and automate workflows on GitHub.
+**Nhiệm vụ**: Xây dựng một MCP server cho phép các AI Agent và chatbot đọc mã nguồn, quản lý issue/PR, phân tích repo và tự động hóa workflow trên GitHub.
 
-**Results** (across three metrics: Correctness, Readability, and Best Practices):
+**Kết quả** (trên ba chỉ số: Correctness, Readability và Best Practices):
 - **MiniMax-M2**: 8.33
 - **Kimi-K2**: 9.00
 
 ![](assets/test_results_1.png)
 
-### Query 2: Build an MCP Server for Notion
+### Truy vấn 2: Xây dựng MCP Server cho Notion
 
-**Task**: The MCP Server connects to Notion's API, enabling AI to manage notes, to-do lists, and databases for enhanced productivity and organization.
+**Nhiệm vụ**: MCP Server kết nối tới API của Notion, cho phép AI quản lý ghi chú, danh sách việc cần làm và cơ sở dữ liệu nhằm nâng cao năng suất và khả năng tổ chức.
 
-**Results**:
+**Kết quả**:
 - **MiniMax-M2**: 8.67
 - **Claude Sonnet 4.5**: 8.42
 
 ![](assets/test_results_2.png)
 
-### Extended Evaluation Results
+### Kết quả đánh giá mở rộng
 
-Based on 10+ evaluations using Opik on building MCP servers:
+Dựa trên hơn 10 lượt đánh giá bằng Opik về việc xây dựng các MCP server:
 
 **MiniMax-M2 vs Claude Sonnet 4.5**:
-- MiniMax-M2 won in 3 cases
-- Claude Sonnet 4.5 won in the remaining 7 cases
+- MiniMax-M2 thắng trong 3 trường hợp
+- Claude Sonnet 4.5 thắng trong 7 trường hợp còn lại
 
 ![](assets/test_results_3.png)
 
 **MiniMax-M2 vs Kimi-K2**:
-- MiniMax-M2 won in 3 cases
-- Kimi-K2 won in the remaining 7 cases
+- MiniMax-M2 thắng trong 3 trường hợp
+- Kimi-K2 thắng trong 7 trường hợp còn lại
 
 ![](assets/test_results_4.png)
 
-**Overall**: All models perform exceptionally well, with Kimi-K2 and Claude Sonnet 4.5 marginally outperforming in these evaluations. However, MiniMax-M2 offers significant advantages in cost-effectiveness and throughput, making it ideal for production use cases.
+**Tổng quan**: Tất cả các mô hình đều thể hiện xuất sắc, trong đó Kimi-K2 và Claude Sonnet 4.5 nhỉnh hơn đôi chút trong các bài đánh giá này. Tuy nhiên, MiniMax-M2 mang lại lợi thế đáng kể về hiệu quả chi phí và thông lượng, khiến nó trở nên lý tưởng cho các kịch bản production.
 
-**Key Insight**: MiniMax-M2 is twice as fast and just 8% of Claude's price, setting a new efficiency standard. It's free for developers worldwide for a limited time—give it a try! 🚀
+**Điểm nhấn chính**: MiniMax-M2 nhanh gấp đôi và chi phí chỉ bằng 8% so với Claude, thiết lập một tiêu chuẩn hiệu suất mới. Hiện mô hình này đang miễn phí cho các nhà phát triển toàn cầu trong thời gian giới hạn — hãy thử ngay! 🚀
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
 
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+**Nhận MIỄN PHÍ eBook Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Data Science khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn mới nhất, góc nhìn chuyên sâu và tài nguyên độc quyền. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
+Chúng tôi luôn hoan nghênh mọi đóng góp! Vui lòng fork repository và gửi pull request với những cải tiến của bạn.

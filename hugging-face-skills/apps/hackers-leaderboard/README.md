@@ -9,24 +9,24 @@ app_file: app.py
 pinned: false
 ---
 
-# Hackers Leaderboard
+# Bảng xếp hạng Hackers (Hackers Leaderboard)
 
-Tracks engagement from the [hf-skills](https://huggingface.co/hf-skills) organization for the hackathon leaderboard.
+Theo dõi mức độ tương tác từ tổ chức [hf-skills](https://huggingface.co/hf-skills) cho bảng xếp hạng hackathon.
 
-## How Points Work
+## Cách tính điểm
 
-Simple and fair - **1 point per activity**:
+Đơn giản và công bằng - **1 điểm cho mỗi hoạt động**:
 
-| Activity | Points |
-|----------|--------|
-| 💬 Open a discussion | 1 |
-| 📝 Post a comment | 1 |
-| 🔀 Open a PR | 1 |
-| 📦 Own/create a repo | 1 |
+| Hoạt động | Điểm |
+|-----------|------|
+| 💬 Mở một cuộc thảo luận | 1 |
+| 📝 Đăng một bình luận | 1 |
+| 🔀 Mở một PR | 1 |
+| 📦 Sở hữu/tạo một repo | 1 |
 
 ## Scripts
 
-### Collect Points
+### Thu thập điểm
 
 ```bash
 # Collect org activity only
@@ -46,17 +46,17 @@ HF_TOKEN=$HF_TOKEN python collect_points.py --scan-external --push-to-hub
 python collect_points.py --output my_leaderboard.json --repo-id my-org/my-dataset
 ```
 
-### Options
+### Tùy chọn
 
-| Flag | Description |
-|------|-------------|
-| `--scan-external` | Scan trending repos across Hub for member activity |
-| `--repo-type` | Filter external scan to: `models`, `datasets`, `spaces` |
-| `--push-to-hub` | Push results to HF dataset |
-| `--repo-id` | Target dataset repo (default: `hf-skills/hackers-leaderboard`) |
-| `--output` | Local JSON output path |
+| Cờ (Flag) | Mô tả |
+|-----------|-------|
+| `--scan-external` | Quét các repo thịnh hành trên toàn Hub để tìm hoạt động của thành viên |
+| `--repo-type` | Lọc quét bên ngoài theo: `models`, `datasets`, `spaces` |
+| `--push-to-hub` | Đẩy kết quả lên HF dataset |
+| `--repo-id` | Repo dataset đích (mặc định: `hf-skills/hackers-leaderboard`) |
+| `--output` | Đường dẫn tệp JSON đầu ra cục bộ |
 
-### Run the App
+### Chạy ứng dụng
 
 ```bash
 HF_TOKEN=$HF_TOKEN python app.py
@@ -64,14 +64,14 @@ HF_TOKEN=$HF_TOKEN python app.py
 
 ## API
 
-The collector scans:
-- All models, datasets, and spaces in the org
-- All discussions and PRs on those repos
-- All comments on discussions
+Trình thu thập (collector) sẽ quét:
+- Tất cả các model, dataset và space trong tổ chức
+- Tất cả các cuộc thảo luận và PR trên các repo đó
+- Tất cả các bình luận trong các cuộc thảo luận
 
-Results are saved as JSONL for easy dataset consumption.
+Kết quả được lưu dưới dạng JSONL để dễ dàng sử dụng làm dataset.
 
-## Output Format
+## Định dạng đầu ra
 
 ```json
 {
@@ -83,4 +83,3 @@ Results are saved as JSONL for easy dataset consumption.
   "repos_owned": 2
 }
 ```
-

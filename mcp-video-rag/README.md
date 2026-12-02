@@ -1,18 +1,18 @@
-# MCP-powered video-RAG using Ragie
+# video-RAG tích hợp MCP sử dụng Ragie
 
-This project demonstrates how to build a video-based Retrieval Augmented Generation (RAG) system powered by the Model Context Protocol (MCP). It uses [Ragie's](https://www.ragie.ai/) video ingestion and retrieval capabilities to enable semantic search and Q&A over video content and integrate them as MCP tools via Cursor IDE.
+Dự án này minh họa cách xây dựng một hệ thống Retrieval Augmented Generation (RAG) dựa trên video được hỗ trợ bởi Model Context Protocol (MCP). Hệ thống sử dụng khả năng nạp (ingestion) và truy xuất video của [Ragie](https://www.ragie.ai/) để cho phép tìm kiếm ngữ nghĩa và hỏi đáp trên nội dung video, đồng thời tích hợp chúng dưới dạng các công cụ MCP thông qua Cursor IDE.
 
-We use the following tech stack:
-- Ragie for video ingestion + retrieval (video-RAG)
-- Cursor as the MCP host
+Chúng tôi sử dụng stack công nghệ sau:
+- Ragie để nạp + truy xuất video (video-RAG)
+- Cursor làm MCP host
 
 ---
-## Setup and Installation
+## Thiết lập và Cài đặt
 
-Ensure you have Python 3.12 or later installed on your system.
+Đảm bảo bạn đã cài đặt Python 3.12 trở lên trên hệ thống của mình.
 
-### Install uv
-First, let’s install uv and set up our Python project and environment:
+### Cài đặt uv
+Trước tiên, hãy cài đặt uv và thiết lập dự án cùng môi trường Python:
 ```bash
 # MacOS/Linux
 curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -21,7 +21,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
-### Install dependencies
+### Cài đặt các gói phụ thuộc
 ```bash
 # Create a new directory for our project
 uv init project-name
@@ -37,21 +37,21 @@ source .venv/bin/activate  # MacOS/Linux
 uv sync
 ```
 
-### Configure environment variables
+### Cấu hình biến môi trường
 
-Copy `.env.example` to `.env` and configure the following environment variables:
+Sao chép `.env.example` sang `.env` và cấu hình các biến môi trường sau:
 ```
 RAGIE_API_KEY=your_ragie_api_key
 ```
 
-## Run the project
+## Chạy dự án
 
-First, set up your MCP server as follows:
-- Go to Cursor settings
-- Select MCP Tools
-- Add new global MCP server.
+Trước tiên, thiết lập MCP server của bạn như sau:
+- Vào phần cài đặt của Cursor
+- Chọn MCP Tools
+- Thêm một global MCP server mới.
 
-In the JSON file, add this:
+Trong tệp JSON, thêm nội dung sau:
 ```json
 {
     "mcpServers": {
@@ -71,27 +71,27 @@ In the JSON file, add this:
 }
 ```
 
-You should now be able to see the MCP server listed in the MCP settings. In Cursor MCP settings make sure to toggle the button to connect the server to the host.
+Bây giờ bạn sẽ thấy MCP server được liệt kê trong phần cài đặt MCP. Trong cài đặt MCP của Cursor, hãy đảm bảo bật nút chuyển đổi để kết nối server với host.
 
-Done! Your server is now up and running. 
+Hoàn tất! Server của bạn hiện đã sẵn sàng và đang chạy. 
 
-The custom MCP server has 3 tools:
-- `ingest_data_tool`: Ingests the video data to the Ragie index
-- `retrieve_data_tool`: Retrieves relevant data from the video based on user query
-- `show_video_tool`: Creates a short video chunk from the specified segment from the original video 
+MCP server tùy chỉnh có 3 công cụ:
+- `ingest_data_tool`: Nạp dữ liệu video vào Ragie index
+- `retrieve_data_tool`: Truy xuất dữ liệu liên quan từ video dựa trên truy vấn của người dùng
+- `show_video_tool`: Tạo một đoạn video ngắn từ phân đoạn được chỉ định trong video gốc 
 
-You can now ingest your videos, retrieve relevant data and query it all using the Cursor Agent.
-The agent can even create the desired chunks from your video just with a single query.
+Bây giờ bạn có thể nạp video, truy xuất dữ liệu liên quan và truy vấn tất cả bằng Cursor Agent.
+Agent thậm chí có thể tạo các đoạn video mong muốn từ video của bạn chỉ với một truy vấn duy nhất.
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
+**Nhận MIỄN PHÍ eBook Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Data Science khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn mới nhất, góc nhìn chuyên sâu và tài nguyên độc quyền. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements. 
+Chúng tôi luôn hoan nghênh mọi đóng góp! Vui lòng fork repository và gửi pull request với những cải tiến của bạn. 

@@ -1,40 +1,40 @@
-# Pixeltable MCP Server
+# Máy chủ MCP Pixeltable
 
-This is a simple MCP (Model-Client-Protocol) server that wraps around the Pixeltable SDK, providing a convenient API for working with Pixeltable's multimodal data infrastructure.
+Đây là một máy chủ MCP (Model-Client-Protocol) đơn giản đóng gói xung quanh Pixeltable SDK, cung cấp một API tiện lợi để làm việc với hạ tầng dữ liệu đa phương thức của Pixeltable.
 
-## Clone the repo
+## Clone kho lưu trữ
 `gh repo clone pixeltable/mcp-server-pixeltable`
 
-## Docker Setup
+## Thiết lập Docker
 
-### Build the Docker image
+### Xây dựng Docker image
 ```bash
 docker build -t pixeltable-mcp-server .
 ```
 
-### Run the Docker container
+### Chạy Docker container
 ```bash
 docker run -p 8080:8080 pixeltable-mcp-server
 ```
 
-This will start the MCP server on port 8080, making it accessible at `http://localhost:8080`.
+Lệnh này sẽ khởi động máy chủ MCP trên cổng 8080, cho phép truy cập tại `http://localhost:8080`.
 
-## Add the tool to Cursor
-1. Go to Cursor MCP settings
-2. Add MCP > Add Name > Type = 'SSE'
-3. For the URL, enter: `http://localhost:8080/sse`
+## Thêm công cụ vào Cursor
+1. Đi tới cài đặt Cursor MCP
+2. Chọn Add MCP > Add Name > Type = 'SSE'
+3. Đối với URL, nhập: `http://localhost:8080/sse`
 
-## Alternative: Local Installation
+## Cách thay thế: Cài đặt Cục bộ
 
-If you prefer to run the server locally without Docker:
+Nếu bạn muốn chạy máy chủ cục bộ mà không dùng Docker:
 
 ```bash
 pip install pixeltable mcp
 ```
 
-Then run the server:
+Sau đó chạy máy chủ:
 ```bash
 python server.py
 ```
 
-Note you will need a MCP client to interact with it.
+Lưu ý rằng bạn sẽ cần một MCP client để tương tác với máy chủ.

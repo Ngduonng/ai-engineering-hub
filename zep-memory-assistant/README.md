@@ -1,20 +1,20 @@
-# Zep Memory Assistant
+# Trợ lý Bộ nhớ Zep (Zep Memory Assistant)
 
-We're building an AI Agent with human-like memory which integrates [Zep's](https://www.getzep.com/) long-term memory backend with Microsoft's AutoGen framework, enabling agents to retain, recall, and manage contextual memory across conversations—paving the way for more intelligent, personalized, and persistent multi-agent interactions.
+Chúng ta đang xây dựng một AI Agent với khả năng ghi nhớ giống con người, tích hợp backend bộ nhớ dài hạn của [Zep](https://www.getzep.com/) với framework AutoGen của Microsoft, cho phép các agent lưu giữ, gợi nhớ và quản lý bộ nhớ theo ngữ cảnh xuyên suốt các cuộc hội thoại — mở đường cho những tương tác đa tác tử thông minh hơn, cá nhân hóa hơn và bền vững hơn.
 
-We use:
+Chúng tôi sử dụng:
 
-- [Zep](https://www.getzep.com/) for the memory layer to AI agent
-- Autogen (Agent Orchestration)
-- Ollama as Model Provider
+- [Zep](https://www.getzep.com/) cho lớp bộ nhớ (memory layer) của AI Agent
+- Autogen (Điều phối Agent)
+- Ollama làm Nhà cung cấp Mô hình (Model Provider)
 - Qwen 3 (LLM)
-- Streamlit to wrap the logic in an interactive UI
+- Streamlit để đóng gói logic vào một giao diện người dùng tương tác
 
-## Set Up
+## Cài đặt
 
-Run these commands in project root
+Chạy các lệnh sau tại thư mục gốc của dự án
 
-### Setting up Ollama
+### Thiết lập Ollama
 
 ```bash
 # Setting up Ollama on linux
@@ -24,28 +24,28 @@ curl -fsSL https://ollama.com/install.sh | sh
 ollama pull qwen3:4b
 ```
 
-### Install Dependencies
+### Cài đặt các thư viện phụ thuộc
 
 ```bash
 uv sync
 ```
 
-### Run the Application
+### Chạy Ứng dụng
 
-Run the application with:
+Chạy ứng dụng bằng lệnh:
 
 ```bash
 streamlit run app.py
 ```
 
-[Get your Zep API keys here](https://www.getzep.com/)
+[Lấy Zep API key của bạn tại đây](https://www.getzep.com/)
 
-## 📬 Stay Updated with Our Newsletter!
+## 📬 Cập nhật thông tin mới nhất qua Bản tin của chúng tôi!
 
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+**Nhận MIỄN PHÍ eBook Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn, góc nhìn chuyên sâu và tài nguyên độc quyền mới nhất. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Feel free to fork this repository and submit pull requests with your improvements.
+Chúng tôi luôn hoan nghênh mọi đóng góp! Hãy thoải mái fork kho lưu trữ này và gửi pull request kèm theo các cải tiến của bạn.

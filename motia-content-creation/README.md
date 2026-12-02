@@ -1,40 +1,40 @@
-# Social Media Automation workflow using Motia
+# Workflow Tự động hóa Mạng xã hội sử dụng Motia
 
-A streamlined content generation agent built with [Motia](https://github.com/MotiaDev/motia) that transforms articles into engaging Twitter threads and LinkedIn posts using AI.
+Một agent tạo nội dung tinh gọn được xây dựng với [Motia](https://github.com/MotiaDev/motia), giúp chuyển đổi các bài viết thành các chuỗi bài đăng Twitter (Twitter threads) và bài viết LinkedIn hấp dẫn bằng AI.
 
-We use the following tech stack:
-- Motia as the unified backend framework
-- Firecrawl to scrape web content
-- Ollama for serving Deepseek-R1 locally
+Chúng tôi sử dụng ngăn xếp công nghệ sau:
+- Motia làm framework backend hợp nhất
+- Firecrawl để thu thập (scrape) nội dung web
+- Ollama để phục vụ mô hình Deepseek-R1 cục bộ
 
-## 🎯Overview
+## 🎯 Tổng quan
 
 **Workflow**
 
-Our workflow consists of 4 main steps:-
+Workflow của chúng tôi gồm 4 bước chính:
 
 ```
 API → Scrape → Generate → Schedule
 ```
 
-1. **API**: Receives article URL via POST request
-2. **Scrape**: Extracts content using Firecrawl in markdown format
-3. **Generate**: Creates Twitter & LinkedIn content using Deepseek-R1
-4. **Schedule**: Saves content as drafts in Typefully for review
+1. **API**: Nhận URL bài viết qua yêu cầu POST
+2. **Scrape**: Trích xuất nội dung bằng Firecrawl ở định dạng markdown
+3. **Generate**: Tạo nội dung Twitter & LinkedIn bằng Deepseek-R1
+4. **Schedule**: Lưu nội dung dưới dạng bản nháp trong Typefully để xem lại
 
-## 🛠️ Setup
+## 🛠️ Thiết lập
 
-### Prerequisites
+### Yêu cầu tiên quyết
 
 - Node.js 18+
 - Python 3.x
-- API keys for:
+- API Key cho:
   - Firecrawl
   - Typefully
 
-### Installation
+### Cài đặt
 
-1. **Install Ollama:**
+1. **Cài đặt Ollama:**
    ```bash
    # Setting up Ollama on linux
    curl -fsSL https://ollama.com/install.sh | sh
@@ -43,32 +43,32 @@ API → Scrape → Generate → Schedule
    ollama pull deepseek-r1
    ```
 
-2. **Install project dependencies:**
+2. **Cài đặt các thư viện phụ thuộc của dự án:**
    ```bash
    npm install or pnpm install
    ```
 
-3. **Configure environment:**
+3. **Cấu hình môi trường:**
    ```bash
    cp .env.example .env
    # Edit .env with your API keys
    ```
-   or Create a `.env` file in the root directory with the following variables:
+   hoặc tạo tệp `.env` trong thư mục gốc với các biến sau:
    ```bash
     FIRECRAWL_API_KEY=your_firecrawl_api_key
     TYPEFULLY_API_KEY=your_typefully_api_key
    ```
 
-4. **Start the development server:**
+4. **Khởi động máy chủ phát triển:**
    ```bash
    npm run dev
    ```
 
-## 🚀 Usage
+## 🚀 Cách sử dụng
 
-### Generate Content
+### Tạo nội dung
 
-Send a POST request to trigger content generation:
+Gửi một yêu cầu POST để kích hoạt quá trình tạo nội dung:
 
 ```bash
 curl -X POST http://localhost:3000/generate-content \\
@@ -76,7 +76,7 @@ curl -X POST http://localhost:3000/generate-content \\
   -d '{"url": "https://example.com/article"}'
 ```
 
-**Response:**
+**Phản hồi:**
 ```json
 {
   "message": "Content generation started",
@@ -86,14 +86,14 @@ curl -X POST http://localhost:3000/generate-content \\
 }
 ```
 
-### View Results
+### Xem kết quả
 
-After processing completes:
-1. Visit [Typefully](https://typefully.com/drafts)
-2. Review your generated Twitter thread and LinkedIn post
-3. Edit if needed and publish!
+Sau khi quá trình xử lý hoàn tất:
+1. Truy cập [Typefully](https://typefully.com/drafts)
+2. Xem lại chuỗi bài đăng Twitter và bài viết LinkedIn đã tạo
+3. Chỉnh sửa nếu cần và đăng bài!
 
-## 📁 Project Structure
+## 📁 Cấu trúc dự án
 
 ```
 social-media-automation/
@@ -115,17 +115,17 @@ social-media-automation/
 └── README.md
 ```
 
-## 🔍 Monitoring
+## 🔍 Giám sát
 
-The Motia workbench provides an interactive UI where you can easily deb ug and monitor your flows as interactive diagrams. It runs automatically with the development server.
+Motia workbench cung cấp một giao diện tương tác nơi bạn có thể dễ dàng gỡ lỗi và giám sát các luồng xử lý của mình dưới dạng sơ đồ tương tác. Công cụ này tự động chạy cùng với máy chủ phát triển.
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
+**Nhận miễn phí một cuốn eBook Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn mới nhất, kiến thức chuyên sâu và tài nguyên độc quyền. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements. 
+Mọi đóng góp đều được hoan nghênh! Vui lòng fork kho lưu trữ và gửi pull request với các cải tiến của bạn.

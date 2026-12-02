@@ -1,61 +1,59 @@
-# Multimodal Agentic RAG System
+# Hệ thống Agentic RAG Đa phương thức
 
-This application implements a Retrieval-Augmented Generation (RAG) system that combines audio transcription, vector database storage, and CrewAI Flows for orchestrated processing. The system allows users to ingest multimodal data (audio, text) into a vector database and then query it using voice input.
+Ứng dụng này triển khai một hệ thống Retrieval-Augmented Generation (RAG) kết hợp chuyển đổi âm thanh thành văn bản, lưu trữ Vector Database và CrewAI Flows để điều phối quá trình xử lý. Hệ thống cho phép người dùng nạp dữ liệu đa phương thức (âm thanh, văn bản) vào Vector Database và sau đó truy vấn bằng giọng nói.
 
-We use:
-- CrewAI Flows for orchestrated processing
-- AssemblyAI for audio transcription
-- Milvus for vector database storage
-- OpenAI for embeddings and LLM
+Chúng tôi sử dụng:
+- CrewAI Flows để điều phối quá trình xử lý
+- AssemblyAI để chuyển đổi âm thanh thành văn bản
+- Milvus để lưu trữ Vector Database
+- OpenAI cho Embeddings và LLM
 
 ---
-## Setup and Installation
+## Thiết lập và Cài đặt
 
-Ensure you have Python 3.10 or later installed on your system.
+Đảm bảo bạn đã cài đặt Python 3.10 trở lên trên hệ thống.
 
-Install dependencies:
+Cài đặt các thư viện phụ thuộc:
 ```bash
 pip install -r requirements.txt
 ```
 
-Start Milvus using Docker:
+Khởi động Milvus bằng Docker:
 ```bash
 docker-compose up -d
 ```
 
-Copy `.env.example` to `.env` and configure the following environment variables:
+Sao chép `.env.example` thành `.env` và cấu hình các biến môi trường sau:
 ```
 ASSEMBLYAI_API_KEY=your_assemblyai_api_key_here
 OPENAI_API_KEY=your_openai_api_key_here
 ```
 
-Run the application:
+Chạy ứng dụng:
 ```bash
 python main.py
 ```
 
-## Usage
+## Cách sử dụng
 
-1. **Data Ingestion**: Place your data (audio, text files) in the `data/` directory
-2. **System Setup**: The system automatically processes and stores data in the vector database
-3. **Voice Input**: Record your voice query using the microphone
-4. **Audio Transcription**: AssemblyAI transcribes your voice to text
-5. **Vector Search**: OpenAI generates embeddings and searches Milvus vector database
-6. **Research Agent**: CrewAI Research Agent analyzes search results and finds relevant information
-7. **Response Agent**: CrewAI Response Agent synthesizes information into comprehensive answer
-8. **Final Response**: View the agent-generated response based on your knowledge base
+1. **Nạp dữ liệu**: Đặt dữ liệu của bạn (âm thanh, tệp văn bản) vào thư mục `data/`
+2. **Thiết lập hệ thống**: Hệ thống tự động xử lý và lưu trữ dữ liệu vào Vector Database
+3. **Đầu vào giọng nói**: Ghi âm truy vấn giọng nói của bạn bằng micro
+4. **Phiên âm âm thanh**: AssemblyAI chuyển đổi giọng nói của bạn thành văn bản
+5. **Tìm kiếm vector**: OpenAI tạo Embeddings và tìm kiếm trong Vector Database Milvus
+6. **Research Agent**: CrewAI Research Agent phân tích kết quả tìm kiếm và tìm thông tin liên quan
+7. **Response Agent**: CrewAI Response Agent tổng hợp thông tin thành câu trả lời toàn diện
+8. **Phản hồi cuối cùng**: Xem phản hồi do agent tạo ra dựa trên cơ sở tri thức của bạn
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
+**Nhận miễn phí một cuốn eBook Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn mới nhất, kiến thức chuyên sâu và tài nguyên độc quyền. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
-
-
+Mọi đóng góp đều được hoan nghênh! Vui lòng fork kho lưu trữ và gửi pull request với các cải tiến của bạn.

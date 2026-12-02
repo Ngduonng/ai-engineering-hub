@@ -1,12 +1,11 @@
+# Ứng dụng tạo ảnh và hỏi đáp đa phương thức với DeepSeek Janus-Pro 
 
-# Image-gen and multimodal QA app ft. DeepSeek Janus-Pro 
+Dự án này tận dụng DeepSeek Janus-pro 7B và Streamlit để tạo ra một ứng dụng tạo ảnh và hỏi đáp đa phương thức (multimodal QA) chạy 100% cục bộ.
 
-This project leverages DeepSeek Janus-pro 7B and Streamlit to create a 100% locally running image gen and multimodal QA app.
+## Cài đặt và Thiết lập
 
-## Installation and setup
-
-**Install Dependencies**:
-   Ensure you have Python 3.11 or later installed.
+**Cài đặt các thư viện phụ thuộc**:
+   Đảm bảo bạn đã cài đặt Python 3.11 trở lên.
 ```bash
 !git clone https://github.com/deepseek-ai/Janus.git
 
@@ -18,13 +17,13 @@ This project leverages DeepSeek Janus-pro 7B and Streamlit to create a 100% loca
 ```
 ---
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
+**Nhận MIỄN PHÍ Sách điện tử Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật những hướng dẫn mới nhất, góc nhìn chuyên sâu và tài nguyên độc quyền. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
+Mọi đóng góp đều được hoan nghênh! Vui lòng fork kho lưu trữ và gửi pull request kèm theo các cải tiến của bạn.

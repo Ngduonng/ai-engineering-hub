@@ -1,27 +1,27 @@
-# Real time RAG Voice Agent, powered by Cartesia
+# RAG Voice Agent thời gian thực, hỗ trợ bởi Cartesia
 
-This project implements a VOICE RAG Agent powered by [Cartesia](https://go.cartesia.ai/akshay)
+Dự án này triển khai một VOICE RAG Agent được hỗ trợ bởi [Cartesia](https://go.cartesia.ai/akshay)
 
-## Installation
+## Cài đặt
 
-Ensure you have Python 3.11 or later installed and run:
+Đảm bảo bạn đã cài đặt Python 3.11 trở lên và chạy lệnh:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Implementation 1: voice_agent_openai.py
+## Triển khai 1: voice_agent_openai.py
 
-This implementation uses OpenAI's services for speech-to-text and cartesia for speech synthesis, simpler setup if you already have OpenAI API keys.
+Cách triển khai này sử dụng các dịch vụ của OpenAI cho chuyển giọng nói thành văn bản (speech-to-text) và Cartesia cho tổng hợp giọng nói (speech synthesis), giúp thiết lập đơn giản hơn nếu bạn đã có OpenAI API Key.
 
-### Requirements
+### Yêu cầu
 1. [Cartesia AI key](https://go.cartesia.ai/akshay)
 2. OpenAI API key
-3. [LiveKit credentials](https://livekit.io/)
+3. [Thông tin xác thực LiveKit](https://livekit.io/)
 
-### Setup
-1. Copy `.env.example` to `.env`
-2. Configure the following environment variables:
+### Thiết lập
+1. Sao chép `.env.example` thành `.env`
+2. Cấu hình các biến môi trường sau:
 ```bash
 OPENAI_API_KEY=your_openai_api_key
 CARTESIA_API_KEY=your_cartesia_api_key
@@ -30,22 +30,22 @@ LIVEKIT_API_KEY=your_livekit_api_key
 LIVEKIT_API_SECRET=your_livekit_api_secret
 ```
 
-### Running
+### Chạy ứng dụng
 ```bash
 python voice_agent_openai.py start
 ```
 
-### Connecting to Agent Playground
+### Kết nối tới Agent Playground
 
 [Livekit Agents Playground](https://agents-playground.livekit.io/)
 
-## Implementation 2: voice_agent.py
+## Triển khai 2: voice_agent.py
 
-This implementation uses AssemblyAI for speech processing and Ollama (with Gemma) for language tasks.
+Cách triển khai này sử dụng AssemblyAI để xử lý giọng nói và Ollama (với Gemma) cho các tác vụ ngôn ngữ.
 
-### Setup
+### Thiết lập
 
-1. **Install Ollama**
+1. **Cài đặt Ollama**
    ```bash
    # For macOS
    brew install ollama
@@ -54,13 +54,13 @@ This implementation uses AssemblyAI for speech processing and Ollama (with Gemma
    curl -fsSL https://ollama.com/install.sh | sh
    ```
 
-2. **Pull Gemma Model**
+2. **Kéo mô hình Gemma**
    ```bash
    ollama pull gemma3
    ```
 
-3. **Configure Environment**
-   Copy `.env.example` to `.env` and set:
+3. **Cấu hình môi trường**
+   Sao chép `.env.example` thành `.env` và thiết lập:
    ```bash
    CARTESIA_API_KEY=your_cartesia_api_key
    ASSEMBLYAI_API_KEY=your_assemblyai_api_key
@@ -69,27 +69,26 @@ This implementation uses AssemblyAI for speech processing and Ollama (with Gemma
    LIVEKIT_API_SECRET=your_livekit_api_secret
    ```
 
-### Running
-1. Start Ollama server:
+### Chạy ứng dụng
+1. Khởi động Ollama server:
    ```bash
    ollama serve
    ```
 
-2. In a new terminal, run the voice agent:
+2. Trong một cửa sổ terminal mới, chạy voice agent:
    ```bash
    python voice_agent.py start
    ```
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+## 📬 Cập nhật thông tin qua Bản tin của chúng tôi!
+**Nhận MIỄN PHÍ eBook Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn mới nhất, kiến thức chuyên sâu và tài nguyên độc quyền. [Đăng ký ngay!](https://join.dailydoseofds.com)
 
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
-
+Mọi đóng góp đều được hoan nghênh! Vui lòng fork repository và gửi pull request với các cải tiến của bạn.

@@ -1,26 +1,26 @@
-# Zep Observations Demo
+# Bản demo Zep Observations
 
-A deep-dive into how Zep's Observations feature detects behavioral patterns from knowledge graph data.
+Tìm hiểu chuyên sâu về cách tính năng Observations của Zep phát hiện các mẫu hành vi từ dữ liệu đồ thị tri thức (knowledge graph).
 
-## What this does
+## Dự án này làm gì
 
-Seeds a Zep knowledge graph with three e-commerce support conversations for a user named Maya, then checks what Observations Zep generates from that data.
+Nạp dữ liệu khởi tạo (seed) vào đồ thị tri thức Zep với ba cuộc hội thoại hỗ trợ thương mại điện tử của một người dùng tên Maya, sau đó kiểm tra những Observations mà Zep tạo ra từ dữ liệu đó.
 
-The three conversations simulate Maya purchasing ergonomic products over four weeks:
+Ba cuộc hội thoại mô phỏng việc Maya mua các sản phẩm công thái học trong suốt bốn tuần:
 
-| Conversation | Product | Mentioned |
+| Cuộc hội thoại | Sản phẩm | Nội dung được đề cập |
 |---|---|---|
-| Conv 1  | Standing desk | Back pain, home office |
-| Conv 2  | Ergonomic chair | Back pain, lumbar support, commute |
-| Conv 3  | Car seat cushion | Lumbar support, commute |
+| Hội thoại 1 | Bàn đứng (Standing desk) | Đau lưng, văn phòng tại nhà |
+| Hội thoại 2 | Ghế công thái học (Ergonomic chair) | Đau lưng, đệm tựa thắt lưng, đi làm |
+| Hội thoại 3 | Đệm lót ghế ô tô (Car seat cushion) | Đệm tựa thắt lưng, đi làm |
 
-## Prerequisites
+## Điều kiện tiên quyết
 
 - Python 3.10+
-- A Zep API key ([get one here](https://www.getzep.com/))
-- **Flex Plus or Enterprise tier** (Observations is not available on lower tiers)
+- Một Zep API key ([lấy tại đây](https://www.getzep.com/))
+- **Gói Flex Plus hoặc Enterprise** (Tính năng Observations không khả dụng ở các gói thấp hơn)
 
-## Setup
+## Cài đặt
 
 ```bash
 git clone https://github.com/patchy631/ai-engineering-hub.git
@@ -31,45 +31,45 @@ pip install -r requirements.txt
 export ZEP_API_KEY="your-api-key"
 ```
 
-## Usage
+## Hướng dẫn sử dụng
 
-**Step 1: Seed the graph**
+**Bước 1: Nạp dữ liệu vào đồ thị**
 
 ```bash
 python seed.py
 ```
 
-This creates a user, three conversation threads, and adds messages to each.
+Lệnh này tạo ra một người dùng, ba luồng hội thoại và thêm các tin nhắn vào từng luồng.
 
-**Step 2: Wait 20-30 minutes**
+**Bước 2: Chờ 20-30 phút**
 
-Zep's observation engine runs as a background process. It checks for new data every 10 minutes and processes graphs that have been idle for at least 30 minutes.
+Công cụ quan sát (observation engine) của Zep chạy dưới dạng tiến trình nền. Nó kiểm tra dữ liệu mới mỗi 10 phút và xử lý các đồ thị đã ở trạng thái chờ (idle) ít nhất 30 phút.
 
-**Step 3: Check the results**
+**Bước 3: Kiểm tra kết quả**
 
 ```bash
 python check.py
 ```
 
-This prints any observations, facts, and entities Zep generated from the seeded data.
+Lệnh này in ra mọi observation, dữ kiện (fact) và thực thể (entity) mà Zep đã tạo từ dữ liệu được nạp.
 
-## How the observation mechanism works
+## Cơ chế hoạt động của tính năng observation
 
-Zep's observation pipeline is a two-stage process:
+Pipeline observation của Zep là một quy trình gồm hai giai đoạn:
 
-1. **Deterministic clustering.** Every fact in the graph gets reduced to a signature (entity pair + relationship type). Episodes that share signatures get linked. The connected components of this episode graph become observation candidates. No ML model is involved in this step.
+1. **Phân cụm tất định (Deterministic clustering).** Mọi dữ kiện trong đồ thị được rút gọn thành một chữ ký (cặp thực thể + loại quan hệ). Các tập (episode) có chung chữ ký sẽ được liên kết với nhau. Các thành phần liên thông của đồ thị tập này trở thành các ứng viên observation. Không có mô hình ML nào tham gia vào bước này.
 
-2. **Constrained LLM summarization.** A single LLM call receives the cluster's entities, episodes, and relationship types, and writes a name and summary. The LLM never decides what gets grouped — it only describes what the algorithm already found.
+2. **Tóm tắt có ràng buộc bằng LLM (Constrained LLM summarization).** Một lần gọi LLM duy nhất sẽ nhận các thực thể, tập và loại quan hệ của cụm, rồi viết tên và bản tóm tắt. LLM không bao giờ quyết định những gì được nhóm lại — nó chỉ mô tả những gì thuật toán đã tìm thấy trước đó.
 
 ---
 
-## 📬 Stay Updated with Our Newsletter!
+## 📬 Cập nhật thông tin mới nhất qua Bản tin của chúng tôi!
 
-**Get a FREE Data Science eBook** 📖 with 150+ essential lessons in Data Science when you subscribe to our newsletter! Stay in the loop with the latest tutorials, insights, and exclusive resources. [Subscribe now!](https://join.dailydoseofds.com)
+**Nhận MIỄN PHÍ eBook Khoa học Dữ liệu** 📖 với hơn 150 bài học thiết yếu về Khoa học Dữ liệu khi bạn đăng ký nhận bản tin của chúng tôi! Luôn cập nhật các bài hướng dẫn, góc nhìn chuyên sâu và tài nguyên độc quyền mới nhất. [Đăng ký ngay!](https://join.dailydoseofds.com)
 [![Daily Dose of Data Science Newsletter](https://github.com/patchy631/ai-engineering/blob/main/resources/join_ddods.png)](https://join.dailydoseofds.com)
 
 ---
 
-## Contribution
+## Đóng góp
 
-Contributions are welcome! Please fork the repository and submit a pull request with your improvements.
+Chúng tôi luôn hoan nghênh mọi đóng góp! Vui lòng fork kho lưu trữ này và gửi pull request kèm theo các cải tiến của bạn.

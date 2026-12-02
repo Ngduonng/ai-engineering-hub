@@ -1,77 +1,77 @@
-# 🎙️ Podsite - AI Podcast Generation
+# 🎙️ Podsite - Tạo Podcast bằng AI
 
-Transform web content and text into engaging AI-generated podcasts with natural-sounding conversations between two speakers.
+Chuyển đổi nội dung web và văn bản thành các tập podcast hấp dẫn do AI tạo ra với những cuộc trò chuyện tự nhiên giữa hai người nói.
 
-## 🚀 Two Versions Available
+## 🚀 Hai phiên bản khả dụng
 
-### 📱 Regular Version (`app.py`)
-- Uses **OpenAI GPT-4** for script generation
-- Requires OpenAI API key
-- Fast and reliable cloud-based AI
-- Pay-per-use pricing model
+### 📱 Phiên bản thông thường (`app.py`)
+- Sử dụng **OpenAI GPT-4** để tạo kịch bản
+- Yêu cầu OpenAI API key
+- AI trên đám mây nhanh chóng và đáng tin cậy
+- Mô hình tính phí theo mức sử dụng (pay-per-use)
 
-### 🔓 Open Source Version (`app_oss.py`)
-- Uses **Ollama** with local AI models
-- No API keys required for script generation
-- Completely private and offline
-- Free to use after setup
+### 🔓 Phiên bản Mã nguồn mở (`app_oss.py`)
+- Sử dụng **Ollama** với các mô hình AI cục bộ
+- Không yêu cầu API key để tạo kịch bản
+- Hoàn toàn riêng tư và ngoại tuyến (offline)
+- Sử dụng miễn phí sau khi thiết lập
 
-## ✨ Features
+## ✨ Tính năng
 
-- **🌐 Website Scraping**: Extract content from any URL using Firecrawl
-- **📋 Text Input**: Paste any text content directly
-- **🎭 Multiple Styles**: Choose from Conversational, Interview, Debate, or Educational formats
-- **⏱️ Flexible Duration**: Generate podcasts from 5 to 20 minutes
-- **🎵 AI Audio Generation**: Convert scripts to natural-sounding speech using Kokoro TTS
-- **📥 Export Options**: Download both scripts (JSON) and audio files (WAV)
-- **📚 Source Management**: Store multiple sources and generate podcasts from any of them
+- **🌐 Thu thập dữ liệu Website (Website Scraping)**: Trích xuất nội dung từ bất kỳ URL nào bằng Firecrawl
+- **📋 Nhập văn bản**: Dán trực tiếp bất kỳ nội dung văn bản nào
+- **🎭 Nhiều phong cách**: Chọn từ các định dạng Trò chuyện (Conversational), Phỏng vấn (Interview), Tranh luận (Debate) hoặc Giáo dục (Educational)
+- **⏱️ Thời lượng linh hoạt**: Tạo podcast có thời lượng từ 5 đến 20 phút
+- **🎵 Tạo âm thanh bằng AI**: Chuyển đổi kịch bản thành giọng nói tự nhiên bằng Kokoro TTS
+- **📥 Tùy chọn xuất tệp**: Tải xuống cả kịch bản (JSON) và tệp âm thanh (WAV)
+- **📚 Quản lý nguồn**: Lưu trữ nhiều nguồn và tạo podcast từ bất kỳ nguồn nào trong số đó
 
-## 🚀 Quick Start
+## 🚀 Bắt đầu nhanh
 
-### Prerequisites
+### Yêu cầu tiên quyết
 
-- Python 3.11 or 3.12
-- [uv](https://github.com/astral-sh/uv) package manager
+- Python 3.11 hoặc 3.12
+- Trình quản lý gói [uv](https://github.com/astral-sh/uv)
 
-**For Regular Version (`app.py`):**
-- OpenAI API key (required)
-- Firecrawl API key (optional, for web scraping)
+**Đối với phiên bản thông thường (`app.py`):**
+- OpenAI API key (bắt buộc)
+- Firecrawl API key (tùy chọn, dùng cho thu thập dữ liệu web)
 
-**For Open Source Version (`app_oss.py`):**
-- Ollama installed and running
-- A local AI model (e.g., `gpt-oss:20b`)
+**Đối với phiên bản Mã nguồn mở (`app_oss.py`):**
+- Ollama đã được cài đặt và đang chạy
+- Một mô hình AI cục bộ (ví dụ: `gpt-oss:20b`)
 
-### Installation
+### Cài đặt
 
-1. Navigate to the project:
+1. Điều hướng đến thư mục dự án:
 ```bash
 cd ai-podcast-generation
 ```
 
-2. Install dependencies using uv:
+2. Cài đặt các thư viện phụ thuộc bằng uv:
 ```bash
 uv sync
 ```
 
-3. Set up your environment variables:
+3. Thiết lập các biến môi trường của bạn:
 ```bash
 cp .env.example .env
 ```
 
-4. Add your API keys to `.env` (for regular version):
+4. Thêm các API key của bạn vào `.env` (cho phiên bản thông thường):
 ```
 OPENAI_API_KEY=your_openai_api_key_here
 FIRECRAWL_API_KEY=your_firecrawl_api_key_here  # Optional
 ```
 
-### Running the Apps
+### Chạy các ứng dụng
 
-**Regular Version (OpenAI):**
+**Phiên bản thông thường (OpenAI):**
 ```bash
 uv run streamlit run app.py
 ```
 
-**Open Source Version (Ollama):**
+**Phiên bản Mã nguồn mở (Ollama):**
 ```bash
 # First, ensure Ollama is running with your model
 ollama serve
@@ -81,48 +81,48 @@ ollama pull gpt-oss:20b  # or your preferred model
 uv run streamlit run app_oss.py
 ```
 
-Both apps will open in your default browser at `http://localhost:8501`
+Cả hai ứng dụng sẽ mở trong trình duyệt mặc định của bạn tại `http://localhost:8501`
 
-## 📖 Usage
+## 📖 Hướng dẫn sử dụng
 
-### Step 1: Add Sources
+### Bước 1: Thêm nguồn
 
-Navigate to the "📁 Add Sources" tab:
+Điều hướng đến tab "📁 Add Sources":
 
-**Option A: Scrape Website**
-1. Select the "🌐 Website" tab
-2. Enter a URL (e.g., https://example.com/article)
-3. Click "Add Website"
-4. Wait for the content to be scraped
-5. Requires FIRECRAWL_API_KEY in .env
+**Tùy chọn A: Thu thập dữ liệu Website**
+1. Chọn tab "🌐 Website"
+2. Nhập một URL (ví dụ: https://example.com/article)
+3. Nhấp vào "Add Website"
+4. Đợi nội dung được thu thập
+5. Yêu cầu có `FIRECRAWL_API_KEY` trong `.env` (FIRECRAWL_API_KEY in .env)
 
-**Option B: Paste Text**
-1. Select the "📋 Text" tab
-2. Enter a source name
-3. Paste your content
-4. Click "Add Text"
+**Tùy chọn B: Dán văn bản**
+1. Chọn tab "📋 Text"
+2. Nhập tên nguồn
+3. Dán nội dung của bạn
+4. Nhấp vào "Add Text"
 
-Your sources will appear in the sidebar with:
-- Source name/title
-- Type (Website or Text)
-- Word count
-- Delete button (🗑️) to remove
+Các nguồn của bạn sẽ xuất hiện ở thanh bên (sidebar) cùng với:
+- Tên/tiêu đề nguồn
+- Loại (Website hoặc Text)
+- Số từ
+- Nút xóa (🗑️) để loại bỏ
 
-### Step 2: Generate Podcast
+### Bước 2: Tạo Podcast
 
-1. Navigate to the "🎙️ Studio" tab
-2. Select a source from the dropdown
-3. Choose your podcast style:
-   - **Conversational**: Natural, friendly discussion
-   - **Interview**: Q&A format
-   - **Debate**: Different perspectives
-   - **Educational**: Explanatory with clarifying questions
-4. Choose duration (5, 10, 15, or 20 minutes)
-5. Click "🎙️ Generate Podcast"
-6. Wait for script and audio generation
-7. Download the results!
+1. Điều hướng đến tab "🎙️ Studio"
+2. Chọn một nguồn từ danh sách thả xuống
+3. Chọn phong cách podcast của bạn:
+   - **Conversational**: Thảo luận tự nhiên, thân thiện
+   - **Interview**: Định dạng hỏi đáp (Q&A)
+   - **Debate**: Các góc nhìn khác nhau
+   - **Educational**: Mang tính giải thích kèm các câu hỏi làm rõ
+4. Chọn thời lượng (5, 10, 15 hoặc 20 phút)
+5. Nhấp vào "🎙️ Generate Podcast"
+6. Đợi kịch bản và âm thanh được tạo
+7. Tải xuống kết quả!
 
-## 🏗️ Project Structure
+## 🏗️ Cấu trúc dự án
 
 ```
 ai-podcast-generation/
@@ -139,67 +139,66 @@ ai-podcast-generation/
 └── README.md                       # This file
 ```
 
-## 🛠️ Technology Stack
+## 🛠️ Bộ công nghệ
 
-- **Streamlit**: Web interface
-- **OpenAI GPT-4**: Script generation via CrewAI
-- **Kokoro TTS**: Natural text-to-speech synthesis
-- **Firecrawl**: Web content extraction
-- **uv**: Fast Python package management
+- **Streamlit**: Giao diện web
+- **OpenAI GPT-4**: Tạo kịch bản thông qua CrewAI
+- **Kokoro TTS**: Tổng hợp giọng nói từ văn bản tự nhiên
+- **Firecrawl**: Trích xuất nội dung web
+- **uv**: Trình quản lý gói Python tốc độ cao
 
-## 📝 Example Output
+## 📝 Ví dụ kết quả đầu ra
 
-The app generates:
+Ứng dụng tạo ra:
 
-1. **Podcast Script** (JSON format):
-   - Structured dialogue between Speaker 1 and Speaker 2
-   - Metadata including source, duration, and line count
+1. **Kịch bản Podcast** (định dạng JSON):
+   - Đoạn hội thoại có cấu trúc giữa Speaker 1 và Speaker 2
+   - Metadata bao gồm nguồn, thời lượng và số dòng
+2. **Các tệp âm thanh** (định dạng WAV):
+   - Từng phân đoạn riêng lẻ cho mỗi lượt nói của người dẫn
+   - Bản podcast hoàn chỉnh đã ghép nối với các khoảng ngắt nghỉ tự nhiên
+   - Âm thanh chất lượng cao 24kHz
 
-2. **Audio Files** (WAV format):
-   - Individual segments for each speaker turn
-   - Complete combined podcast with natural pauses
-   - High-quality 24kHz audio
+## 🔧 Cấu hình
 
-## 🔧 Configuration
+### Cài đặt Podcast
 
-### Podcast Settings
+- **Phong cách (Style)**: Conversational, Interview, Debate, Educational
+- **Thời lượng (Duration)**: 5, 10, 15 hoặc 20 phút
+- Được cấu hình trong tab Studio
 
-- **Style**: Conversational, Interview, Debate, Educational
-- **Duration**: 5, 10, 15, or 20 minutes
-- Configured in the Studio tab
+### Cài đặt Âm thanh
 
-### Audio Settings
+Chỉnh sửa trong `src/podcast/text_to_speech.py`:
+- Giọng nói người dẫn (mặc định: `af_heart` và `am_liam`)
+- Tần số lấy mẫu (mặc định: 24000 Hz)
+- Thời lượng ngắt giữa các đoạn (mặc định: 0.2s)
 
-Modify in `src/podcast/text_to_speech.py`:
-- Speaker voices (default: `af_heart` and `am_liam`)
-- Sample rate (default: 24000 Hz)
-- Pause duration between segments (default: 0.2s)
+## 🐛 Xử lý sự cố
 
-## 🐛 Troubleshooting
+### Thu thập dữ liệu Web không khả dụng
 
-### Web Scraping Not Available
+Nếu bạn thấy thông báo "Web scraping will not be available":
+- Thêm `FIRECRAWL_API_KEY` vào tệp `.env` của bạn
+- Lấy key từ https://www.firecrawl.dev
+- Khởi động lại ứng dụng
 
-If you see "Web scraping will not be available":
-- Add `FIRECRAWL_API_KEY` to your `.env` file
-- Get a key from https://www.firecrawl.dev
-- Restart the app
+### TTS không khả dụng
 
-### TTS Not Available
-
-If you see "TTS not available":
+Nếu bạn thấy thông báo "TTS not available":
 ```bash
 uv pip install kokoro>=0.9.4
 ```
 
-### OpenAI API Errors
+### Lỗi OpenAI API
 
-- Check your API key is correctly set in `.env`
-- Ensure you have sufficient API credits
-- Verify your API key has access to GPT-4 models
+- Kiểm tra xem API key của bạn đã được thiết lập chính xác trong `.env` chưa
+- Đảm bảo bạn có đủ hạn mức tín dụng API (API credits)
+- Xác minh API key của bạn có quyền truy cập vào các mô hình GPT-4
 
-### Import Errors
+### Lỗi Import
 
-Make sure all dependencies are installed:
+Đảm bảo tất cả các thư viện phụ thuộc đã được cài đặt:
 ```bash
 uv sync
 ```
@@ -220,21 +219,21 @@ uv sync
 6. Download script & audio
 ```
 
-## 📄 License
+## 📄 Giấy phép
 
-This project is part of the AI Engineering Hub.
+Dự án này là một phần của AI Engineering Hub.
 
-## 🙏 Acknowledgments
+## 🙏 Lời cảm ơn
 
-- Inspired by NotebookLM's podcast generation feature
-- Uses Kokoro TTS for natural-sounding speech synthesis
-- Powered by OpenAI's language models
-- Web scraping by Firecrawl
+- Lấy cảm hứng từ tính năng tạo podcast của NotebookLM
+- Sử dụng Kokoro TTS để tổng hợp giọng nói tự nhiên
+- Vận hành bởi các mô hình ngôn ngữ của OpenAI
+- Thu thập dữ liệu web bởi Firecrawl
 
-## 🤝 Contributing
+## 🤝 Đóng góp
 
-Contributions are welcome! Feel free to open issues or submit pull requests.
+Chúng tôi luôn hoan nghênh mọi đóng góp! Hãy thoải mái mở issue hoặc gửi pull request.
 
 ---
 
-Built with ❤️ using Streamlit and AI
+Được xây dựng với ❤️ bằng Streamlit và AI

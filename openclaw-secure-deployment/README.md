@@ -1,34 +1,34 @@
-# OpenClaw on DigitalOcean: Secure Deployment Guide
+# OpenClaw trên DigitalOcean: Hướng dẫn Triển khai Bảo mật
 
-A step-by-step reference for securely deploying OpenClaw on a DigitalOcean Droplet with Tailscale, SSH hardening, and firewall configuration.
+Tài liệu tham khảo từng bước để triển khai OpenClaw một cách bảo mật trên DigitalOcean Droplet với Tailscale, tăng cường bảo mật SSH và cấu hình tường lửa.
 
-Companion guide to the YouTube video: [COMING SOON]
-
----
-
-## 1. Deploy the Droplet
-
-Go to the [DigitalOcean Marketplace](https://do.co/4swLlx2) and deploy the OpenClaw 1-Click Droplet.
-
-Recommended plan: **4 GB RAM / 2 vCPU** (`s-2vcpu-4gb`)
-
-Use **SSH Key** authentication (not password).
-
-> The dashboard may show "ready" before SSH is available. Wait about 60 seconds before connecting.
+Hướng dẫn đi kèm video YouTube: [SẮP RA MẮT]
 
 ---
 
-## 2. SSH In and Configure OpenClaw
+## 1. Triển khai Droplet
 
-Connect to your Droplet:
+Truy cập [DigitalOcean Marketplace](https://do.co/4swLlx2) và triển khai OpenClaw 1-Click Droplet.
+
+Cấu hình khuyến nghị: **4 GB RAM / 2 vCPU** (`s-2vcpu-4gb`)
+
+Sử dụng xác thực bằng **SSH Key** (không dùng mật khẩu).
+
+> Bảng điều khiển có thể hiển thị trạng thái "ready" trước khi SSH sẵn sàng. Hãy đợi khoảng 60 giây trước khi kết nối.
+
+---
+
+## 2. Kết nối SSH và Cấu hình OpenClaw
+
+Kết nối tới Droplet của bạn:
 
 ```bash
 ssh root@your-droplet-ip
 ```
 
-The interactive setup will ask for your LLM provider (Anthropic, OpenAI, or Gradient) and API key. Follow the prompts to pair with the Gateway Dashboard.
+Trình thiết lập tương tác sẽ hỏi nhà cung cấp LLM của bạn (Anthropic, OpenAI hoặc Gradient) và API Key. Làm theo các lời nhắc để ghép nối với Gateway Dashboard.
 
-Verify OpenClaw is running by launching the Terminal UI:
+Xác minh OpenClaw đang chạy bằng cách khởi chạy Terminal UI:
 
 ```bash
 /opt/openclaw-tui.sh
@@ -36,57 +36,57 @@ Verify OpenClaw is running by launching the Terminal UI:
 
 ---
 
-## 3. Connect Telegram
+## 3. Kết nối Telegram
 
-In Telegram, message **@BotFather** and type `/newbot` to create a bot. Copy the **bot token**.
+Trong Telegram, nhắn tin cho **@BotFather** và nhập `/newbot` để tạo một bot. Sao chép **bot token**.
 
-On the Droplet, add Telegram as a channel:
+Trên Droplet, thêm Telegram làm một kênh (channel):
 
 ```bash
 /opt/openclaw-cli.sh channels add
 ```
 
-Select Telegram and paste your bot token.
+Chọn Telegram và dán bot token của bạn.
 
-Open the deep link BotFather gave you and send a message. Copy your **Telegram user ID** from the response, then add it to the **allow list** in the OpenClaw Gateway Dashboard.
+Mở liên kết sâu (deep link) mà BotFather đã cung cấp cho bạn và gửi một tin nhắn. Sao chép **Telegram user ID** của bạn từ phản hồi, sau đó thêm nó vào **allow list** trong OpenClaw Gateway Dashboard.
 
 ---
 
-## 4. Install and Configure Tailscale
+## 4. Cài đặt và Cấu hình Tailscale
 
-Install Tailscale on the Droplet:
+Cài đặt Tailscale trên Droplet:
 
 ```bash
 curl -fsSL https://tailscale.com/install.sh | sh
 ```
 
-Bring it up with SSH support:
+Khởi chạy với hỗ trợ SSH:
 
 ```bash
 tailscale up --ssh
 ```
 
-Authenticate via the link provided, then verify:
+Xác thực qua liên kết được cung cấp, sau đó kiểm tra lại:
 
 ```bash
 tailscale status
 ```
 
-Note your Tailscale IP (e.g. `100.x.x.x`). You'll need it for the next steps.
+Ghi lại địa chỉ IP Tailscale của bạn (ví dụ: `100.x.x.x`). Bạn sẽ cần nó cho các bước tiếp theo.
 
-Install Tailscale on your local machine as well and log in with the same account.
+Cài đặt Tailscale trên máy cục bộ của bạn và đăng nhập bằng cùng một tài khoản.
 
 ---
 
-## 5. Harden SSH
+## 5. Tăng cường bảo mật SSH
 
-Edit the SSH config:
+Chỉnh sửa cấu hình SSH:
 
 ```bash
 sudo nano /etc/ssh/sshd_config
 ```
 
-Add or update these lines:
+Thêm hoặc cập nhật các dòng sau:
 
 ```
 ListenAddress 100.x.x.x
@@ -94,26 +94,26 @@ PasswordAuthentication no
 PermitRootLogin no
 ```
 
-Replace `100.x.x.x` with your actual Tailscale IP.
+Thay `100.x.x.x` bằng địa chỉ IP Tailscale thực tế của bạn.
 
-What each setting does:
-- **ListenAddress**: SSH only accepts connections from the Tailscale interface. Public internet connections are refused.
-- **PasswordAuthentication no**: Forces key-based authentication only.
-- **PermitRootLogin no**: Blocks all root login attempts.
+Tác dụng của từng thiết lập:
+- **ListenAddress**: SSH chỉ chấp nhận kết nối từ giao diện mạng Tailscale. Các kết nối từ internet công cộng sẽ bị từ chối.
+- **PasswordAuthentication no**: Bắt buộc chỉ sử dụng xác thực bằng khóa (key-based authentication).
+- **PermitRootLogin no**: Chặn mọi nỗ lực đăng nhập bằng quyền root.
 
-Check for cloud provider override files that can undo these settings:
+Kiểm tra các tệp ghi đè của nhà cung cấp đám mây có thể hoàn tác các thiết lập này:
 
 ```bash
 ls /etc/ssh/sshd_config.d/
 ```
 
-If `50-cloud-init.conf` exists, edit it:
+Nếu tệp `50-cloud-init.conf` tồn tại, hãy chỉnh sửa nó:
 
 ```bash
 sudo nano /etc/ssh/sshd_config.d/50-cloud-init.conf
 ```
 
-Ensure it contains:
+Đảm bảo tệp chứa dòng sau:
 
 ```
 PasswordAuthentication no
@@ -121,46 +121,46 @@ PasswordAuthentication no
 
 ---
 
-## 6. Create a Non-Root User
+## 6. Tạo Người dùng không có quyền Root
 
-Create a new user:
+Tạo một người dùng mới:
 
 ```bash
 adduser akshay
 ```
 
-Grant sudo privileges:
+Cấp quyền sudo:
 
 ```bash
 usermod -aG sudo akshay
 ```
 
-Verify:
+Xác minh:
 
 ```bash
 su - akshay
 sudo whoami
 ```
 
-If the output is `root`, the user has sudo access but isn't running as root by default.
+Nếu đầu ra là `root`, người dùng đã có quyền sudo nhưng mặc định không chạy dưới quyền root.
 
 ---
 
-## 7. Apply Changes and Test
+## 7. Áp dụng Thay đổi và Kiểm tra
 
-Restart SSH to apply all changes:
+Khởi động lại SSH để áp dụng tất cả các thay đổi:
 
 ```bash
 sudo systemctl restart ssh
 ```
 
-From this point, SSH only works through Tailscale. Test from your local machine:
+Từ thời điểm này, SSH chỉ hoạt động thông qua Tailscale. Kiểm tra từ máy cục bộ của bạn:
 
 ```bash
 ssh akshay@your-tailscale-ip
 ```
 
-Access the Terminal UI as the new user:
+Truy cập Terminal UI bằng người dùng mới:
 
 ```bash
 sudo /opt/openclaw-tui.sh
@@ -168,42 +168,42 @@ sudo /opt/openclaw-tui.sh
 
 ---
 
-## 8. Configure the DigitalOcean Firewall
+## 8. Cấu hình Tường lửa DigitalOcean
 
-In the DigitalOcean dashboard, go to **Networking**, then **Firewalls**, and create a new firewall.
+Trong bảng điều khiển DigitalOcean, đi tới **Networking**, sau đó chọn **Firewalls** và tạo một tường lửa mới.
 
-Add a single inbound rule:
+Thêm một quy tắc chiều vào (inbound rule) duy nhất:
 
-| Field | Value |
+| Trường | Giá trị |
 |---|---|
 | Type | Custom |
 | Protocol | UDP |
 | Port | 41641 |
 | Sources | All IPv4, All IPv6 (`::/0`) |
 
-This allows only the Tailscale WireGuard tunnel. All other inbound traffic is blocked.
+Quy tắc này chỉ cho phép đường hầm WireGuard của Tailscale. Mọi lưu lượng truy cập chiều vào khác đều bị chặn.
 
-Attach the firewall to your Droplet.
+Gắn tường lửa vào Droplet của bạn.
 
 ---
 
-## 9. Access the Gateway Dashboard
+## 9. Truy cập Gateway Dashboard
 
-On your **local machine**, use SSH port forwarding:
+Trên **máy cục bộ** của bạn, sử dụng chuyển tiếp cổng SSH (SSH port forwarding):
 
 ```bash
 ssh -N -L 18789:127.0.0.1:18789 akshay@your-tailscale-ip
 ```
 
-Then open `http://localhost:18789` in your browser.
+Sau đó mở `http://localhost:18789` trong trình duyệt của bạn.
 
-This works because the SSH connection runs through the Tailscale tunnel (UDP 41641). Port 18789 is never exposed to the public internet.
+Cách này hoạt động vì kết nối SSH chạy qua đường hầm Tailscale (UDP 41641). Cổng 18789 không bao giờ bị lộ ra internet công cộng.
 
 ---
 
-## 10. Set Execution Policies
+## 10. Thiết lập Chính sách Thực thi
 
-SSH into your Droplet and run:
+SSH vào Droplet của bạn và chạy:
 
 ```bash
 sudo /opt/openclaw-cli.sh config set tools.exec.host gateway
@@ -211,18 +211,18 @@ sudo /opt/openclaw-cli.sh config set tools.exec.ask off
 sudo /opt/openclaw-cli.sh config set tools.exec.security full
 ```
 
-Restart the service:
+Khởi động lại dịch vụ:
 
 ```bash
 sudo systemctl restart openclaw
 ```
 
-What each setting does:
-- **tools.exec.host gateway**: Routes commands through the gateway process. Without this, commands have nowhere to run on a headless VPS.
-- **tools.exec.ask off**: Disables approval prompts. On a headless server, nobody is there to approve, so commands would hang forever.
-- **tools.exec.security full**: Gives OpenClaw the highest execution tier within its sandbox. Required for network calls, shell commands, and skill execution. This does not grant root access.
+Tác dụng của từng thiết lập:
+- **tools.exec.host gateway**: Định tuyến các lệnh thông qua tiến trình gateway. Nếu không có thiết lập này, các lệnh sẽ không có nơi để chạy trên một VPS không giao diện (headless VPS).
+- **tools.exec.ask off**: Tắt các lời nhắc phê duyệt. Trên máy chủ headless, không có ai ở đó để phê duyệt nên các lệnh sẽ bị treo vô thời hạn.
+- **tools.exec.security full**: Cấp cho OpenClaw bậc thực thi cao nhất trong sandbox của nó. Cần thiết cho các cuộc gọi mạng, lệnh shell và thực thi kỹ năng. Thiết lập này không cấp quyền root.
 
-Verify your settings:
+Xác minh các thiết lập của bạn:
 
 ```bash
 sudo /opt/openclaw-cli.sh config get tools.exec
@@ -230,39 +230,39 @@ sudo /opt/openclaw-cli.sh config get tools.exec
 
 ---
 
-## Security Summary
+## Tóm tắt Bảo mật
 
-| Layer | What It Does |
+| Lớp | Chức năng |
 |---|---|
-| DigitalOcean Firewall | Blocks all inbound traffic except UDP 41641 (Tailscale) |
-| Tailscale | Encrypted WireGuard tunnel. Server is invisible to the public internet |
-| SSH ListenAddress | SSH only accepts connections from the Tailscale interface |
-| PasswordAuthentication no | Key-based authentication only |
-| PermitRootLogin no | Root login disabled |
-| Non-root user | Day-to-day operations run without root privileges |
-| Docker sandboxing | OpenClaw runs inside containers, isolated from the host filesystem |
-| Gateway tokens + DM pairing | Only authorized users can interact with the agent |
+| DigitalOcean Firewall | Chặn mọi lưu lượng chiều vào ngoại trừ UDP 41641 (Tailscale) |
+| Tailscale | Đường hầm WireGuard được mã hóa. Máy chủ hoàn toàn ẩn trước internet công cộng |
+| SSH ListenAddress | SSH chỉ chấp nhận kết nối từ giao diện mạng Tailscale |
+| PasswordAuthentication no | Chỉ cho phép xác thực dựa trên khóa |
+| PermitRootLogin no | Vô hiệu hóa đăng nhập root |
+| Non-root user | Các thao tác hằng ngày chạy mà không cần quyền root |
+| Docker sandboxing | OpenClaw chạy bên trong các container, tách biệt khỏi hệ thống tệp của máy chủ |
+| Gateway tokens + DM pairing | Chỉ những người dùng được ủy quyền mới có thể tương tác với agent |
 
 ---
 
-## Useful Commands
+## Các lệnh hữu ích
 
-| Task | Command |
+| Tác vụ | Lệnh |
 |---|---|
-| Check OpenClaw status | `systemctl status openclaw` |
-| View live logs | `journalctl -u openclaw -f` |
-| Edit environment | `nano /opt/openclaw.env` |
-| Launch Terminal UI | `/opt/openclaw-tui.sh` |
-| Diagnose issues | `openclaw doctor` |
-| Find gateway token | `openclaw dashboard` |
-| Update OpenClaw | `/opt/update-openclaw.sh` |
+| Kiểm tra trạng thái OpenClaw | `systemctl status openclaw` |
+| Xem log trực tiếp | `journalctl -u openclaw -f` |
+| Chỉnh sửa biến môi trường | `nano /opt/openclaw.env` |
+| Khởi chạy Terminal UI | `/opt/openclaw-tui.sh` |
+| Chẩn đoán sự cố | `openclaw doctor` |
+| Tìm gateway token | `openclaw dashboard` |
+| Cập nhật OpenClaw | `/opt/update-openclaw.sh` |
 
 ---
 
-## Links
+## Liên kết
 
 - [DigitalOcean Marketplace: OpenClaw](https://do.co/4swLlx2)
-- [OpenClaw Documentation](https://docs.molt.bot/)
+- [Tài liệu OpenClaw](https://docs.molt.bot/)
 - [OpenClaw GitHub](https://github.com/moltbot/moltbot)
 - [Tailscale](https://tailscale.com/)
-- [DigitalOcean SSH Key Guide](https://do.co/4swLlx2)
+- [Hướng dẫn SSH Key trên DigitalOcean](https://do.co/4swLlx2)
