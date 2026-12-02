@@ -1,7 +1,14 @@
 
 # Local ChatGPT
 
-Dự án này tận dụng DeepSeek-R1 và Chainlit để xây dựng một ứng dụng mini-ChatGPT chạy hoàn toàn cục bộ 100%, hỗ trợ `AsyncClient` không chặn giao diện, streaming token theo thời gian thực và tách riêng quá trình suy luận (`thinking` / `<think>...</think>`) vào khung thu gọn `cl.Step`.
+Dự án này tận dụng DeepSeek-R1 và Chainlit để xây dựng một ứng dụng mini-ChatGPT chạy hoàn toàn cục bộ 100%, hỗ trợ `AsyncClient` không chặn giao diện, streaming token theo thời gian thực, tách riêng quá trình suy luận (`thinking` / `<think>...</think>`) vào `cl.Step`, và tích hợp **Powertool đánh giá Token & hiệu năng** cho từng câu hỏi.
+
+## Tính năng Powertool đo Token
+* **Tự động đo sau mỗi lượt hỏi:** Hiển thị thanh thu gọn ngay dưới câu trả lời gồm tổng token, số token đầu vào (`prompt_eval_count`), số token đầu ra (`eval_count`), tốc độ sinh (`tokens/s`), thời gian nạp model/đọc prompt/sinh câu trả lời và ước tính tỷ lệ suy luận vs trả lời.
+* **Lệnh tương tác trực tiếp trong khung chat:**
+  * `/stats`: Xem bảng tổng hợp Token & tốc độ của tất cả các lượt từ đầu phiên (giúp quan sát Input tokens tăng dần khi lịch sử hội thoại dài lên).
+  * `/reset`: Xóa lịch sử hội thoại và đặt lại bộ đếm token về `0`.
+  * `/help`: Xem danh sách lệnh Powertool.
 
 ## Cài đặt và thiết lập
 
