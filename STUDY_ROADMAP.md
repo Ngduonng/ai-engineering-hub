@@ -22,8 +22,8 @@ Tài liệu này phân loại toàn bộ các dự án trong repo theo môi trư
 * Lưu API Key bằng mục **Secrets** (biểu tượng chìa khóa ở thanh trái Colab).
 
 ### 3. Kết hợp Codespaces (App/UI) + Colab (Ollama GPU)
-* Mở file [`colab_ollama_bridge.ipynb`](./colab_ollama_bridge.ipynb) trên Google Colab (chọn **T4 GPU**) và chạy đủ 4 cell để lấy link `https://xxxx.trycloudflare.com`.
-* Trong dự án trên Codespaces, đổi `OLLAMA_BASE_URL` (hoặc `http://localhost:11434`) sang link đó.
+* Mở file [`colab_ollama_bridge.ipynb`](./colab_ollama_bridge.ipynb) trên Google Colab (chọn **T4 GPU**) và chạy đủ 4 cell để lấy link công khai (qua Pinggy hoặc ngrok).
+* Trong terminal trên Codespaces, chạy `export OLLAMA_HOST="<link-vua-tao>"` (với project dùng thư viện `ollama` hoặc `ollama-python`), hoặc đổi `OLLAMA_BASE_URL` sang link đó (với project dùng LangChain/OpenAI SDK).
 
 ---
 
