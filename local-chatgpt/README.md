@@ -1,16 +1,16 @@
 
-# Local ChatGPT
+# Local ChatGPT (Vision)
 
-Dự án này tận dụng Llama 3.2 vision và Chainlit để xây dựng một ứng dụng ChatGPT chạy hoàn toàn cục bộ 100%.
+Dự án này tận dụng mô hình đa phương thức **`qwen2.5vl:7b`** (thay cho `llama3.2-vision` vốn gặp lỗi tương thích `mllama` trên các bản Ollama mới) và **Chainlit** để xây dựng ứng dụng ChatGPT đa phương thức (Text + Hình ảnh), hỗ trợ `AsyncClient`, streaming thời gian thực và **Powertool đánh giá Token**.
 
 ## Cài đặt và thiết lập
 
 **Thiết lập Ollama**:
    ```bash
-   # setup ollama on linux 
+   # Cài đặt ollama trên linux
    curl -fsSL https://ollama.com/install.sh | sh
-   # pull llama 3.2 vision model
-   ollama pull llama3.2-vision 
+   # Tải model Vision tương thích Ollama mới (hoặc qwen2.5vl:3b nếu muốn nhẹ hơn)
+   ollama pull qwen2.5vl:7b
    ```
 
 
@@ -22,10 +22,19 @@ Dự án này tận dụng Llama 3.2 vision và Chainlit để xây dựng một
 
 **Chạy ứng dụng**:
 
+   Nếu chạy Ollama trên Google Colab (qua Pinggy/ngrok), đặt biến môi trường `OLLAMA_HOST` trước khi chạy (có thể đổi model qua `OLLAMA_MODEL`, mặc định `qwen2.5vl:7b`):
+   ```bash
+   export OLLAMA_HOST="https://<link-ollama-cua-ban>"
+   ```
+
    Chạy ứng dụng Chainlit như sau:
    ```bash
-   chainlit run app.py -w
+   chainlit run app.py -w --host 0.0.0.0 --port 8000
    ```
+
+## Tính năng Powertool đo Token Vision
+* Hiển thị ngay dưới mỗi câu trả lời số lượng ảnh gửi vào, tổng Input/Output tokens (giúp quan sát 1 tấm ảnh tốn thêm bao nhiêu Input tokens), tốc độ sinh (`tokens/s`) và độ trễ xử lý.
+* Gõ `/stats` để xem bảng tổng hợp cả phiên, `/reset` để làm mới hội thoại, hoặc `/help` để xem trợ giúp.
 
 ## Video Demo
 
