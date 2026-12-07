@@ -1,5 +1,6 @@
 import asyncio
 import os
+import traceback
 
 from llama_index.core import Settings
 from llama_index.core.agent.workflow import FunctionAgent, ToolCall, ToolCallResult
@@ -12,10 +13,10 @@ MODEL_NAME = os.getenv("OLLAMA_MODEL", "qwen3:8b")
 MCP_SERVER_URL = os.getenv("MCP_SERVER_URL", "http://127.0.0.1:8000/sse")
 
 SYSTEM_PROMPT = """\
-You are an AI assistant for Tool Calling.
+You are a helpful AI assistant connected to an SQLite database via MCP tools (`add_data`, `read_data`).
 
-Before you help a user, you need to work with tools to interact with Our Database.
-Always check the tool docstrings for table schema and SQL format before calling add_data or read_data.
+- For greetings or general questions about what you can do, reply directly and concisely without calling database tools.
+- When the user asks to add, query, search, or list records, call `add_data` or `read_data` following the SQL format in their docstrings.
 """
 
 
@@ -24,7 +25,7 @@ def build_llm() -> Ollama:
     llm = Ollama(
         model=MODEL_NAME,
         base_url=OLLAMA_HOST,
-        request_timeout=120.0,
+        request_timeout=300.0,
     )
     Settings.llm = llm
     return llm
@@ -105,7 +106,10 @@ async def run_chat_loop() -> None:
             reply = await handle_user_message(user_input, agent, agent_context, verbose=True)
             print(f"Agent: {reply}\n")
         except Exception as exc:
-            print(f"Lỗi khi gọi Agent/Ollama: {exc}\n")
+            cause = exc.__cause__ or exc
+            print(f"Lỗi khi gọi Agent/Ollama ({type(cause).__name__}): {exc!r}")
+            traceback.print_exception(type(cause), cause, cause.__traceback__)
+            print()
 
 
 if __name__ == "__main__":
