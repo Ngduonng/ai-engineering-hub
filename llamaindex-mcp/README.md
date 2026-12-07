@@ -1,33 +1,49 @@
 # Tự xây dựng Local MCP Client với LlamaIndex
 
-Dự án này minh họa cách xây dựng một **local MCP (Model Context Protocol) client** sử dụng LlamaIndex. Client sẽ kết nối tới một local MCP server (cung cấp các công cụ như cơ sở dữ liệu SQLite) và cho phép bạn tương tác với nó bằng ngôn ngữ tự nhiên cùng các agent có khả năng gọi công cụ — tất cả đều chạy cục bộ trên máy của bạn.
+Dự án này minh họa cách xây dựng một **MCP (Model Context Protocol) Client** bằng LlamaIndex. Client sẽ kết nối tới một local MCP Server (`server.py` sử dụng FastMCP + SQLite) để AI Agent có thể tự khám phá tool (`add_data`, `read_data`), sinh câu lệnh SQL và thao tác cơ sở dữ liệu bằng ngôn ngữ tự nhiên.
 
+---
 
-### Thiết lập
+## Thiết lập
 
-Để đồng bộ các gói phụ thuộc, chạy lệnh:
+Đồng bộ các gói phụ thuộc (yêu cầu Python 3.12+, `uv` sẽ tự tải nếu chưa có):
 
-```sh
+```bash
+cd llamaindex-mcp
 uv sync
 ```
 
 ---
 
-## Cách sử dụng
+## Cách sử dụng (trên GitHub Codespaces + Google Colab)
 
-- Khởi động local MCP server (ví dụ: SQLite demo server đi kèm):
+### 1. Bật Ollama trên Google Colab
+Chạy [`colab_ollama_bridge.ipynb`](../colab_ollama_bridge.ipynb) với model hỗ trợ Tool Calling tốt như **`qwen3:8b`** (hoặc `qwen2.5:7b` / `llama3.2`) và lấy link Pinggy `https://xxxx.run.pinggy-free.link`.
 
-```sh
+### 2. Terminal 1 (Codespaces) — Khởi động MCP Server (SSE)
+```bash
+cd llamaindex-mcp
 uv run server.py --server_type=sse
 ```
+Server sẽ lắng nghe tại `http://127.0.0.1:8000/sse` và tạo file cơ sở dữ liệu `demo.db` (bảng `people`).
 
-- Chạy client (chọn script client phù hợp, ví dụ `client.py` cho OpenAI hoặc `ollama_client.py` cho Ollama):
-
-```sh
-uv run client.py
+### 3. Terminal 2 (Codespaces) — Chạy MCP Client
+```bash
+cd llamaindex-mcp
+export OLLAMA_HOST="https://<link-pinggy-cua-ban>"
+export OLLAMA_MODEL="qwen3:8b"   # Khớp với model đã pull trên Colab
+uv run ollama_client.py
 ```
 
-- Tương tác với agent trong terminal của bạn. Nhập tin nhắn và agent sẽ sử dụng các công cụ có sẵn để trả lời truy vấn của bạn.
+*(Hoặc bạn có thể mở trực tiếp notebook [`ollama_client.ipynb`](./ollama_client.ipynb) và chạy từng cell trên kernel `.venv`.)*
+
+### 4. Thử tương tác với Agent trong Terminal
+Thử gõ lần lượt:
+* `Add to the db: Rafael Nadal, age 39, tennis player`
+* `Thêm vào db: Nguyễn Văn A, 25 tuổi, AI Engineer`
+* `Hiển thị tất cả mọi người trong database`
+
+Terminal sẽ in rõ quá trình Agent tự gọi MCP Tool (`[MCP ToolCall] add_data(...)`, `[MCP ToolResult] ...`) trước khi trả câu trả lời cuối cùng.
 
 ---
 
