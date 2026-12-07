@@ -6,11 +6,12 @@ Dự án này minh họa cách xây dựng một **MCP (Model Context Protocol) 
 
 ## Thiết lập
 
-Đồng bộ các gói phụ thuộc (yêu cầu Python 3.12+, `uv` sẽ tự tải nếu chưa có):
+Đồng bộ các gói phụ thuộc (khóa sẵn Python 3.12 qua `.python-version` để khớp wheel của `uv.lock`):
 
 ```bash
 cd llamaindex-mcp
-uv sync
+deactivate 2>/dev/null || true   # Tắt .venv cũ nếu đang bật từ bài khác
+uv sync --python 3.12
 ```
 
 ---
